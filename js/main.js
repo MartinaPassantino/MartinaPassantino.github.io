@@ -84,6 +84,7 @@ function renderDesk() {
   page.className = "desk-view";
   page.innerHTML = `
     <header class="crumbs"><span>${h(SITE.name)}</span>${PIL}</header>
+    ${SITE.intro ? `<p class="intro">${h(SITE.intro)}${PIL}</p>` : ""}
     <ul class="list desk">
       ${folders.map((f, i) => `
         <li class="item">

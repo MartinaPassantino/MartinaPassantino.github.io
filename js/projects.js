@@ -16,6 +16,8 @@
 const SITE = {
   name: "Martina Passantino",
   owner: "Martina Passantino",
+  // La breve descrizione sotto il nome, nella pagina iniziale (DA RISCRIVERE con parole tue)
+  intro: "Ciao, sono Martina. Progetto libri, riviste e tutto ciò che si sfoglia: mi piace trovare la forma giusta perché una storia arrivi a chi legge.",
   // La frase in fondo alla pagina
   tagline: "Editorial & book designer. Born in Palermo, based (for now) in Catania.",
   email: "ciao@nomecognome.it",     // DA CAMBIARE
