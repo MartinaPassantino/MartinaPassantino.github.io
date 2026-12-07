@@ -7,9 +7,9 @@
   --hidden-opacity-selected: .5;  /* la stessa, sulla cartella aperta (bianco su nero) */
   --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --size: clamp(32px, 5.8vw, 92px);    /* grandezza del nome in alto */
-  --tab-size: clamp(17px, 2.3vw, 32px); /* grandezza dei nomi sulle linguette */
+  --tab-size: clamp(15px, 1.4vw, 20px); /* grandezza dei nomi sulle linguette */
   --small: 14px;
-  --line: 1.5px;                        /* spessore del filo delle cartelle */
+  --line: 1px;                          /* spessore del filo delle cartelle */
   --pad: clamp(12px, 1.4vw, 20px);
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
@@ -39,59 +39,69 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   letter-spacing: -0.035em;
 }
 
-/* ============ La pila di cartelle ============ */
-/* --T è l'altezza della linguetta; ogni cartella sale di --T sulla precedente,
-   così si vede solo la sua linguetta e un filo della cartella dietro. */
+/* ============ Le cartelle: schede sparse, una sopra l'altra ============ */
+/* --w larghezza di una scheda, --T altezza della linguetta,
+   --peek quanto si vede di ogni scheda prima che la successiva la copra */
 .stack {
-  --T: calc(var(--tab-size) * 2);
-  --flank: calc(var(--T) * .7);
+  --w: 44%;
+  --T: calc(var(--tab-size) * 2.3);
+  --flank: calc(var(--T) * .9);
+  --body: calc(var(--tab-size) * 9);
+  --peek: calc(var(--tab-size) * 3.6);
+  --r: calc(var(--tab-size) * .7);   /* arrotondamento degli angoli */
   font-size: var(--tab-size);
+  padding-bottom: var(--pad);
 }
 .folder {
   --f: var(--bg);   /* colore della cartella */
   --t: var(--fg);   /* colore del testo */
   position: relative;
-  margin-top: calc(var(--T) * -1);
+  width: var(--w);
+  margin-left: calc((100% - var(--w)) * var(--x));
+  margin-top: calc(var(--peek) - var(--T) - var(--body));
   animation: rise .7s var(--ease) both;
   animation-delay: calc(var(--i) * .04s);
 }
 .folder:first-child { margin-top: 0; }
-.folder.open { --f: var(--fg); --t: var(--bg); }
+/* la cartella aperta si "estrae": nera, sopra a tutte le altre */
+.folder.open { --f: var(--fg); --t: var(--bg); z-index: 20; }
 
-/* la linguetta, su tre colonne a scaletta */
+/* la linguetta: angolo arrotondato a sinistra, curva morbida a destra */
 .tab {
   position: relative; z-index: 1;
   display: flex;
-  width: calc(100% / 3);
+  width: 58%;
   height: var(--T);
-  margin-left: calc(100% / 3 * var(--col));
   margin-bottom: calc(var(--line) * -1);   /* copre il filo della cartella sotto la linguetta */
   color: var(--t);
   cursor: pointer;
-  letter-spacing: -0.02em;
 }
-.flank { flex: none; width: var(--flank); height: 100%; display: block; overflow: visible; }
-.flank .fill { fill: var(--f); }
-.flank .line { fill: none; stroke: var(--fg); stroke-width: var(--line); vector-effect: non-scaling-stroke; }
 .label {
   flex: 1; min-width: 0;
-  display: flex; align-items: center; justify-content: center;
-  margin: 0 -1px;  /* niente spiragli tra curve e centro */
+  display: flex; align-items: center;
+  padding: 0 .8em;
+  margin-right: -1px;  /* niente spiragli tra nome e curva */
   background: var(--f);
-  border-top: var(--line) solid var(--fg);
+  border: var(--line) solid var(--fg);
+  border-width: var(--line) 0 0 var(--line);
+  border-top-left-radius: var(--r);
   white-space: nowrap;
   overflow: hidden;
 }
 .label > span { overflow: hidden; text-overflow: ellipsis; }
-.tab:hover .label { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .14em; }
-.folder.open .tab:hover .label { text-decoration: none; }
+.flank { flex: none; width: var(--flank); height: 100%; display: block; overflow: visible; }
+.flank .fill { fill: var(--f); }
+.flank .line { fill: none; stroke: var(--fg); stroke-width: var(--line); vector-effect: non-scaling-stroke; }
+.tab:hover .label > span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.folder.open .tab:hover .label > span { text-decoration: none; }
 
-/* il corpo della cartella: chiuso è alto quanto una linguetta */
+/* il corpo della cartella */
 .body {
+  min-height: var(--body);
   background: var(--f);
   color: var(--t);
   border: var(--line) solid var(--fg);
-  padding-bottom: var(--T);
+  border-radius: 0 var(--r) var(--r) var(--r);
   transition: background .25s, color .25s;
 }
 
@@ -183,8 +193,9 @@ footer {
 
 /* ============ Telefono ============ */
 @media (max-width: 700px) {
-  :root { --tab-size: 17px; }
-  .tab { width: 72%; margin-left: calc(14% * var(--col)); }
+  :root { --tab-size: 15px; }
+  .stack { --w: 84%; }
+  .tab { width: 80%; }
   .panel-inner { padding: var(--pad); }
   .meta { grid-template-columns: 2.5em 1fr; }
   .meta .date { grid-column: 2; text-align: left; }

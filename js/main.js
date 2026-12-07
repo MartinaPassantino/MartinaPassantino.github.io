@@ -21,9 +21,11 @@ const folders = [
   ...PROJECTS,
 ];
 
-/* ---------- La linguetta: due curve disegnate + il nome ---------- */
-const FLANK_L = `<svg class="flank" viewBox="0 0 30 40" preserveAspectRatio="none" aria-hidden="true">
-  <path class="fill" d="M0 40C15 40 13 0 30 0V41H0Z"/><path class="line" d="M0 40C15 40 13 0 30 0"/></svg>`;
+/* ---------- Posizione delle schede: sparse, una sopra l'altra ----------
+   0 = tutta a sinistra, 1 = tutta a destra (cambia i numeri per spostarle) */
+const SPREAD = [0.08, 0.3, 0.62, 0, 0.42, 0.18, 0.7, 0.36];
+
+/* ---------- La linguetta: il nome + la curva che scende sulla cartella ---------- */
 const FLANK_R = `<svg class="flank" viewBox="0 0 30 40" preserveAspectRatio="none" aria-hidden="true">
   <path class="fill" d="M0 0C17 0 15 40 30 40V41H0Z"/><path class="line" d="M0 0C17 0 15 40 30 40"/></svg>`;
 
@@ -66,9 +68,9 @@ const projectBody = (p, n) => {
 };
 
 const folder = (f, i) => `
-  <section class="folder" id="${f.slug}" style="--col:${i % 3}; --i:${i}">
+  <section class="folder" id="${f.slug}" style="--x:${SPREAD[i % SPREAD.length]}; --i:${i}">
     <a class="tab" href="#${f.slug}">
-      ${FLANK_L}<span class="label"><span>${h(f.title)}${PIL}</span></span>${FLANK_R}
+      <span class="label"><span>${h(f.title)}${PIL}</span></span>${FLANK_R}
     </a>
     <div class="body">
       <div class="panel"><div><div class="panel-inner">${f.cv ? cvBody() : projectBody(f, i)}</div></div></div>
