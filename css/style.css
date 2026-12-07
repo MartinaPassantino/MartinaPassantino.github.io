@@ -7,7 +7,7 @@
   --hidden-opacity-selected: .5;  /* la stessa, sul titolo selezionato (bianco su nero) */
   --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --size: clamp(32px, 5.8vw, 92px);  /* grandezza della lista */
-  --intro-size: clamp(18px, 1.9vw, 28px);  /* grandezza della descrizione */
+  --intro-size: clamp(20px, 2.4vw, 38px);  /* grandezza della descrizione */
   --small: 14px;
   --pad: clamp(12px, 1.4vw, 20px);
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -38,12 +38,33 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .crumbs { margin-bottom: calc(var(--pad) * 1.5); animation: rise .6s var(--ease) both; }
 .crumbs .home:hover { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .1em; }
 
-/* la breve descrizione sotto il nome */
+/* ============ Schermata di caricamento ============ */
+#loader {
+  position: fixed; inset: 0; z-index: 100;
+  background: var(--bg);
+  padding: var(--pad);
+  display: flex; flex-direction: column; justify-content: space-between;
+  transition: opacity .5s var(--ease), visibility .5s;
+  cursor: pointer;
+}
+#loader p {
+  font-size: var(--intro-size);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+#loader .count {
+  font-size: var(--size);
+  line-height: .98;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+#loader.done { opacity: 0; visibility: hidden; }
+
+/* la breve descrizione sotto il nome (a tutta larghezza) */
 .intro {
   font-size: var(--intro-size);
   line-height: 1.2;
   letter-spacing: -0.015em;
-  max-width: 24em;
   margin-bottom: calc(var(--pad) * 3);
   animation: rise .6s var(--ease) both;
   animation-delay: .04s;
