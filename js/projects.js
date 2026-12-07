@@ -1,0 +1,51 @@
+/*
+  ============================================================
+  I TUOI DATI E I TUOI PROGETTI
+  ============================================================
+  Per ogni progetto basta il titolo: gli altri campi si possono
+  aggiungere quando sono pronti (quelli vuoti non vengono mostrati).
+  - slug:        nome breve senza spazi (usato nell'indirizzo della pagina)
+  - type:        tipologia (Libro, Rivista…): serve per le cartelle, vedi FOLDERS
+  - year, client, role, format, description: testi del progetto
+  - images:      percorsi delle immagini dentro /images/progetti/
+                 (la prima è usata anche come anteprima)
+  L'ordine nella lista è l'ordine sul sito.
+  ============================================================
+*/
+
+const SITE = {
+  name: "Martina Passantino",
+  owner: "Martina Passantino",
+  role: "Graphic & Editorial Designer",
+  city: "Milano, Italia",            // DA CONFERMARE
+  email: "ciao@nomecognome.it",     // DA CAMBIARE
+  instagram: "https://instagram.com/",
+  linkedin: "https://linkedin.com/",
+  updated: "12.2026",
+  // Testo della cartella "C.V." (DA SCRIVERE: per ora è un esempio)
+  bio: "Martina Passantino è una graphic designer specializzata in progettazione editoriale.",
+  cv: [
+    ["2025—", "Esempio, Editorial Designer"],
+    ["2023", "Esempio, Formazione"],
+  ],
+};
+
+/*
+  LE CARTELLE della pagina iniziale (la prima è sempre "C.V.").
+  Ogni progetto finisce nella cartella della sua "type".
+  Finché questo elenco è vuoto, tutti i progetti stanno in un'unica cartella "Progetti".
+  Esempio:
+    { type: "Libro", name: "Libri" },
+    { type: "Rivista", name: "Riviste" },
+*/
+const FOLDERS = [];
+
+const PROJECTS = [
+  { slug: "pov-points-of-view", title: "PoV – Points of View", images: [] },
+  { slug: "il-cammino-di-santiago", title: "Il Cammino di Santiago", images: [] },
+  { slug: "oltre-il-muro", title: "Oltre il muro", images: [] },
+  { slug: "lettere-urbane", title: "Lettere urbane", images: [] },
+  { slug: "e-ora", title: "E ora?", images: [] },
+  { slug: "in-memoria-di-ko", title: "In memoria di KO", images: [] },
+  { slug: "nonno-nunzio", title: "Nonno nunzio", images: [] },
+];
