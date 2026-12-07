@@ -16,8 +16,8 @@
 const SITE = {
   name: "Martina Passantino",
   owner: "Martina Passantino",
-  role: "Graphic & Editorial Designer",
-  city: "Milano, Italia",            // DA CONFERMARE
+  // La frase in fondo alla pagina
+  tagline: "Editorial & book designer. Born in Palermo, based (for now) in Catania.",
   email: "ciao@nomecognome.it",     // DA CAMBIARE
   instagram: "https://instagram.com/",
   linkedin: "https://linkedin.com/",

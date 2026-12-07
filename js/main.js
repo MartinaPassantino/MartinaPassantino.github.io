@@ -73,7 +73,7 @@ const row = (f, p, last) => `
 const footer = `
   <footer>
     <a href="mailto:${SITE.email}">${SITE.email}</a>
-    <span>${h(SITE.role)}, ${h(SITE.city)}</span>
+    <span>${h(SITE.tagline)}</span>
     <span>${h("Ultimo aggiornamento:")} ${SITE.updated}</span>
     <button id="toggle-hc" type="button"></button>
   </footer>

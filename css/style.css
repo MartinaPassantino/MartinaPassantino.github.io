@@ -135,8 +135,10 @@ sup {
 .links { display: flex; gap: 1.4em; flex-wrap: wrap; }
 
 /* link piccoli: sottolineati */
-.links a, footer a, .back a, #toggle-hc { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.links a:hover, footer a:hover, .back a:hover, #toggle-hc:hover { text-decoration-thickness: 2px; }
+.links a, .back a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.links a:hover, .back a:hover { text-decoration-thickness: 2px; }
+/* nel footer niente sottolineato */
+footer a, #toggle-hc { text-decoration: none; }
 
 .back { font-size: var(--small); margin-top: calc(var(--pad) * 3); }
 
