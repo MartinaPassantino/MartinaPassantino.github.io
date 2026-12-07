@@ -84,7 +84,7 @@ function renderDesk() {
   page.className = "desk-view";
   page.innerHTML = `
     <header class="crumbs"><span>${h(SITE.name)}</span>${PIL}</header>
-    ${SITE.intro ? `<p class="intro">${h(SITE.intro)}${PIL}</p>` : ""}
+    ${SITE.intro ? `<p class="intro">${h(SITE.intro.replace(/ (\S+)$/, ""))} <span class="nobr">${h(SITE.intro.split(" ").pop())}${PIL}</span></p>` : ""}
     <ul class="list desk">
       ${folders.map((f, i) => `
         <li class="item">
@@ -195,24 +195,3 @@ function setHC(on) {
 
 window.addEventListener("hashchange", render);
 render();
-
-/* ---------- Schermata di caricamento (una volta per visita) ---------- */
-(function loader() {
-  const lines = SITE.loading || [];
-  let seen = false;
-  try { seen = sessionStorage.getItem("loaded") === "1"; sessionStorage.setItem("loaded", "1"); } catch (e) {}
-  if (!lines.length || seen) return;
-  const el = document.createElement("div");
-  el.id = "loader";
-  el.innerHTML = `<p>${h(lines[Math.floor(Math.random() * lines.length)])}${PIL}</p><span class="count">00%</span>`;
-  document.body.appendChild(el);
-  const count = el.querySelector(".count");
-  const t0 = performance.now(), dur = 2200;
-  const close = () => { el.classList.add("done"); setTimeout(() => el.remove(), 600); };
-  el.addEventListener("click", close);
-  (function tick(now) {
-    const k = Math.min(1, (now - t0) / dur);
-    count.innerHTML = `${pad2(Math.round(k * 100))}%${k === 1 ? EOS : ""}`;
-    k < 1 ? requestAnimationFrame(tick) : setTimeout(close, 350);
-  })(t0);
-})();
