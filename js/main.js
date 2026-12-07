@@ -1,14 +1,12 @@
-/* Martina Passantino — il sito si apre con un elenco di cartelle.
-   - Pagina iniziale: le cartelle scritte come in un elenco di file (C.V./, Riviste/, …)
-     una per tipologia, vedi FOLDERS in projects.js
-   - Clic su una cartella: si apre e mostra i suoi progetti in lista
-   - Clic su un progetto: immagini e testo si aprono sotto il titolo
+/* Martina Passantino — la pagina è una pila di cartelle d'archivio.
+   - Ogni progetto (più il C.V.) è una cartella con la sua linguetta
+   - Le linguette si alternano su tre colonne, come in uno schedario
+   - Clic su una linguetta: la cartella si apre (diventa nera) e mostra il contenuto
    I "caratteri nascosti" (· spazio, ¶ fine paragrafo, » tabulazione, # fine storia)
    sono disegnati come in InDesign e si accendono/spengono dal footer. */
 
 const page = document.getElementById("page");
 const pad2 = (n) => String(n).padStart(2, "0");
-const slugify = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /* ---------- Caratteri nascosti ---------- */
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -17,25 +15,24 @@ const PIL = '<span class="hc pil" aria-hidden="true">¶</span>';
 const TAB = '<span class="hc tab" aria-hidden="true">»</span>';
 const EOS = '<span class="hc eos" aria-hidden="true">#</span>';
 
-/* ---------- Le cartelle ---------- */
+/* ---------- Le cartelle: prima il C.V., poi i progetti ---------- */
 const folders = [
-  { id: "cv", name: "C.V.", cv: true },
-  ...FOLDERS.map((f) => ({ id: slugify(f.name), name: f.name, items: PROJECTS.filter((p) => p.type === f.type) })),
-].filter((f) => f.cv || f.items.length);
-// Progetti senza tipologia (o con una non elencata in FOLDERS) finiscono in "Progetti" / "Altro"
-const known = new Set(FOLDERS.map((f) => f.type));
-const others = PROJECTS.filter((p) => !known.has(p.type));
-if (others.length) {
-  const name = FOLDERS.length ? "Altro" : "Progetti";
-  folders.push({ id: slugify(name), name, items: others });
-}
+  { slug: "cv", title: "C.V.", cv: true },
+  ...PROJECTS,
+];
 
+/* ---------- La linguetta: due curve disegnate + il nome ---------- */
+const FLANK_L = `<svg class="flank" viewBox="0 0 30 40" preserveAspectRatio="none" aria-hidden="true">
+  <path class="fill" d="M0 40C15 40 13 0 30 0V41H0Z"/><path class="line" d="M0 40C15 40 13 0 30 0"/></svg>`;
+const FLANK_R = `<svg class="flank" viewBox="0 0 30 40" preserveAspectRatio="none" aria-hidden="true">
+  <path class="fill" d="M0 0C17 0 15 40 30 40V41H0Z"/><path class="line" d="M0 0C17 0 15 40 30 40"/></svg>`;
 
 /* ---------- Contenuti ---------- */
 const cvBody = () => `
-  <div class="text">
-    <p class="lead">${h(SITE.bio)}${PIL}</p>
-    <div>
+  <div class="meta">
+    <span class="num">00</span>
+    <div class="desc">
+      <p>${h(SITE.bio)}${PIL}</p>
       <ul class="cv">${SITE.cv.map(([y, t]) => `<li><span>${h(y)}</span>${TAB}${h(t)}${PIL}</li>`).join("")}</ul>
       <p class="links">
         <a href="mailto:${SITE.email}">${SITE.email}</a>
@@ -43,119 +40,88 @@ const cvBody = () => `
         <a href="${SITE.linkedin}" target="_blank" rel="noopener">LinkedIn</a>${EOS}
       </p>
     </div>
+    <span class="date"></span>
   </div>`;
 
 // I campi vuoti non vengono mostrati; se non c'è ancora niente, appare "In arrivo"
-const projectBody = (p) => {
+const projectBody = (p, n) => {
   const images = p.images || [];
-  const facts = [["Committente", p.client], ["Anno", p.year], ["Ruolo", p.role], ["Formato", p.format]].filter(([, v]) => v);
-  if (!images.length && !p.description && !facts.length) return `<p class="lead">${h("In arrivo")}${EOS}</p>`;
+  const facts = [["Committente", p.client], ["Ruolo", p.role], ["Formato", p.format]].filter(([, v]) => v);
   return `
+  <div class="meta">
+    <span class="num">${pad2(n)}</span>
+    <div class="desc">
+      <p>${h(p.description || "In arrivo")}${facts.length ? PIL : EOS}</p>
+      ${facts.length ? `<dl class="facts">${facts.map(([k, v], i) => `<dt>${h(k)}${TAB}</dt><dd>${h(v)}${i === facts.length - 1 ? EOS : PIL}</dd>`).join("")}</dl>` : ""}
+    </div>
+    <span class="date">${p.year ? h(String(p.year)) : ""}</span>
+  </div>
   ${images.length ? `<div class="strip">
-    ${images.map((src, n) => `
+    ${images.map((src, i) => `
       <figure>
-        <img src="${src}" alt="${esc(p.title)}, ${n + 1}" loading="lazy" draggable="false">
-        <figcaption>${pad2(n + 1)}/${pad2(images.length)}</figcaption>
+        <img src="${src}" alt="${esc(p.title)}, ${i + 1}" loading="lazy" draggable="false">
+        <figcaption>${pad2(i + 1)}/${pad2(images.length)}</figcaption>
       </figure>`).join("")}
-  </div>` : ""}
-  <div class="text">
-    ${p.description ? `<p class="lead">${h(p.description)}${PIL}</p>` : "<div></div>"}
-    <dl class="facts">${facts.map(([k, v]) => `<dt>${h(k)}${TAB}</dt><dd>${h(v)}${PIL}</dd>`).join("")}</dl>
-  </div>`;
+  </div>` : ""}`;
 };
 
-const row = (f, p, last) => `
-  <li class="item" id="${p.slug}">
-    <a href="#${f.id}/${p.slug}" class="row">${h(p.title)}${p.year ? `<sup>${p.year}</sup>` : ""}${last ? EOS : PIL}</a>
-    <div class="panel"><div><div class="panel-inner">${projectBody(p)}</div></div></div>
-  </li>`;
-
-const footer = `
-  <footer>
-    <a href="mailto:${SITE.email}">${SITE.email}</a>
-    <span>${h(SITE.tagline)}</span>
-    <span>${h("Ultimo aggiornamento:")} ${SITE.updated}</span>
-    <button id="toggle-hc" type="button"></button>
-  </footer>
-  <img class="preview" id="preview" alt="">`;
-
-/* ---------- Le due viste ---------- */
-function renderDesk() {
-  page.className = "desk-view";
-  page.innerHTML = `
-    <header class="crumbs"><span>${h(SITE.name)}</span>${PIL}</header>
-    <ul class="list desk">
-      ${folders.map((f, i) => `
-        <li class="item">
-          <a class="row folder" href="#${f.id}">${h(f.name)}/${f.items ? `<sup>${f.items.length}</sup>` : ""}${i === folders.length - 1 ? EOS : PIL}</a>
-        </li>`).join("")}
-    </ul>
-    ${footer}`;
-}
-
-function renderFolder(f, openSlug) {
-  page.className = "folder-view";
-  const items = f.items || [];
-  page.innerHTML = `
-    <header class="crumbs">
-      <a href="#" class="home">${h(SITE.name)}</a>/${h(f.name)}/${PIL}
-    </header>
-    ${f.cv
-      ? `<div class="cv-view">${cvBody()}</div>`
-      : `<ul class="list">${items.map((p, i) => row(f, p, i === items.length - 1)).join("")}</ul>`}
-    <p class="back"><a href="#">←${h(" Tutte le cartelle")}</a></p>
-    ${footer}`;
-  if (openSlug) openItem(openSlug, false);
-}
+const folder = (f, i) => `
+  <section class="folder" id="${f.slug}" style="--col:${i % 3}; --i:${i}">
+    <a class="tab" href="#${f.slug}">
+      ${FLANK_L}<span class="label"><span>${h(f.title)}${PIL}</span></span>${FLANK_R}
+    </a>
+    <div class="body">
+      <div class="panel"><div><div class="panel-inner">${f.cv ? cvBody() : projectBody(f, i)}</div></div></div>
+    </div>
+  </section>`;
 
 function render() {
-  const [fid, pid] = location.hash.slice(1).split("/");
-  const f = folders.find((x) => x.id === fid);
-  f ? renderFolder(f, pid) : renderDesk();
+  page.innerHTML = `
+    <header class="crumbs">
+      <p class="path">${h("Archivio / Progetti editoriali")}</p>
+      <h1>${h(SITE.name)}${PIL}</h1>
+    </header>
+    <div class="stack">${folders.map(folder).join("")}</div>
+    <footer>
+      <a href="mailto:${SITE.email}">${SITE.email}</a>
+      <span>${h(SITE.tagline)}</span>
+      <span>${h("Ultimo aggiornamento:")} ${SITE.updated}</span>
+      <button id="toggle-hc" type="button"></button>
+    </footer>
+    <img class="preview" id="preview" alt="">`;
   setHC(hcOn);
-  window.scrollTo(0, 0);
+  // vecchi link tipo #progetti/slug: vale l'ultima parte
+  openFolder(location.hash.slice(1).split("/").pop(), false);
 }
 
-/* ---------- Apri / chiudi un progetto dentro la cartella ---------- */
-function openItem(slug, scroll) {
+/* ---------- Apri / chiudi una cartella (una alla volta) ---------- */
+function openFolder(slug, scroll) {
   const el = slug && document.getElementById(slug);
-  const valid = !!(el && el.querySelector(".panel"));
-  document.querySelectorAll(".item").forEach((li) => li.classList.toggle("open", valid && li === el));
-  page.classList.toggle("has-open", valid);
-  const fid = location.hash.slice(1).split("/")[0];
-  history.replaceState(null, "", `#${fid}${valid ? "/" + slug : ""}`);
-  if (valid && scroll) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+  const valid = !!(el && el.classList.contains("folder"));
+  document.querySelectorAll(".folder").forEach((f) => f.classList.toggle("open", valid && f === el));
+  history.replaceState(null, "", valid ? `#${slug}` : location.pathname + location.search);
+  if (valid && scroll) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
 }
 
 page.addEventListener("click", (e) => {
-  // apertura cartella con animazione
-  const folder = e.target.closest(".folder");
-  if (folder) {
-    e.preventDefault();
-    if (folder.classList.contains("opening")) return;
-    folder.classList.add("opening");
-    page.classList.add("leaving");
-    setTimeout(() => (location.hash = folder.getAttribute("href")), 280);
-    return;
-  }
-  const r = e.target.closest(".row");
-  if (r) {
+  const tab = e.target.closest(".tab");
+  if (tab) {
     e.preventDefault();
     hidePreview();
-    const li = r.parentElement;
-    openItem(li.classList.contains("open") ? null : li.id, true);
+    const f = tab.parentElement;
+    openFolder(f.classList.contains("open") ? null : f.id, true);
     return;
   }
   if (e.target.closest("#toggle-hc")) setHC(!hcOn);
 });
 
-/* ---------- Anteprima che segue il mouse (sui progetti chiusi) ---------- */
+/* ---------- Anteprima che segue il mouse (sulle cartelle chiuse con immagini) ---------- */
 const hidePreview = () => document.getElementById("preview")?.classList.remove("visible");
 page.addEventListener("mouseover", (e) => {
   const preview = document.getElementById("preview");
-  const r = e.target.closest(".row");
-  const p = r && PROJECTS.find((x) => x.slug === r.parentElement.id);
-  if (!preview || !p || !(p.images || []).length || r.parentElement.classList.contains("open")) return hidePreview();
+  const tab = e.target.closest(".tab");
+  const p = tab && PROJECTS.find((x) => x.slug === tab.parentElement.id);
+  if (!preview || !p || !(p.images || []).length || tab.parentElement.classList.contains("open")) return hidePreview();
   if (preview.getAttribute("src") !== p.images[0]) preview.src = p.images[0];
   preview.classList.add("visible");
 });
@@ -192,5 +158,5 @@ function setHC(on) {
   try { localStorage.setItem("hc", on ? "1" : "0"); } catch (e) {}
 }
 
-window.addEventListener("hashchange", render);
+window.addEventListener("hashchange", () => openFolder(location.hash.slice(1).split("/").pop(), true));
 render();
