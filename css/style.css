@@ -1,15 +1,13 @@
 /* ============ Impostazioni (cambia qui font e grandezze) ============ */
-/* Solo bianco e nero: le cartelle sono disegnate a filo, quella aperta è nera. */
+/* Solo bianco e nero: le gerarchie si fanno con la grandezza del testo. */
 :root {
   --bg: #fff;
   --fg: #000;
   --hidden-opacity: .25;  /* trasparenza dei caratteri nascosti (0 = invisibili, 1 = neri pieni) */
-  --hidden-opacity-selected: .5;  /* la stessa, sulla cartella aperta (bianco su nero) */
+  --hidden-opacity-selected: .5;  /* la stessa, sul titolo selezionato (bianco su nero) */
   --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --size: clamp(32px, 5.8vw, 92px);    /* grandezza del nome in alto */
-  --tab-size: clamp(15px, 1.4vw, 20px); /* grandezza dei nomi sulle linguette */
+  --size: clamp(32px, 5.8vw, 92px);  /* grandezza della lista */
   --small: 14px;
-  --line: 1px;                          /* spessore del filo delle cartelle */
   --pad: clamp(12px, 1.4vw, 20px);
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
@@ -27,86 +25,59 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
 ::selection { background: var(--fg); color: var(--bg); }
 
+/* il footer resta in fondo alla pagina */
 #page { min-height: calc(100vh - var(--pad) * 2); display: flex; flex-direction: column; }
 
-/* ============ Intestazione ============ */
-.crumbs { margin-bottom: calc(var(--pad) * 2.5); animation: rise .6s var(--ease) both; }
-.crumbs .path { font-size: var(--small); margin-bottom: .6em; }
-.crumbs h1 {
+/* ============ Testo grande: intestazione e liste ============ */
+.crumbs, .item {
   font-size: var(--size);
-  font-weight: inherit;
   line-height: .98;
   letter-spacing: -0.035em;
 }
+.crumbs { margin-bottom: calc(var(--pad) * 1.5); animation: rise .6s var(--ease) both; }
+.crumbs .home:hover { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .1em; }
 
-/* ============ Le cartelle: schede sparse, una sopra l'altra ============ */
-/* --w larghezza di una scheda, --T altezza della linguetta,
-   --peek quanto si vede di ogni scheda prima che la successiva la copra */
-.stack {
-  --w: 44%;
-  --T: calc(var(--tab-size) * 2.3);
-  --flank: calc(var(--T) * .9);
-  --body: calc(var(--tab-size) * 9);
-  --peek: calc(var(--tab-size) * 3.6);
-  --r: calc(var(--tab-size) * .7);   /* arrotondamento degli angoli */
-  font-size: var(--tab-size);
-  padding-bottom: var(--pad);
+.list { list-style: none; }
+.item { animation: rise .7s var(--ease) both; }
+.row { cursor: pointer; }
+/* passando sopra: sottolineato */
+.row:hover {
+  text-decoration: underline;
+  text-decoration-thickness: .06em;
+  text-underline-offset: .1em;
 }
-.folder {
-  --f: var(--bg);   /* colore della cartella */
-  --t: var(--fg);   /* colore del testo */
-  position: relative;
-  width: var(--w);
-  margin-left: calc((100% - var(--w)) * var(--x));
-  margin-top: calc(var(--peek) - var(--T) - var(--body));
-  animation: rise .7s var(--ease) both;
-  animation-delay: calc(var(--i) * .04s);
+/* progetto aperto: selezionato, testo bianco su rettangolo nero, finché resta aperto */
+.item.open > .row {
+  background: var(--fg);
+  color: var(--bg);
+  text-decoration: none;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
-.folder:first-child { margin-top: 0; }
-/* la cartella aperta si "estrae": nera, sopra a tutte le altre */
-.folder.open { --f: var(--fg); --t: var(--bg); z-index: 20; }
+/* sulla selezione nera i caratteri nascosti sono bianchi in trasparenza
+   (un po' meno trasparenti, altrimenti sul nero quasi spariscono) */
+.item.open > .row .hc,
+.item.open > .row .sp::after,
+.folder.opening .hc,
+.folder.opening .sp::after { color: var(--bg); opacity: var(--hidden-opacity-selected); }
+sup {
+  font-size: .22em;
+  letter-spacing: 0;
+  vertical-align: top;
+  position: relative; top: .55em;
+  margin-left: .35em;
+  font-variant-numeric: tabular-nums;
+  display: inline-block;   /* niente sottolineatura sul numero */
+}
 
-/* la linguetta: angolo arrotondato a sinistra, curva morbida a destra */
-.tab {
-  position: relative; z-index: 1;
-  display: flex;
-  width: 58%;
-  height: var(--T);
-  margin-bottom: calc(var(--line) * -1);   /* copre il filo della cartella sotto la linguetta */
-  color: var(--t);
-  cursor: pointer;
-}
-.label {
-  flex: 1; min-width: 0;
-  display: flex; align-items: center;
-  padding: 0 .8em;
-  margin-right: -1px;  /* niente spiragli tra nome e curva */
-  background: var(--f);
-  border: var(--line) solid var(--fg);
-  border-width: var(--line) 0 0 var(--line);
-  border-top-left-radius: var(--r);
-  white-space: nowrap;
-  overflow: hidden;
-}
-.label > span { overflow: hidden; text-overflow: ellipsis; }
-.flank { flex: none; width: var(--flank); height: 100%; display: block; overflow: visible; }
-.flank .fill { fill: var(--f); }
-.flank .line { fill: none; stroke: var(--fg); stroke-width: var(--line); vector-effect: non-scaling-stroke; }
-.tab:hover .label > span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-.folder.open .tab:hover .label > span { text-decoration: none; }
-
-/* il corpo della cartella */
-.body {
-  min-height: var(--body);
-  background: var(--f);
-  color: var(--t);
-  border: var(--line) solid var(--fg);
-  border-radius: 0 var(--r) var(--r) var(--r);
-  transition: background .25s, color .25s;
-}
+/* cartella cliccata: si "seleziona" in nero, poi si apre */
+.folder.opening { background: var(--fg); color: var(--bg); text-decoration: none; }
+#page.leaving .folder:not(.opening) { opacity: .15; transition: opacity .25s; }
 
 /* ============ Caratteri nascosti (stile InDesign) ============ */
+/* stessa grandezza del testo, solo più trasparenti */
 .sp { position: relative; }
+/* inline-block: così i segni non vengono sottolineati insieme al titolo */
 .hc { display: none; letter-spacing: 0; opacity: var(--hidden-opacity); }
 .hc-on .hc { display: inline-block; }
 .hc-on .sp::after {
@@ -118,10 +89,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .hc.tab { margin: 0 .3em 0 .1em; }
 .hc.pil, .hc.eos { margin-left: .04em; }
-/* sulla cartella aperta (nera) i caratteri nascosti sono bianchi in trasparenza */
-.folder.open .hc, .folder.open .sp::after { opacity: var(--hidden-opacity-selected); }
 
-/* ============ Contenuto che si apre dentro la cartella ============ */
+/* ============ Pannello che si apre sotto il titolo ============ */
 .panel {
   display: grid;
   grid-template-rows: 0fr;
@@ -131,24 +100,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   letter-spacing: 0;
 }
 .panel > div { overflow: hidden; min-height: 0; }
-.folder.open .panel { grid-template-rows: 1fr; }
-.panel-inner { padding: calc(var(--pad) * 1.6) calc(var(--pad) * 2.5) calc(var(--pad) * 2); }
-
-/* numero · testo · anno, come una scheda d'archivio */
-.meta {
-  display: grid;
-  grid-template-columns: 8em minmax(0, 30em) 1fr;
-  gap: var(--pad);
-  margin-bottom: calc(var(--pad) * 3);
-  font-variant-numeric: tabular-nums;
-}
-.meta .date { text-align: right; }
-.desc > * + * { margin-top: 1em; }
-.facts { display: grid; grid-template-columns: 8em 1fr; row-gap: .15em; }
-.cv { list-style: none; }
-.cv li > span:first-child { display: inline-block; min-width: 4.5em; }
-.links { display: flex; gap: 1.4em; flex-wrap: wrap; }
-.links a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.item.open > .panel { grid-template-rows: 1fr; }
+.panel-inner { padding: calc(var(--pad) * 1.2) 0 calc(var(--pad) * 3); }
 
 /* Immagini in fila, scorrono in orizzontale (anche trascinando) */
 .strip {
@@ -158,12 +111,36 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   cursor: grab;
+  margin-bottom: calc(var(--pad) * 1.5);
 }
 .strip::-webkit-scrollbar { display: none; }
 .strip.dragging { cursor: grabbing; scroll-snap-type: none; }
 .strip figure { flex: none; scroll-snap-align: start; }
-.strip img { display: block; height: min(60vh, 640px); width: auto; user-select: none; }
+.strip img { display: block; height: min(64vh, 680px); width: auto; user-select: none; }
 .strip figcaption { margin-top: .4em; font-variant-numeric: tabular-nums; }
+
+.text {
+  display: grid;
+  grid-template-columns: minmax(0, 36em) minmax(0, 24em);
+  gap: calc(var(--pad) * 4);
+}
+.lead { font-size: 17px; line-height: 1.35; letter-spacing: -0.005em; }
+.facts { display: grid; grid-template-columns: 8em 1fr; row-gap: .15em; align-content: start; }
+
+.cv-view { font-size: var(--small); line-height: 1.4; animation: rise .6s var(--ease) both; }
+.cv { list-style: none; margin-bottom: 1.2em; }
+.cv li { padding: .3em 0; border-top: 1px solid var(--fg); }
+.cv li:last-child { border-bottom: 1px solid var(--fg); }
+.cv li > span:first-child { display: inline-block; min-width: 4.5em; font-variant-numeric: tabular-nums; }
+.links { display: flex; gap: 1.4em; flex-wrap: wrap; }
+
+/* link piccoli: sottolineati */
+.links a, .back a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.links a:hover, .back a:hover { text-decoration-thickness: 2px; }
+/* nel footer niente sottolineato */
+footer a, #toggle-hc { text-decoration: none; }
+
+.back { font-size: var(--small); margin-top: calc(var(--pad) * 3); }
 
 /* ============ Footer ============ */
 footer {
@@ -186,6 +163,13 @@ footer {
 .preview.visible { opacity: 1; }
 
 /* ============ Animazioni ============ */
+.item:nth-child(2) { animation-delay: .04s; }
+.item:nth-child(3) { animation-delay: .08s; }
+.item:nth-child(4) { animation-delay: .12s; }
+.item:nth-child(5) { animation-delay: .16s; }
+.item:nth-child(6) { animation-delay: .2s; }
+.item:nth-child(7) { animation-delay: .24s; }
+.item:nth-child(n+8) { animation-delay: .28s; }
 @keyframes rise { from { opacity: 0; transform: translateY(.25em); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -193,13 +177,8 @@ footer {
 
 /* ============ Telefono ============ */
 @media (max-width: 700px) {
-  :root { --tab-size: 15px; }
-  .stack { --w: 84%; }
-  .tab { width: 80%; }
-  .panel-inner { padding: var(--pad); }
-  .meta { grid-template-columns: 2.5em 1fr; }
-  .meta .date { grid-column: 2; text-align: left; }
-  .strip img { height: 46vh; }
+  .text { grid-template-columns: 1fr; gap: calc(var(--pad) * 1.5); }
+  .strip img { height: 50vh; }
   .preview { display: none; }
   footer { flex-direction: column; align-items: flex-start; }
 }
