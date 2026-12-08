@@ -114,7 +114,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
    così le linee sottili ravvicinate non "sfarfallano" sul fondo nero */
 .side.has-detail .facts,
 .side.has-detail .facts dt,
-.side.has-detail .facts dd { border-color: color-mix(in srgb, currentColor 40%, transparent); }
+.side.has-detail .facts dd { border-color: color-mix(in srgb, currentColor 28%, transparent); }
 .side.has-detail .facts dt,
 .side.has-detail .facts dd { padding: .5em 0 .45em; }
 .side.has-detail ::selection { background: var(--bg); color: var(--fg); }
