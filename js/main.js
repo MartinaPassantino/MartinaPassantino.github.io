@@ -77,14 +77,14 @@ const cvBody = () => `
   <div class="text">
     <div>
       ${SITE.cv.map((sec) => `
-        <h3 class="group cv-head">${h(S(sec.section))}${PIL}</h3>
+        <h3 class="cv-head">${h(S(sec.section))}${PIL}</h3>
         <dl class="facts cv">${sec.items.map(([y, x]) => `<dt>${h(t(y))}${TAB}</dt><dd>${cvLines(t(x))}${PIL}</dd>`).join("")}</dl>`).join("")}
-      <p class="links">
-        <a href="mailto:${SITE.email}">${SITE.email}</a>
-        <a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram</a>
-        <a href="${SITE.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
-      </p>
     </div>
+    <p class="links cv-links">
+      <a class="mail" href="mailto:${SITE.email}">${SITE.email}</a>
+      <a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram</a>
+      <a href="${SITE.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
   </div>`;
 
 // I campi vuoti non vengono mostrati; se non c'è ancora niente, appare "In arrivo"
