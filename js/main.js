@@ -22,13 +22,19 @@ const EOS = '<span class="hc eos" aria-hidden="true">#</span>';
 const STR = {
   it: { updated: "Ultimo aggiornamento:", hcHide: "Nascondi caratteri nascosti", hcShow: "Mostra caratteri nascosti",
         back: "Tutte le cartelle", soon: "In arrivo", client: "Committente", category: "Categoria", year: "Anno", role: "Ruolo", format: "Formato",
-        phClient: "Nome del committente", phRole: "Progetto grafico, impaginazione e rilegatura", phFormat: "17 × 24 cm, 160 pagine",
+        course: "Materia", teacher: "Docente", supervisor: "Relatore", collaborators: "Collaboratori",
+        typesetting: "Composizione tipografica", interior: "Allestimento interno", pages: "Pagine", binding: "Rilegatura",
+        thesisCourse: "Tesi di laurea triennale",
+        phTypesetting: "Carattere, corpo e interlinea", phInterior: "Carta, grammatura e stampa", phFormat: "17 × 24 cm", phPages: "160", phBinding: "Brossura cucita",
         phDesc: "Testo di presentazione del progetto. In poche righe racconta il tema e il committente, poi le scelte che danno forma al libro: il formato, la carta, i caratteri, la gabbia e la rilegatura. Segue la sequenza delle immagini.",
         phImg: "Immagine",
         projects: "Progetti", other: "Altro", lang: "English", dark: "Modalità scura", light: "Modalità chiara" },
   en: { updated: "Last updated:", hcHide: "Hide hidden characters", hcShow: "Show hidden characters",
         back: "All folders", soon: "Coming soon", client: "Client", category: "Category", year: "Year", role: "Role", format: "Format",
-        phClient: "Client name", phRole: "Graphic design, layout and binding", phFormat: "17 × 24 cm, 160 pages",
+        course: "Course", teacher: "Lecturer", supervisor: "Supervisor", collaborators: "Collaborators",
+        typesetting: "Typesetting", interior: "Interior", pages: "Pages", binding: "Binding",
+        thesisCourse: "Bachelor’s thesis",
+        phTypesetting: "Typeface, size and leading", phInterior: "Paper, weight and printing", phFormat: "17 × 24 cm", phPages: "160", phBinding: "Sewn paperback",
         phDesc: "Project introduction. In a few lines it describes the subject and the client, then the choices that shape the book: format, paper, typefaces, grid and binding. The sequence of images follows.",
         phImg: "Image",
         projects: "Projects", other: "Other", lang: "Italiano", dark: "Dark mode", light: "Light mode" },
@@ -89,8 +95,18 @@ const phFrame = (ratio, n, tot) => `
 
 const projectBody = (p) => {
   const images = p.images || [];
-  const cats = FOLDERS.filter((f) => types(p).includes(f.type)).map((f) => t(f.name)).join(", ");
-  const facts = [[S("year"), p.year], [S("category"), cats], [S("client"), t(p.client) || S("phClient")], [S("role"), t(p.role) || S("phRole")], [S("format"), t(p.format) || S("phFormat")]].filter(([, v]) => v);
+  // specifiche dal generale al particolare
+  const facts = [
+    [S("year"), p.year],
+    [S("course"), p.thesis ? S("thesisCourse") : t(p.course)],
+    [S(p.thesis ? "supervisor" : "teacher"), t(p.teacher)],
+    [S("collaborators"), t(p.collaborators)],
+    [S("typesetting"), t(p.typesetting) || S("phTypesetting")],
+    [S("interior"), t(p.interior) || S("phInterior")],
+    [S("format"), t(p.format) || S("phFormat")],
+    [S("pages"), t(p.pages) || S("phPages")],
+    [S("binding"), t(p.binding) || S("phBinding")],
+  ].filter(([, v]) => v);
   const tot = PH_RATIOS.length;
   return `
   <div class="text">

@@ -52,17 +52,32 @@ const FOLDERS = [
   { type: "Visual identity", id: "visual-identity", name: { it: "Identità visiva", en: "Visual identity" } },
 ];
 
+/*
+  SPECIFICHE DELLA SCHEDA (dal generale al particolare; quelle vuote non si vedono):
+  - year            Anno
+  - course          Materia (solo progetti universitari)          DA CAMBIARE
+  - teacher         Docente (per la tesi: Relatore)               DA CAMBIARE
+  - thesis: true    progetto di tesi triennale (al posto della materia)
+  - collaborators   Collaboratori                                  DA CAMBIARE
+  - typesetting     Composizione tipografica
+  - interior        Allestimento interno
+  - format          Formato
+  - pages           Pagine
+  - binding         Rilegatura
+  Finché typesetting, interior, format, pages e binding non sono scritti,
+  la scheda mostra dei segnaposto.
+*/
 const PROJECTS = [
   // 2026
-  { slug: "pov-points-of-view", title: "PoV – Points of View", year: 2026, type: ["Visual identity", "Editorial design"], images: [] },
-  { slug: "archivio-fotografico-lettere-urbane", title: "Archivio fotografico Lettere urbane", year: 2026, type: "Editorial design", images: [] },
+  { slug: "pov-points-of-view", title: "PoV – Points of View", year: 2026, type: ["Visual identity", "Editorial design"], collaborators: "Nome Cognome, Nome Cognome", images: [] },
+  { slug: "archivio-fotografico-lettere-urbane", title: "Archivio fotografico Lettere urbane", year: 2026, type: "Editorial design", course: { it: "Nome della materia", en: "Course name" }, teacher: "Prof. Nome Cognome", images: [] },
   // 2025
-  { slug: "lettere-urbane", title: "Lettere urbane", year: 2025, type: "Editorial design", images: [] },
+  { slug: "lettere-urbane", title: "Lettere urbane", year: 2025, type: "Editorial design", thesis: true, teacher: "Prof. Nome Cognome", images: [] },
   // 2024
-  { slug: "oltre-il-muro", title: "Oltre il muro", year: 2024, type: "Editorial design", images: [] },
-  { slug: "e-ora", title: "E ora?", year: 2024, type: "Editorial design", images: [] },
-  { slug: "il-cammino-di-santiago", title: "Il Cammino di Santiago", year: 2024, type: "Visual identity", images: [] },
-  { slug: "nonno-nunzio", title: "Nonno nunzio", year: 2024, type: "Editorial design", images: [] },
+  { slug: "oltre-il-muro", title: "Oltre il muro", year: 2024, type: "Editorial design", course: { it: "Nome della materia", en: "Course name" }, teacher: "Prof. Nome Cognome", images: [] },
+  { slug: "e-ora", title: "E ora?", year: 2024, type: "Editorial design", course: { it: "Nome della materia", en: "Course name" }, teacher: "Prof. Nome Cognome", images: [] },
+  { slug: "il-cammino-di-santiago", title: "Il Cammino di Santiago", year: 2024, type: "Visual identity", course: { it: "Nome della materia", en: "Course name" }, teacher: "Prof. Nome Cognome", collaborators: "Nome Cognome, Nome Cognome", images: [] },
+  { slug: "nonno-nunzio", title: "Nonno nunzio", year: 2024, type: "Editorial design", collaborators: "Nome Cognome, Nome Cognome", images: [] },
   // 2023
-  { slug: "in-memoria-di-ko", title: "In memoria di KO", year: 2023, type: "Editorial design", images: [] },
+  { slug: "in-memoria-di-ko", title: "In memoria di KO", year: 2023, type: "Editorial design", collaborators: "Nome Cognome, Nome Cognome", images: [] },
 ];

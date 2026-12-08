@@ -254,7 +254,7 @@ sup {
   gap: calc(var(--pad) * 4);
 }
 .lead { font-size: 17px; line-height: 1.35; letter-spacing: -0.005em; }
-.facts { display: grid; grid-template-columns: 8em 1fr; row-gap: .15em; align-content: start; }
+.facts { display: grid; grid-template-columns: 13em 1fr; row-gap: .15em; align-content: start; }
 
 .cv-view { font-size: var(--small); line-height: 1.4; animation: rise .6s var(--ease) both; }
 .cv { list-style: none; margin-bottom: 1.2em; }
