@@ -26,9 +26,10 @@ const SITE = {
     it: "Graphic ed editorial designer con sede a Palermo, vive e svolge attualmente la propria attività a Catania (CT). Laureata con Lode in Graphic Design presso l’Accademia di Belle Arti di Palermo, continua i suoi studi frequentando il biennio specialistico in Design per l’Editoria.\n\nCon un forte interesse verso l’editoria, la tipografia e la rilegatoria, orienta la propria ricerca progettuale sull’esplorazione della progettazione editoriale come un’esperienza sensoriale e visiva.",
     en: "Graphic and editorial designer based in Palermo, currently living and working in Catania (CT). After graduating with honours in Graphic Design from the Accademia di Belle Arti di Palermo, she is continuing her studies with a master’s degree in Design for Publishing.\n\nWith a strong interest in publishing, typography and bookbinding, her design research explores editorial design as a sensory and visual experience.",
   },
-  email: "ciao@nomecognome.it",     // DA CAMBIARE
-  instagram: "https://instagram.com/",
-  linkedin: "https://linkedin.com/",
+  email: "marti.passantino@gmail.com",
+  instagram: "https://www.instagram.com/mp.folder/",
+  behance: "https://www.behance.net/MartinaPassantino",
+  linkedin: "",   // DA AGGIUNGERE: il link al profilo LinkedIn
   copyright: "© 2026 Martina Passantino",   // nel footer, prima colonna
   // Testo della cartella "C.V." (DA SCRIVERE: per ora è un esempio)
   // Il curriculum (cv) è diviso in sezioni: ogni voce è [anni, righe]

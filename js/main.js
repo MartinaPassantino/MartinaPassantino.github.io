@@ -73,6 +73,7 @@ const groups = [
 const folders = [
   { id: "cv", name: "C.V.", cv: true },
   { id: "progetti", name: { it: STR.it.projects, en: STR.en.projects }, groups },
+  { id: "contatti", name: { it: "Contatti", en: "Contact" }, contact: true },
 ];
 // vecchi indirizzi delle cartelle per categoria: portano a "Progetti"
 const OLD = ["editorial-design", "visual-identity", "altro"];
@@ -89,6 +90,23 @@ const cvBody = () => `
         <dl class="facts cv">${sec.items.map(([y, x]) => `<dt>${h(t(y))}${TAB}</dt><dd>${cvLines(t(x))}${PIL}</dd>`).join("")}</dl>`).join("")}
     </div>
   </div>`;
+
+// Contatti: stessa tabella del C.V. (etichetta e valore in colonna), con i link
+const bare = (u) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+const contactBody = () => {
+  const rows = [
+    ["Email", SITE.email && `mailto:${SITE.email}`, SITE.email],
+    ["Instagram", SITE.instagram, SITE.instagram && "@" + bare(SITE.instagram).split("/").pop()],
+    ["Behance", SITE.behance, SITE.behance && bare(SITE.behance)],
+    ["LinkedIn", SITE.linkedin, SITE.linkedin && bare(SITE.linkedin)],
+  ].filter(([, u]) => u);
+  return `
+  <div class="text">
+    <div>
+      <dl class="facts cv contact">${rows.map(([k, u, v]) => `<dt>${h(k)}${TAB}</dt><dd><a href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${h(v)}</a>${PIL}</dd>`).join("")}</dl>
+    </div>
+  </div>`;
+};
 
 // I campi vuoti non vengono mostrati; se non c'è ancora niente, appare "In arrivo"
 // Scheda del progetto, mostrata nella colonna di destra.
@@ -197,6 +215,7 @@ const introHTML = () => {
 const viewHTML = (fid) => {
   const f = folders.find((x) => x.id === fid);
   if (!f) return introHTML();
+  if (f.contact) return `<div class="cv-view">${contactBody()}</div>`;
   return f.cv ? `<div class="cv-view">${cvBody()}</div>` : `<div class="projects">${projectList(f)}</div>`;
 };
 
@@ -266,7 +285,7 @@ function setOpen(fid, pid, scroll) {
   // con un progetto aperto, a destra resta solo la sua scheda (C.V. e Progetti spariscono)
   document.querySelector(".side").classList.toggle("has-detail", !!p);
   // con il C.V. aperto, la colonna di sinistra diventa nera con il testo bianco
-  document.querySelector(".about").classList.toggle("has-cv", fid === "cv");
+  document.querySelector(".about").classList.toggle("has-cv", fid === "cv" || fid === "contatti");
   history.replaceState(null, "", fid ? `#${fid}${pid ? "/" + pid : ""}` : location.pathname + location.search);
   const target = pid ? detail : view;
   // su computer la colonna di destra resta ferma: si scorre solo su telefono
