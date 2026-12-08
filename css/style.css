@@ -401,13 +401,13 @@ footer {
   .side { position: static; max-height: none; }
   .side.has-detail { min-height: 0; }
   footer { padding-top: calc(var(--pad) * .8); }
-  /* con C.V. o Contatti aperti la banda nera riempie tutta la colonna, dal bordo in alto a quello in basso */
+  /* con C.V. o Contatti aperti la banda nera riempie tutta la colonna, fino ai bordi della finestra (sopra, sotto e a sinistra) */
   body.cv-open::before {
     content: "";
     position: fixed;
     top: 0; bottom: 0;
-    left: var(--pad);
-    width: calc((100vw - var(--pad) * 4) / 2);
+    left: 0;
+    width: calc((100vw - var(--pad) * 4) / 2 + var(--pad));
     background: var(--fg);
     transition: background .3s;
   }
