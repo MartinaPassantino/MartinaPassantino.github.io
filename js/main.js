@@ -32,7 +32,7 @@ const linesBRK = (arr) => arr.map((l, i) => {
 const STR = {
   it: { updated: "Ultimo aggiornamento:", hcHide: "Nascondi caratteri nascosti", hcShow: "Mostra caratteri nascosti",
         back: "Tutte le cartelle", soon: "In arrivo", client: "Committente", category: "Categoria", year: "Anno", role: "Ruolo", format: "Formato",
-        course: "Materia", teacher: "Docente", supervisor: "Relatore", cosupervisor: "Correlatore", collaborators: "Collaboratori", collaborator: "Collaboratore", collaboratorF: "Collaboratrice", coordinator: "Coordinatore di corso", editor: "Coordinatore editoriale", cover: "Copertina", isbn: "ISBN",
+        course: "Materia", teacher: "Docente", supervisor: "Relatore", cosupervisor: "Correlatore", collaborators: "Collaboratori", collaborator: "Collaboratore", collaboratorF: "Collaboratrice", coordinator: "Coordinatore di corso", editor: "Coordinatore editoriale", artDirection: "Art direction", visualCuration: "Curatela visiva", cover: "Copertina", isbn: "ISBN",
         cvEdu: "Formazione", cvWork: "Esperienze lavorative", cvCollab: "Collaborazioni",
         typesetting: "Composizione tipografica", interior: "Allestimento interno", pages: "Pagine", binding: "Rilegatura", printed: "Terminato di stampare",
         thesisCourse: "Tesi di laurea triennale",
@@ -43,7 +43,7 @@ const STR = {
         projects: "Progetti", other: "Altro", lang: "English", dark: "Modalità scura", light: "Modalità chiara" },
   en: { updated: "Last updated:", hcHide: "Hide hidden characters", hcShow: "Show hidden characters",
         back: "All folders", soon: "Coming soon", client: "Client", category: "Category", year: "Year", role: "Role", format: "Format",
-        course: "Course", teacher: "Lecturer", supervisor: "Supervisor", cosupervisor: "Co-supervisor", collaborators: "Collaborators", collaborator: "Collaborator", collaboratorF: "Collaborator", coordinator: "Course coordinator", editor: "Editorial coordinator", cover: "Cover", isbn: "ISBN",
+        course: "Course", teacher: "Lecturer", supervisor: "Supervisor", cosupervisor: "Co-supervisor", collaborators: "Collaborators", collaborator: "Collaborator", collaboratorF: "Collaborator", coordinator: "Course coordinator", editor: "Editorial coordinator", artDirection: "Art direction", visualCuration: "Visual curation", cover: "Cover", isbn: "ISBN",
         cvEdu: "Education", cvWork: "Work experience", cvCollab: "Collaborations",
         typesetting: "Typesetting", interior: "Interior", pages: "Pages", binding: "Binding", printed: "Printed",
         thesisCourse: "Bachelor’s thesis",
@@ -121,6 +121,8 @@ const projectBody = (p, group = "") => {
     // un solo nome (nessuna virgola né "e"): etichetta al singolare
     [S(!/,| e /.test(t(p.collaborators) || "") ? (p.collaboratorFemale ? "collaboratorF" : "collaborator") : "collaborators"), t(p.collaborators)],
     [S("role"), t(p.role)],
+    // stessa persona, ruolo diverso a seconda della cartella da cui si apre
+    identity ? [S("artDirection"), t(p.artDirection)] : [S("visualCuration"), t(p.visualCuration)],
     [S("coordinator"), t(p.coordinator)],
     [S("editor"), t(p.editor)],
   ].filter(([, v]) => v);

@@ -79,6 +79,8 @@ const FOLDERS = [
   - role            Ruolo nel progetto (più voci: ["…", "…"], una per riga)
   - coordinator     Coordinatore di corso
   - editor          Coordinatore editoriale
+  - artDirection    Art direction (solo aperto da Identità visiva)
+  - visualCuration  Curatela visiva (solo aperto da Progettazione editoriale)
   - thesis: true    progetto di tesi triennale (al posto della materia)
   - collaborators   Collaboratori (con un solo nome diventa "Collaboratore";
                     aggiungi collaboratorFemale: true per "Collaboratrice")
@@ -96,7 +98,8 @@ const FOLDERS = [
 */
 const PROJECTS = [
   // 2026
-  { slug: "pov-points-of-view", title: "PoV – Points of View", year: 2026, type: ["Visual identity", "Editorial design"], collaborators: "Alessio Palermo", images: [] },
+  { slug: "pov-points-of-view", title: "PoV – Points of View", year: 2026, type: ["Visual identity", "Editorial design"], collaborators: "Alessio Palermo",
+    artDirection: "Ludovica Privitera", visualCuration: "Ludovica Privitera", images: [] },
   { slug: "archivio-fotografico-lettere-urbane", title: "Archivio fotografico lettere urbane", year: 2026, type: "Editorial design", course: { it: "Packaging per l’editoria", en: "Packaging for publishing" }, teacher: "Ludovica Privitera", images: [] },
   // 2025
   { slug: "lettere-urbane", title: "Lettere urbane", year: 2025, type: "Editorial design", thesis: true,
