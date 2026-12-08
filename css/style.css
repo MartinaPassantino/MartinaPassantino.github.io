@@ -277,6 +277,9 @@ sup {
 .facts dt, .facts dd { padding: .3em 0; border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
 .facts { border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
 .specs .facts + .facts { margin-top: 2.4em; }
+/* etichette piccole in maiuscolo, con le lettere un po' più aperte (come un colophon):
+   le categorie nella lista dei progetti e le voci della tabella nella scheda */
+.group, .facts dt { text-transform: uppercase; letter-spacing: .06em; }
 /* una riga vuota tra la tabella delle specifiche e la descrizione */
 #detail .specs { margin-bottom: 1.4em; }
 
