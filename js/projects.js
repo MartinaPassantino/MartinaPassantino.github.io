@@ -57,10 +57,12 @@ const FOLDERS = [
   - year            Anno
   - course          Materia (solo progetti universitari)          DA CAMBIARE
   - teacher         Docente (per la tesi: Relatore)               DA CAMBIARE
+  - cosupervisor    Correlatore (solo tesi)
   - thesis: true    progetto di tesi triennale (al posto della materia)
   - collaborators   Collaboratori                                  DA CAMBIARE
   - typesetting     Composizione tipografica
-  - interior        Allestimento interno
+  - interior        Allestimento interno (più carte: ["carta 1", "carta 2"], una per riga)
+  - description     Descrizione: { it: "…", en: "…" }
   - format          Formato
   - pages           Pagine
   - binding         Rilegatura
@@ -72,7 +74,15 @@ const PROJECTS = [
   { slug: "pov-points-of-view", title: "PoV – Points of View", year: 2026, type: ["Visual identity", "Editorial design"], collaborators: "Nome Cognome, Nome Cognome", images: [] },
   { slug: "archivio-fotografico-lettere-urbane", title: "Archivio fotografico Lettere urbane", year: 2026, type: "Editorial design", course: { it: "Nome della materia", en: "Course name" }, teacher: "Prof. Nome Cognome", images: [] },
   // 2025
-  { slug: "lettere-urbane", title: "Lettere urbane", year: 2025, type: "Editorial design", thesis: true, teacher: "Prof. Nome Cognome", images: [] },
+  { slug: "lettere-urbane", title: "Lettere urbane", year: 2025, type: "Editorial design", thesis: true,
+    teacher: "Alessandro Fiorentino",
+    cosupervisor: "Giovanni Zuccarello",
+    typesetting: "Elza Text by D. Sabino © Blackletra",
+    interior: ["Fedrigoni Splendorgel Extra White 100 g/m²", "Fedrigoni Murillo Nero 190 g/m²"],
+    format: "21x28,5 cm",
+    pages: "420",
+    description: { it: "Può la tipografia definire l’identità di un luogo? Questa ricerca indaga il ruolo delle insegne tipografiche nello spazio urbano, con particolare riferimento al contesto di Palermo, città in cui la stratificazione storica si riflette anche nel paesaggio tipografico. Oltre la loro funzione comunicativa, le insegne costituiscono testimonianze culturali e sociali. La loro progressiva scomparsa compromette la diversità tipografica, rendendo necessaria una riflessione sulla tutela di questo patrimonio visivo." },
+    images: [] },
   // 2024
   { slug: "oltre-il-muro", title: "Oltre il muro", year: 2024, type: "Editorial design", course: { it: "Nome della materia", en: "Course name" }, teacher: "Prof. Nome Cognome", images: [] },
   { slug: "e-ora", title: "E ora?", year: 2024, type: "Editorial design", course: { it: "Nome della materia", en: "Course name" }, teacher: "Prof. Nome Cognome", images: [] },

@@ -17,12 +17,14 @@ const h = (s) => esc(s).replace(/ /g, '<span class="sp"> </span>');
 const PIL = '<span class="hc pil" aria-hidden="true">¶</span>';
 const TAB = '<span class="hc tab" aria-hidden="true">»</span>';
 const EOS = '<span class="hc eos" aria-hidden="true">#</span>';
+// a capo forzato dentro un paragrafo (InDesign: ¬)
+const BRK = '<span class="hc brk" aria-hidden="true">¬</span><br>';
 
 /* ---------- Lingua (italiano / inglese) ---------- */
 const STR = {
   it: { updated: "Ultimo aggiornamento:", hcHide: "Nascondi caratteri nascosti", hcShow: "Mostra caratteri nascosti",
         back: "Tutte le cartelle", soon: "In arrivo", client: "Committente", category: "Categoria", year: "Anno", role: "Ruolo", format: "Formato",
-        course: "Materia", teacher: "Docente", supervisor: "Relatore", collaborators: "Collaboratori",
+        course: "Materia", teacher: "Docente", supervisor: "Relatore", cosupervisor: "Correlatore", collaborators: "Collaboratori",
         typesetting: "Composizione tipografica", interior: "Allestimento interno", pages: "Pagine", binding: "Rilegatura",
         thesisCourse: "Tesi di laurea triennale",
         phTypesetting: "Carattere, corpo e interlinea", phInterior: "Carta, grammatura e stampa", phFormat: "17x24 cm", phPages: "160", phBinding: "Brossura cucita",
@@ -32,7 +34,7 @@ const STR = {
         projects: "Progetti", other: "Altro", lang: "English", dark: "Modalità scura", light: "Modalità chiara" },
   en: { updated: "Last updated:", hcHide: "Hide hidden characters", hcShow: "Show hidden characters",
         back: "All folders", soon: "Coming soon", client: "Client", category: "Category", year: "Year", role: "Role", format: "Format",
-        course: "Course", teacher: "Lecturer", supervisor: "Supervisor", collaborators: "Collaborators",
+        course: "Course", teacher: "Lecturer", supervisor: "Supervisor", cosupervisor: "Co-supervisor", collaborators: "Collaborators",
         typesetting: "Typesetting", interior: "Interior", pages: "Pages", binding: "Binding",
         thesisCourse: "Bachelor’s thesis",
         phTypesetting: "Typeface, size and leading", phInterior: "Paper, weight and printing", phFormat: "17x24 cm", phPages: "160", phBinding: "Sewn paperback",
@@ -107,6 +109,7 @@ const projectBody = (p, group = "") => {
     // per la tesi niente "Materia": solo la scritta, nella colonna dei valori
     p.thesis ? [null, S("thesisCourse")] : [S("course"), t(p.course)],
     [S(p.thesis ? "supervisor" : "teacher"), t(p.teacher)],
+    [S("cosupervisor"), t(p.cosupervisor)],
     [S("collaborators"), t(p.collaborators)],
   ].filter(([, v]) => v);
   const volume = identity ? [] : [
@@ -116,9 +119,11 @@ const projectBody = (p, group = "") => {
     [S("pages"), t(p.pages) || S("phPages")],
     [S("binding"), t(p.binding) || S("phBinding")],
   ].filter(([, v]) => v);
+  // un valore può avere più righe (es. due carte): un elenco diventa righe con a capo forzato
+  const val = (v) => (Array.isArray(v) ? v : [v]).map((x) => h(String(x))).join(BRK);
   const table = (rows) => `<dl class="facts">${rows.map(([k, v]) => k === null
-    ? `<dt></dt><dd>${h(String(v))}${PIL}</dd>`
-    : `<dt>${h(k)}${TAB}</dt><dd>${h(String(v))}${PIL}</dd>`).join("")}</dl>`;
+    ? `<dt></dt><dd>${val(v)}${PIL}</dd>`
+    : `<dt>${h(k)}${TAB}</dt><dd>${val(v)}${PIL}</dd>`).join("")}</dl>`;
   const tot = PH_RATIOS.length;
   return `
   <div class="text">

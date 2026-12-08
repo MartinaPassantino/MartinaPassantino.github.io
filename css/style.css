@@ -207,6 +207,7 @@ sup {
 /* il # di fine testo è alto come le maiuscole e accanto alle minuscole sembra più grande:
    ridotto all'altezza delle minuscole (x-height), come in InDesign */
 .hc.eos { font-size: .72em; }
+.hc.brk { margin-left: .04em; }  /* ¬ a capo forzato */
 
 /* ============ Pannello che si apre sotto il titolo ============ */
 .panel {
