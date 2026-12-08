@@ -57,8 +57,9 @@ const SITE = {
           en: ["“A Sensitive Portrait of Palermo”", "led by Maxime Leleux and Lorraine Hellwig", "Bottega 1 – Kulturensemble Palermo", "Presentation of the bachelor’s thesis project “Lettere urbane”"] }],
     ] },
     { section: "cvCollab", items: [
-      // DA SCRIVERE: la descrizione di PoV
-      ["PoV – Points of View", { it: "", en: "" }],
+      // dati dalle linee guida del bando PRIN AFAM 2024 (se c'è un CUP, va aggiunto nella seconda riga)
+      ["PoV – Points of View", { it: ["Progettazione dell’identità visiva e del catalogo di fine attività del progetto, nell’ambito del Bando PRIN AFAM 2024 del Ministero dell’Università e della Ricerca", "Decreto Direttoriale n. 2214 del 24 dicembre 2024"],
+                                 en: ["Visual identity and end-of-project catalogue design, within the PRIN AFAM 2024 call of the Italian Ministry of University and Research", "Directorial Decree no. 2214 of 24 December 2024"] }],
       ["Il Carro, la Festa, la Santa – ROSALIA400", { it: ["Progettazione grafica e allestimento degli spazi della mostra presso Palazzo Branciforte, nell’ambito del progetto PNRR “CHANGES – Cultural Heritage Active Innovation for Sustainable Society”", "Codice identificativo PE00000020 – CUP: B73D22000620004"],
                                                        en: ["Graphic design and exhibition layout at Palazzo Branciforte, within the PNRR project “CHANGES – Cultural Heritage Active Innovation for Sustainable Society”", "Identification code PE00000020 – CUP: B73D22000620004"] }],
       ["In memoria di Ko", { it: ["Progettazione editoriale di un catalogo tributo a Ko Sliggers", "ISBN 9788894568844"], en: ["Editorial design of a tribute catalogue to Ko Sliggers", "ISBN 9788894568844"] }],
