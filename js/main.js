@@ -91,19 +91,19 @@ const cvBody = () => `
     </div>
   </div>`;
 
-// Contatti: impaginati come il C.V. (titolo sottolineato, voce in grassetto » contatto)
+// Contatti: impaginati come il C.V.; email e Instagram con voce » contatto, Behance e LinkedIn solo il nome del sito
 const contactBody = () => {
   const rows = [
     ["Email", SITE.email, SITE.email && `mailto:${SITE.email}`],
     ["Instagram", "@mp.folder", SITE.instagram],
-    ["Behance", "MartinaPassantino", SITE.behance],
-    ["LinkedIn", "Martina Passantino", SITE.linkedin],
+    ["Behance", null, SITE.behance],
+    ["LinkedIn", null, SITE.linkedin],
   ].filter(([, , u]) => u);
   return `
   <div class="text">
     <div>
       <h3 class="cv-head"><span class="t">${h(t({ it: "Contatti", en: "Contact" }))}</span>${PIL}</h3>
-      <dl class="facts cv contact-facts">${rows.map(([k, v, u], i) => `<dt>${h(k)}${TAB}</dt><dd><a class="contact-link" href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${h(v)}</a>${i === rows.length - 1 ? EOS : PIL}</dd>`).join("")}</dl>
+      <dl class="facts cv contact-facts">${rows.map(([k, v, u], i) => `${v ? `<dt>${h(k)}${TAB}</dt>` : ""}<dd><a class="contact-link" href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${h(v || k)}</a>${i === rows.length - 1 ? EOS : PIL}</dd>`).join("")}</dl>
     </div>
   </div>`;
 };
