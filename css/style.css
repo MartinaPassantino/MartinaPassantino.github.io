@@ -120,7 +120,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* nel C.V. niente righe: solo le voci, un po' distanziate */
 .about.has-cv .facts,
 .about.has-cv .facts dt,
-.about.has-cv .facts dd { border: 0; padding: .25em 0 .45em; }
+.about.has-cv .facts dd { border: 0; padding: .15em 0 .3em; }
 .side.has-detail ::selection { background: var(--bg); color: var(--fg); }
 .detail-title {
   font-weight: inherit;
@@ -312,11 +312,12 @@ sup {
   line-height: 1.1;
   letter-spacing: .02em;
   text-transform: uppercase;
-  margin: 2.4em 0 .7em;
+  margin: 1.3em 0 .45em;
 }
 /* sottolineato solo sul testo (non sul ¶) */
 .cv-head .t { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .14em; }
 .cv-head:first-child { margin-top: 0; }
+.facts.cv { grid-template-columns: 15.5em 1fr; line-height: 1.32; }
 .facts.cv dt { font-variant-numeric: tabular-nums; padding-right: 1em; }
 .facts.cv { margin-bottom: 0; }
 

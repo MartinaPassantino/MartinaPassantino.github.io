@@ -19,6 +19,14 @@ const TAB = '<span class="hc tab" aria-hidden="true">»</span>';
 const EOS = '<span class="hc eos" aria-hidden="true">#</span>';
 // a capo forzato dentro un paragrafo (InDesign: ¬)
 const BRK = '<span class="hc brk" aria-hidden="true">¬</span><br>';
+// più righe con a capo forzato: l'ultima parola di ogni riga resta attaccata al suo ¬
+const linesBRK = (arr) => arr.map((l, i) => {
+  const s = String(l);
+  if (i === arr.length - 1) return h(s);
+  const k = s.lastIndexOf(" ");
+  return k < 0 ? `<span class="nobr">${h(s)}${BRK.replace("<br>", "")}</span><br>`
+               : `${h(s.slice(0, k))} <span class="nobr">${h(s.slice(k + 1))}${BRK.replace("<br>", "")}</span><br>`;
+}).join("");
 
 /* ---------- Lingua (italiano / inglese) ---------- */
 const STR = {
@@ -72,7 +80,7 @@ const OLD = ["editorial-design", "visual-identity", "altro"];
 
 /* ---------- Contenuti ---------- */
 // una voce del C.V. può avere più righe: un elenco diventa righe con a capo forzato
-const cvLines = (x) => (Array.isArray(x) ? x : [x]).map((l) => h(String(t(l)))).join(BRK);
+const cvLines = (x) => linesBRK((Array.isArray(x) ? x : [x]).map((l) => t(l)));
 const cvBody = () => `
   <div class="text">
     <div>
@@ -130,7 +138,7 @@ const projectBody = (p, group = "") => {
     [S("isbn"), t(p.isbn)],
   ].filter(([, v]) => v);
   // un valore può avere più righe (es. due carte): un elenco diventa righe con a capo forzato
-  const val = (v) => (Array.isArray(v) ? v : [v]).map((x) => h(String(x))).join(BRK);
+  const val = (v) => linesBRK(Array.isArray(v) ? v : [v]);
   const table = (rows) => `<dl class="facts">${rows.map(([k, v]) => k === null
     ? `<dt></dt><dd>${val(v)}${PIL}</dd>`
     : `<dt>${h(k)}${TAB}</dt><dd>${val(v)}${PIL}</dd>`).join("")}</dl>`;
