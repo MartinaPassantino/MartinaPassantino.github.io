@@ -89,7 +89,7 @@ const projectBody = (p) => {
 
 const row = (f, p, last, uid = p.slug) => `
   <li class="item" id="${uid}" data-slug="${p.slug}">
-    <a href="#${f.id}/${uid}" class="row" style="--n:${[...t(p.title)].length}">${h(p.title)}${last ? EOS : PIL}</a>
+    <a href="#${f.id}/${uid}" class="row">${h(p.title)}${last ? EOS : PIL}</a>
   </li>`;
 
 const footer = () => `

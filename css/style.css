@@ -136,34 +136,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   text-decoration-thickness: .06em;
   text-underline-offset: .1em;
 }
-/* progetti, passando sopra: il titolo si seleziona come in InDesign,
-   un rettangolo nero che avanza a scatti, lettera dopo lettera (--n = numero di caratteri).
-   Il rettangolo è bianco in "differenza": sul fondo bianco diventa nero e il testo
-   sotto diventa bianco (in modalità scura il contrario). */
-.projects .item > .row { position: relative; }
-.projects .item > .row::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #fff;
-  mix-blend-mode: difference;
-  pointer-events: none;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .15s steps(4, end);
-}
-/* lo sfondo serve perché la "differenza" abbia qualcosa su cui agire */
-.projects { background: var(--bg); }
-@media (hover: hover) {
-  .projects .item:not(.open) > .row:hover { text-decoration: none; }
-  .projects .item:not(.open) > .row:hover::after {
-    transform: scaleX(1);
-    transition: transform calc(var(--n, 12) * 22ms) steps(var(--n, 12), end);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .projects .item > .row::after { transition: none !important; }
-}
 /* progetto aperto: selezionato, testo bianco su rettangolo nero, finché resta aperto */
 .item.open > .row {
   background: var(--fg);
