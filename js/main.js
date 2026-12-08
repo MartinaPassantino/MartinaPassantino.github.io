@@ -94,7 +94,6 @@ const row = (f, p, last, uid = p.slug) => `
 
 const footer = () => `
   <footer>
-    <a href="mailto:${SITE.email}">${SITE.email}</a>
     <span>${h(S("updated"))} ${SITE.updated}</span>
     <button id="toggle-lang" type="button" lang="${lang === "it" ? "en" : "it"}">${h(S("lang"))}</button>
     <span class="controls">

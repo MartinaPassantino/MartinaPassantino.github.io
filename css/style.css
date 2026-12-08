@@ -198,14 +198,16 @@ sup {
 /* nel footer niente sottolineato */
 footer a, footer button { text-decoration: none; }
 footer .controls { display: flex; justify-content: space-between; gap: 1.6em; }
+#toggle-lang { grid-column: 3; }
 #toggle-hc.off { opacity: var(--hidden-opacity); }
 footer button:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 .back { font-size: var(--small); margin-top: calc(var(--pad) * 3); }
 
 /* ============ Footer ============ */
-/* quattro colonne uguali e fisse: cambiando lingua le scritte non si spostano.
-   La terza colonna parte a metà pagina, allineata a C.V. e Progetti. */
+/* footer sulle stesse due colonne della pagina:
+   a sinistra la data, a destra (allineati a C.V. e Progetti) lingua, modalità e ¶.
+   Le colonne sono fisse: cambiando lingua le scritte non si spostano. */
 footer {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -248,4 +250,6 @@ footer {
   .strip img { height: 50vh; }
   .preview { display: none; }
   footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  footer > span:first-child { grid-column: 1 / -1; }
+  #toggle-lang { grid-column: 1; }
 }
