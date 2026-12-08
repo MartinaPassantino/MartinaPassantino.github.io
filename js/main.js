@@ -91,18 +91,21 @@ const cvBody = () => `
     </div>
   </div>`;
 
-// Contatti: grandi come C.V. e Progetti, solo il nome di ogni contatto (senza indirizzo)
+// Contatti: impaginati come il C.V. (titolo sottolineato, voce in grassetto » contatto)
 const contactBody = () => {
   const rows = [
-    ["Email", SITE.email && `mailto:${SITE.email}`],
-    ["Instagram", SITE.instagram],
-    ["Behance", SITE.behance],
-    ["LinkedIn", SITE.linkedin],
-  ].filter(([, u]) => u);
+    ["Email", SITE.email, SITE.email && `mailto:${SITE.email}`],
+    ["Instagram", "@mp.folder", SITE.instagram],
+    ["Behance", "MartinaPassantino", SITE.behance],
+    ["LinkedIn", "Martina Passantino", SITE.linkedin],
+  ].filter(([, , u]) => u);
   return `
-  <ul class="list contact-list">${rows.map(([k, u], i) => `
-    <li class="item"><a class="contact-link" href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${h(k)}</a>${i === rows.length - 1 ? EOS : PIL}</li>`).join("")}
-  </ul>`;
+  <div class="text">
+    <div>
+      <h3 class="cv-head"><span class="t">${h(t({ it: "Contatti", en: "Contact" }))}</span>${PIL}</h3>
+      <dl class="facts cv contact-facts">${rows.map(([k, v, u], i) => `<dt>${h(k)}${TAB}</dt><dd><a class="contact-link" href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${h(v)}</a>${i === rows.length - 1 ? EOS : PIL}</dd>`).join("")}</dl>
+    </div>
+  </div>`;
 };
 
 // I campi vuoti non vengono mostrati; se non c'è ancora niente, appare "In arrivo"

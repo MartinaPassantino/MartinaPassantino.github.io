@@ -76,8 +76,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* Contatti: stessa grandezza di C.V. e Progetti, a sinistra nella colonna nera */
 .contact-list .item { font-size: calc((50vw - var(--pad) * 2) / 8.85); line-height: 1.12; white-space: nowrap; }
 .contact-link:hover { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .1em; }
-/* nei Contatti le voci stanno alla stessa altezza delle cartelle a destra (Email con C.V., Instagram con Progetti…) */
-.about.has-cv.has-contact { padding-top: 0; }
 .side { padding-bottom: .15em; }
 /* la colonna di destra (C.V., Progetti e la scheda del progetto) resta sempre
    visibile mentre a sinistra si scorre; se la scheda è lunga, scorre da sola */
@@ -414,7 +412,6 @@ footer {
   .side { position: static; max-height: none; overflow: visible; }
   .side.has-detail { min-height: 0; }
   .desk-grid .crumbs, .desk > .item, .contact-list .item { font-size: var(--size); }
-  .about.has-cv.has-contact { padding-top: calc(var(--pad) * 1.2); }  /* su telefono le colonne sono una sotto l’altra: margine normale */
   .text { grid-template-columns: 1fr; gap: calc(var(--pad) * 1.5); }
   .strip img { height: 50vh; }
   .preview { display: none; }
