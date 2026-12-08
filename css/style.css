@@ -263,6 +263,8 @@ sup {
 .facts dt, .facts dd { padding: .3em 0; border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
 .facts { border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
 .specs .facts + .facts { margin-top: 2.4em; }
+/* una riga vuota tra la tabella delle specifiche e la descrizione */
+#detail .specs { margin-bottom: 1.4em; }
 
 .cv-view { font-size: var(--small); line-height: 1.4; animation: rise .6s var(--ease) both; }
 .cv { list-style: none; margin-bottom: 1.2em; }
@@ -335,7 +337,7 @@ footer {
   .desk-grid > .about::-webkit-scrollbar { display: none; }
   .side { position: static; max-height: none; }
   .side.has-detail { min-height: 0; }
-  footer { padding-top: calc(var(--pad) * 1.5); }
+  footer { padding-top: calc(var(--pad) * .8); }
 }
 
 /* ============ Telefono ============ */
