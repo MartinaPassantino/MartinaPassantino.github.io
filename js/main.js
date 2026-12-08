@@ -182,6 +182,8 @@ function setOpen(fid, pid, scroll) {
     detail.innerHTML = p ? `<div class="detail-inner">${projectBody(p)}</div>` : "";
     detail.dataset.uid = pid || "";
   }
+  // con un progetto aperto, a destra resta solo la sua scheda (C.V. e Progetti spariscono)
+  document.querySelector(".side").classList.toggle("has-detail", !!p);
   history.replaceState(null, "", fid ? `#${fid}${pid ? "/" + pid : ""}` : location.pathname + location.search);
   const target = pid ? detail : view;
   // su computer la colonna di destra resta ferma: si scorre solo su telefono
