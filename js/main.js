@@ -99,7 +99,7 @@ const projectBody = (p) => {
   // prima il contesto (anno, corso, docente, collaboratori), poi i dettagli del volume
   const context = [
     [S("year"), p.year],
-    // per la tesi niente "Materia": solo la scritta, su tutta la riga
+    // per la tesi niente "Materia": solo la scritta, nella colonna dei valori
     p.thesis ? [null, S("thesisCourse")] : [S("course"), t(p.course)],
     [S(p.thesis ? "supervisor" : "teacher"), t(p.teacher)],
     [S("collaborators"), t(p.collaborators)],
@@ -112,7 +112,7 @@ const projectBody = (p) => {
     [S("binding"), t(p.binding) || S("phBinding")],
   ].filter(([, v]) => v);
   const table = (rows) => `<dl class="facts">${rows.map(([k, v]) => k === null
-    ? `<dd class="wide">${h(String(v))}${PIL}</dd>`
+    ? `<dt></dt><dd>${h(String(v))}${PIL}</dd>`
     : `<dt>${h(k)}${TAB}</dt><dd>${h(String(v))}${PIL}</dd>`).join("")}</dl>`;
   const tot = PH_RATIOS.length;
   return `
