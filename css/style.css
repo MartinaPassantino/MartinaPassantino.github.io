@@ -80,6 +80,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .side::-webkit-scrollbar { display: none; }
 
+/* la descrizione: ogni paragrafo va a capo */
+.intro p + p { margin-top: 0; }
+/* con il C.V. aperto la colonna di sinistra diventa nera, testo bianco (come la scheda del progetto) */
+.about.has-cv {
+  background: var(--fg);
+  color: var(--bg);
+  padding: calc(var(--pad) * 1.2);
+}
+.about.has-cv .hc,
+.about.has-cv .sp::after { opacity: var(--hidden-opacity-selected); }
+.about.has-cv ::selection { background: var(--bg); color: var(--fg); }
+
 /* la scheda del progetto aperto, a destra sotto C.V. e Progetti */
 #detail { font-size: var(--small); line-height: 1.4; }
 .detail-inner { animation: rise .5s var(--ease) both; }
@@ -268,8 +280,8 @@ sup {
 
 .cv-view { font-size: var(--small); line-height: 1.4; animation: rise .6s var(--ease) both; }
 .cv { list-style: none; margin-bottom: 1.2em; }
-.cv li { padding: .3em 0; border-top: 1px solid var(--fg); }
-.cv li:last-child { border-bottom: 1px solid var(--fg); }
+.cv li { padding: .3em 0; border-top: 1px solid currentColor; }
+.cv li:last-child { border-bottom: 1px solid currentColor; }
 .cv li > span:first-child { display: inline-block; min-width: 4.5em; font-variant-numeric: tabular-nums; }
 .links { display: flex; gap: 1.4em; flex-wrap: wrap; }
 

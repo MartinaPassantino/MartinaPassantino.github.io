@@ -75,7 +75,7 @@ const cvBody = () => `
       <p class="links">
         <a href="mailto:${SITE.email}">${SITE.email}</a>
         <a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram</a>
-        <a href="${SITE.linkedin}" target="_blank" rel="noopener">LinkedIn</a>${EOS}
+        <a href="${SITE.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
       </p>
     </div>
   </div>`;
@@ -156,9 +156,17 @@ const footer = () => `
    descrizione (non si cambia pagina). Ricliccandola, o cliccando il nome,
    torna la descrizione. Cliccando un progetto, la sua scheda (anno, categoria,
    descrizione, immagini) compare nella colonna di destra, sotto C.V. e Progetti. */
-const introHTML = () => t(SITE.intro)
-  ? `<p class="intro">${h(t(SITE.intro).replace(/ (\S+)$/, ""))} <span class="nobr">${h(t(SITE.intro).split(" ").pop())}${PIL}</span></p>`
-  : "";
+// la descrizione: ogni "\n\n" nel testo è un nuovo paragrafo (che finisce con ¶);
+// l'ultima parola resta attaccata al ¶ finale, così non va a capo da sola
+const introHTML = () => {
+  const txt = t(SITE.intro);
+  if (!txt) return "";
+  return `<div class="intro">${txt.split(/\n\s*\n/).map((para) => {
+    const words = para.trim().split(" ");
+    const last = words.pop();
+    return `<p>${h(words.join(" "))} <span class="nobr">${h(last)}${PIL}</span></p>`;
+  }).join("")}</div>`;
+};
 const viewHTML = (fid) => {
   const f = folders.find((x) => x.id === fid);
   if (!f) return introHTML();
@@ -230,6 +238,8 @@ function setOpen(fid, pid, scroll) {
   }
   // con un progetto aperto, a destra resta solo la sua scheda (C.V. e Progetti spariscono)
   document.querySelector(".side").classList.toggle("has-detail", !!p);
+  // con il C.V. aperto, la colonna di sinistra diventa nera con il testo bianco
+  document.querySelector(".about").classList.toggle("has-cv", fid === "cv");
   history.replaceState(null, "", fid ? `#${fid}${pid ? "/" + pid : ""}` : location.pathname + location.search);
   const target = pid ? detail : view;
   // su computer la colonna di destra resta ferma: si scorre solo su telefono
