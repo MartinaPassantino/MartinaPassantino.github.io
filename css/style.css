@@ -93,8 +93,8 @@ sup {
 }
 .peek.two { columns: 2; column-gap: 2em; }
 .peek li { break-inside: avoid; }
-.peek.two li { padding-left: 2.2em; text-indent: -2.2em; }
-.peek .n { text-indent: 0; display: inline-block; min-width: 2.2em; font-variant-numeric: tabular-nums; }
+.peek.two li { padding-left: 3.2em; text-indent: -3.2em; }
+.peek .n { text-indent: 0; display: inline-block; min-width: 3.2em; font-variant-numeric: tabular-nums; }
 #page.leaving .peek { opacity: .15; transition: opacity .25s; }
 
 /* cartella cliccata: si "seleziona" in nero, poi si apre */

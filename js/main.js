@@ -18,13 +18,16 @@ const TAB = '<span class="hc tab" aria-hidden="true">»</span>';
 const EOS = '<span class="hc eos" aria-hidden="true">#</span>';
 
 /* ---------- Le cartelle ---------- */
+// tipologie del progetto (una o più) e ordine per anno, dal più recente; senza anno va in fondo
+const types = (p) => [].concat(p.type || []);
+const byYear = (list) => [...list].sort((a, b) => (b.year || 0) - (a.year || 0));
 const folders = [
   { id: "cv", name: "C.V.", cv: true },
-  ...FOLDERS.map((f) => ({ id: slugify(f.name), name: f.name, items: PROJECTS.filter((p) => p.type === f.type) })),
+  ...FOLDERS.map((f) => ({ id: slugify(f.name), name: f.name, items: byYear(PROJECTS.filter((p) => types(p).includes(f.type))) })),
 ].filter((f) => f.cv || f.items.length);
 // Progetti senza tipologia (o con una non elencata in FOLDERS) finiscono in "Progetti" / "Altro"
 const known = new Set(FOLDERS.map((f) => f.type));
-const others = PROJECTS.filter((p) => !known.has(p.type));
+const others = byYear(PROJECTS.filter((p) => !types(p).some((t) => known.has(t))));
 if (others.length) {
   const name = FOLDERS.length ? "Altro" : "Progetti";
   folders.push({ id: slugify(name), name, items: others });
@@ -91,7 +94,7 @@ function renderDesk() {
           <a class="row folder" href="#${f.id}">${h(f.name)}${i === folders.length - 1 ? EOS : PIL}</a>
           <ol class="peek${f.items && f.items.length > 4 ? " two" : ""}" aria-hidden="true">${f.cv
             ? ["Bio", "Esperienze", "Contatti"].map((t) => `<li>${h(t)}</li>`).join("")
-            : f.items.map((p, n) => `<li><span class="n">${pad2(n + 1)}</span>${h(p.title)}</li>`).join("")}</ol>
+            : f.items.map((p) => `<li><span class="n">${p.year || "—"}</span>${h(p.title)}</li>`).join("")}</ol>
         </li>`).join("")}
     </ul>
     ${footer}`;
