@@ -284,7 +284,6 @@ function setOpen(fid, pid, scroll) {
   // con il C.V. aperto, la colonna di sinistra diventa nera con il testo bianco
   document.querySelector(".about").classList.toggle("has-cv", fid === "cv" || fid === "contatti");
   document.querySelector(".about").classList.toggle("has-contact", fid === "contatti");
-  document.body.classList.toggle("cv-open", fid === "cv" || fid === "contatti");
   history.replaceState(null, "", fid ? `#${fid}${pid ? "/" + pid : ""}` : location.pathname + location.search);
   const target = pid ? detail : view;
   // su computer la colonna di destra resta ferma: si scorre solo su telefono
