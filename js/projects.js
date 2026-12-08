@@ -29,7 +29,7 @@ const SITE = {
   email: "ciao@nomecognome.it",     // DA CAMBIARE
   instagram: "https://instagram.com/",
   linkedin: "https://linkedin.com/",
-  updated: "12.2026",
+  copyright: "© 2026 Martina Passantino",   // nel footer, prima colonna
   // Testo della cartella "C.V." (DA SCRIVERE: per ora è un esempio)
   // Il curriculum (cv) è diviso in sezioni: ogni voce è [anni, righe]
   bio: {
