@@ -64,7 +64,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .desk-grid .intro { margin-bottom: 0; }
 /* nome e cartelle un po' più piccoli, così il nome sta su una riga nella sua colonna */
 .desk-grid .crumbs, .desk > .item { font-size: min(var(--size), 4.4vw); }
+.desk > .item { line-height: 1.12; }
 .desk > .item > .row { white-space: nowrap; }
+.side { padding-bottom: .15em; }
 /* la colonna di destra (C.V., Progetti e la scheda del progetto) resta sempre
    visibile mentre a sinistra si scorre; se la scheda è lunga, scorre da sola */
 .side {
@@ -104,7 +106,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* dentro la colonna: C.V. e progetti si aprono sotto la loro cartella */
 .projects .item {
   font-size: var(--project-size);
-  line-height: 1.02;
+  /* interlinea abbastanza ampia: il rettangolo nero del progetto selezionato
+     non copre le discendenti (g, p, f…) del titolo sopra */
+  line-height: 1.18;
   letter-spacing: -0.025em;
   white-space: normal;
   animation: none;
