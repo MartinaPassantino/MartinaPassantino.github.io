@@ -287,10 +287,9 @@ sup {
 .cv li > span:first-child { display: inline-block; min-width: 4.5em; font-variant-numeric: tabular-nums; }
 .links { display: flex; gap: 1.4em; flex-wrap: wrap; }
 
-/* link ai profili: sottolineati solo passandoci sopra, in grassetto quando si cliccano */
+/* link ai profili: sottolineati solo passandoci sopra */
 .links a, .back a { text-decoration: none; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .links a:hover, .back a:hover { text-decoration-line: underline; }
-.links a:active, .links a.clicked { font-weight: 700; }
 /* nel footer niente sottolineato */
 footer a, footer button { text-decoration: none; }
 #toggle-lang { grid-column: 3; }
