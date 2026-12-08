@@ -5,7 +5,7 @@
   --fg: #000;
   --hidden-opacity: .25;  /* trasparenza dei caratteri nascosti (0 = invisibili, 1 = neri pieni) */
   --hidden-opacity-selected: .5;  /* la stessa, sul titolo selezionato (bianco su nero) */
-  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font: Helvetica, "Helvetica Neue", Arial, sans-serif;
   --size: clamp(32px, 5.8vw, 92px);  /* grandezza della lista */
   --intro-size: clamp(20px, 2.1vw, 34px);  /* grandezza della descrizione */
   --project-size: clamp(22px, 2.5vw, 40px);  /* titoli dei progetti dentro "Progetti" */
