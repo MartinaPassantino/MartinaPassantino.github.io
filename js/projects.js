@@ -50,8 +50,8 @@ const SITE = {
           en: ["High school diploma in Figurative Arts", "100/100"] }],
     ] },
     { section: "cvWork", items: [
-      [{ it: "gennaio – febbraio 2024", en: "January – February 2024" }, { it: ["Spazio Digitale s.r.l.", "Tirocinio curriculare, 50 h"], en: ["Spazio Digitale s.r.l.", "Curricular internship, 50 h"] }],
-      [{ it: "settembre 2022 – marzo 2023", en: "September 2022 – March 2023" }, { it: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Tirocinio curriculare, 100 h"], en: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Curricular internship, 100 h"] }],
+      [{ it: "gennaio – febbraio 2024", en: "January – February 2024" }, "Spazio Digitale s.r.l.", { it: "Tirocinio curriculare, 50 h", en: "Curricular internship, 50 h" }],
+      [{ it: "settembre 2022 – marzo 2023", en: "September 2022 – March 2023" }, "Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", { it: "Tirocinio curriculare, 100 h", en: "Curricular internship, 100 h" }],
     ] },
     { section: "cvWorkshop", items: [
       // [data, il workshop e cosa ho fatto, info tecniche (chi lo ha curato, dove)]
