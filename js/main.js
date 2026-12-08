@@ -37,17 +37,19 @@ const S = (k) => STR[lang][k];
 // tipologie del progetto (una o più) e ordine per anno, dal più recente; senza anno va in fondo
 const types = (p) => [].concat(p.type || []);
 const byYear = (list) => [...list].sort((a, b) => (b.year || 0) - (a.year || 0));
+// In home ci sono solo due cartelle: "C.V." e "Progetti".
+// Dentro "Progetti" i lavori sono divisi per categoria (vedi FOLDERS in projects.js).
+const known = new Set(FOLDERS.map((f) => f.type));
+const groups = [
+  ...FOLDERS.map((f) => ({ name: f.name, items: byYear(PROJECTS.filter((p) => types(p).includes(f.type))) })),
+  { name: { it: STR.it.other, en: STR.en.other }, items: byYear(PROJECTS.filter((p) => !types(p).some((x) => known.has(x)))) },
+].filter((g) => g.items.length);
 const folders = [
   { id: "cv", name: "C.V.", cv: true },
-  ...FOLDERS.map((f) => ({ id: f.id || slugify(t(f.name)), name: f.name, items: byYear(PROJECTS.filter((p) => types(p).includes(f.type))) })),
-].filter((f) => f.cv || f.items.length);
-// Progetti senza tipologia (o con una non elencata in FOLDERS) finiscono in "Progetti" / "Altro"
-const known = new Set(FOLDERS.map((f) => f.type));
-const others = byYear(PROJECTS.filter((p) => !types(p).some((t) => known.has(t))));
-if (others.length) {
-  const key = FOLDERS.length ? "other" : "projects";
-  folders.push({ id: key === "other" ? "altro" : "progetti", name: { it: STR.it[key], en: STR.en[key] }, items: others });
-}
+  { id: "progetti", name: { it: STR.it.projects, en: STR.en.projects }, groups },
+];
+// vecchi indirizzi delle cartelle per categoria: portano a "Progetti"
+const OLD = ["editorial-design", "visual-identity", "altro"];
 
 
 /* ---------- Contenuti ---------- */
@@ -83,9 +85,10 @@ const projectBody = (p) => {
   </div>`;
 };
 
-const row = (f, p, last) => `
-  <li class="item" id="${p.slug}">
-    <a href="#${f.id}/${p.slug}" class="row">${h(p.title)}${p.year ? `<sup>${p.year}</sup>` : ""}${last ? EOS : PIL}</a>
+// uid: lo stesso progetto può comparire in due categorie, l'id dev'essere unico
+const row = (f, p, last, uid = p.slug) => `
+  <li class="item" id="${uid}" data-slug="${p.slug}">
+    <a href="#${f.id}/${uid}" class="row">${h(p.title)}${p.year ? `<sup>${p.year}</sup>` : ""}${last ? EOS : PIL}</a>
     <div class="panel"><div><div class="panel-inner">${projectBody(p)}</div></div></div>
   </li>`;
 
@@ -106,34 +109,50 @@ const footer = () => `
 function renderDesk() {
   page.className = "desk-view";
   page.innerHTML = `
-    <header class="crumbs"><span>${h(SITE.name)}</span>${PIL}</header>
-    ${t(SITE.intro) ? `<p class="intro">${h(t(SITE.intro).replace(/ (\S+)$/, ""))} <span class="nobr">${h(t(SITE.intro).split(" ").pop())}${PIL}</span></p>` : ""}
-    <ul class="list desk">
-      ${folders.map((f, i) => `
-        <li class="item">
-          <a class="row folder" href="#${f.id}">${h(t(f.name))}${i === folders.length - 1 ? EOS : PIL}</a>
-        </li>`).join("")}
-    </ul>
+    <div class="desk-grid">
+      <div class="about">
+        <header class="crumbs"><span>${h(SITE.name)}</span>${PIL}</header>
+        ${t(SITE.intro) ? `<p class="intro">${h(t(SITE.intro).replace(/ (\S+)$/, ""))} <span class="nobr">${h(t(SITE.intro).split(" ").pop())}${PIL}</span></p>` : ""}
+      </div>
+      <ul class="list desk">
+        ${folders.map((f, i) => `
+          <li class="item">
+            <a class="row folder" href="#${f.id}">${h(t(f.name))}${i === folders.length - 1 ? EOS : PIL}</a>
+          </li>`).join("")}
+      </ul>
+    </div>
     ${footer()}`;
+}
+
+// i progetti, divisi per categoria (il nome della categoria in piccolo sopra)
+function projectList(f) {
+  const seen = {};
+  return f.groups.map((g, gi) => `
+    <p class="group">${h(t(g.name))}${PIL}</p>
+    <ul class="list">${g.items.map((p, i) => {
+      seen[p.slug] = (seen[p.slug] || 0) + 1;
+      const uid = seen[p.slug] > 1 ? `${p.slug}--${seen[p.slug]}` : p.slug;
+      return row(f, p, gi === f.groups.length - 1 && i === g.items.length - 1, uid);
+    }).join("")}</ul>`).join("");
 }
 
 function renderFolder(f, openSlug) {
   page.className = "folder-view";
-  const items = f.items || [];
   page.innerHTML = `
     <header class="crumbs">
       <a href="#" class="home">${h(SITE.name)}</a>/${h(t(f.name))}${PIL}
     </header>
     ${f.cv
       ? `<div class="cv-view">${cvBody()}</div>`
-      : `<ul class="list">${items.map((p, i) => row(f, p, i === items.length - 1)).join("")}</ul>`}
+      : projectList(f)}
     <p class="back"><a href="#">←${h(" " + S("back"))}</a></p>
     ${footer()}`;
   if (openSlug) openItem(openSlug, false);
 }
 
 function render() {
-  const [fid, pid] = location.hash.slice(1).split("/");
+  let [fid, pid] = location.hash.slice(1).split("/");
+  if (OLD.includes(fid)) fid = "progetti";
   const f = folders.find((x) => x.id === fid);
   document.documentElement.lang = lang;
   f ? renderFolder(f, pid) : renderDesk();
@@ -188,7 +207,7 @@ const hidePreview = () => document.getElementById("preview")?.classList.remove("
 page.addEventListener("mouseover", (e) => {
   const preview = document.getElementById("preview");
   const r = e.target.closest(".row");
-  const p = r && PROJECTS.find((x) => x.slug === r.parentElement.id);
+  const p = r && PROJECTS.find((x) => x.slug === r.parentElement.dataset.slug);
   if (!preview || !p || !(p.images || []).length || r.parentElement.classList.contains("open")) return hidePreview();
   if (preview.getAttribute("src") !== p.images[0]) preview.src = p.images[0];
   preview.classList.add("visible");

@@ -7,7 +7,7 @@
   --hidden-opacity-selected: .5;  /* la stessa, sul titolo selezionato (bianco su nero) */
   --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --size: clamp(32px, 5.8vw, 92px);  /* grandezza della lista */
-  --intro-size: clamp(24px, 3.4vw, 54px);  /* grandezza della descrizione */
+  --intro-size: clamp(20px, 2.1vw, 34px);  /* grandezza della descrizione */
   --small: 14px;
   --pad: clamp(12px, 1.4vw, 20px);
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -52,6 +52,25 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   animation: rise .6s var(--ease) both;
   animation-delay: .04s;
 }
+
+/* home a due colonne: a sinistra nome e descrizione, a destra le cartelle */
+.desk-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--pad) * 2);
+  align-items: start;
+}
+.desk-grid .intro { margin-bottom: 0; }
+/* nome e cartelle un po' più piccoli, così il nome sta su una riga nella sua colonna */
+.desk-grid .crumbs, .desk-grid .item { font-size: min(var(--size), 4.4vw); white-space: nowrap; }
+
+/* dentro "Progetti": il nome della categoria, in piccolo */
+.group {
+  font-size: var(--small);
+  margin: calc(var(--pad) * 2.5) 0 .5em;
+  animation: rise .6s var(--ease) both;
+}
+.group:first-of-type { margin-top: 0; }
 
 .list { list-style: none; }
 .item { animation: rise .7s var(--ease) both; }
@@ -202,6 +221,8 @@ footer {
 
 /* ============ Telefono ============ */
 @media (max-width: 700px) {
+  .desk-grid { grid-template-columns: 1fr; gap: calc(var(--pad) * 3); }
+  .desk-grid .crumbs, .desk-grid .item { font-size: var(--size); white-space: normal; }
   .text { grid-template-columns: 1fr; gap: calc(var(--pad) * 1.5); }
   .strip img { height: 50vh; }
   .preview { display: none; }
