@@ -104,24 +104,33 @@ const footer = () => `
   <img class="preview" id="preview" alt="">`;
 
 /* ---------- La pagina (una sola) ----------
-   A sinistra nome e descrizione; a destra "C.V." e "Progetti".
-   Cliccando una cartella il contenuto si apre lì sotto, nella stessa colonna:
-   non si cambia pagina. */
+   A sinistra il nome e, sotto, la descrizione; a destra "C.V." e "Progetti".
+   Cliccando una cartella il suo contenuto compare a sinistra, al posto della
+   descrizione (non si cambia pagina). Ricliccandola, o cliccando il nome,
+   torna la descrizione. */
+const introHTML = () => t(SITE.intro)
+  ? `<p class="intro">${h(t(SITE.intro).replace(/ (\S+)$/, ""))} <span class="nobr">${h(t(SITE.intro).split(" ").pop())}${PIL}</span></p>`
+  : "";
+const viewHTML = (fid) => {
+  const f = folders.find((x) => x.id === fid);
+  if (!f) return introHTML();
+  return f.cv ? `<div class="cv-view">${cvBody()}</div>` : `<div class="projects">${projectList(f)}</div>`;
+};
+
+let shown;   // la cartella mostrata ora a sinistra
 function renderDesk() {
   page.className = "desk-view";
+  shown = undefined;
   page.innerHTML = `
     <div class="desk-grid">
       <div class="about">
-        <header class="crumbs"><span>${h(SITE.name)}</span>${PIL}</header>
-        ${t(SITE.intro) ? `<p class="intro">${h(t(SITE.intro).replace(/ (\S+)$/, ""))} <span class="nobr">${h(t(SITE.intro).split(" ").pop())}${PIL}</span></p>` : ""}
+        <header class="crumbs"><a href="#" class="home">${h(SITE.name)}</a>${PIL}</header>
+        <div id="view"></div>
       </div>
       <ul class="list desk">
         ${folders.map((f, i) => `
           <li class="item" data-folder="${f.id}">
             <a class="row folder" href="#${f.id}">${h(t(f.name))}${i === folders.length - 1 ? EOS : PIL}</a>
-            <div class="panel"><div><div class="panel-inner">
-              ${f.cv ? `<div class="cv-view">${cvBody()}</div>` : `<div class="projects">${projectList(f)}</div>`}
-            </div></div></div>
           </li>`).join("")}
       </ul>
     </div>
@@ -154,20 +163,23 @@ function render() {
 let openFolder = null, openProject = null;
 function setOpen(fid, pid, scroll) {
   if (!folders.some((f) => f.id === fid)) fid = null;
+  const view = document.getElementById("view");
+  if (fid !== shown) { view.innerHTML = viewHTML(fid); shown = fid; }
   const pel = fid === "progetti" && pid ? document.getElementById(pid) : null;
   if (!pel) pid = null;
   openFolder = fid; openProject = pid;
   document.querySelectorAll(".desk > .item").forEach((li) => li.classList.toggle("open", li.dataset.folder === fid));
   document.querySelectorAll(".projects .item").forEach((li) => li.classList.toggle("open", li.id === pid));
   history.replaceState(null, "", fid ? `#${fid}${pid ? "/" + pid : ""}` : location.pathname + location.search);
-  const target = pel || (fid && document.querySelector(`.desk > [data-folder="${fid}"]`));
-  if (target && scroll) setTimeout(() => {
+  const target = pel || view;
+  if (scroll) setTimeout(() => {
     const top = target.getBoundingClientRect().top;
     if (top < 0 || top > innerHeight * .6) target.scrollIntoView({ behavior: "smooth", block: "start" });
   }, 120);
 }
 
 page.addEventListener("click", (e) => {
+  if (e.target.closest(".home")) { e.preventDefault(); setOpen(null, null, true); return; }
   const r = e.target.closest(".row");
   if (r) {
     e.preventDefault();
@@ -183,8 +195,9 @@ page.addEventListener("click", (e) => {
     lang = lang === "it" ? "en" : "it";
     try { localStorage.setItem("lang", lang); } catch (e) {}
     const y = window.scrollY;
+    const [f0, p0] = [openFolder, openProject];
     render();
-    setOpen(openFolder, openProject, false);
+    setOpen(f0, p0, false);
     window.scrollTo(0, y);
   }
 });
