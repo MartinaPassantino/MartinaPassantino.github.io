@@ -29,7 +29,7 @@ const SITE = {
   email: "marti.passantino@gmail.com",
   instagram: "https://www.instagram.com/mp.folder/",
   behance: "https://www.behance.net/MartinaPassantino",
-  linkedin: "",   // DA AGGIUNGERE: il link al profilo LinkedIn
+  linkedin: "https://www.linkedin.com/in/martina-passantino-15b86b233/",
   copyright: "© 2026 Martina Passantino",   // nel footer, prima colonna
   // Testo della cartella "C.V." (DA SCRIVERE: per ora è un esempio)
   // Il curriculum (cv) è diviso in sezioni: ogni voce è [anni, righe]
