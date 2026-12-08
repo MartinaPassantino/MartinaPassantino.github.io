@@ -53,8 +53,7 @@ const PROJECTS = [
   { slug: "oltre-il-muro", title: "Oltre il muro", year: 2024, type: "Editorial design", images: [] },
   { slug: "e-ora", title: "E ora?", year: 2024, type: "Editorial design", images: [] },
   { slug: "il-cammino-di-santiago", title: "Il Cammino di Santiago", year: 2024, type: "Visual identity", images: [] },
+  { slug: "nonno-nunzio", title: "Nonno nunzio", year: 2024, type: "Editorial design", images: [] },
   // 2023
   { slug: "in-memoria-di-ko", title: "In memoria di KO", year: 2023, type: "Editorial design", images: [] },
-  // anno da inserire
-  { slug: "nonno-nunzio", title: "Nonno nunzio", type: "Editorial design", images: [] },
 ];
