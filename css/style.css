@@ -235,7 +235,7 @@ sup {
 .links a:hover, .back a:hover { text-decoration-thickness: 2px; }
 /* nel footer niente sottolineato */
 footer a, footer button { text-decoration: none; }
-footer .controls { display: flex; justify-content: space-between; gap: 1.6em; }
+footer .controls { display: flex; justify-content: flex-start; align-items: baseline; gap: .8em; }
 #toggle-lang { grid-column: 3; }
 #toggle-hc.off { opacity: var(--hidden-opacity); }
 footer button:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
