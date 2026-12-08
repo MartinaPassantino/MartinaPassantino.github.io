@@ -235,7 +235,7 @@ sup {
 .links a:hover, .back a:hover { text-decoration-thickness: 2px; }
 /* nel footer niente sottolineato */
 footer a, footer button { text-decoration: none; }
-/* terza colonna: modalità all'inizio, ¶ da solo all'estrema destra */
+#toggle-lang { grid-column: 3; }
 footer .controls { display: flex; justify-content: space-between; align-items: baseline; gap: .8em; }
 #toggle-hc.off { opacity: var(--hidden-opacity); }
 footer button:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -243,11 +243,12 @@ footer button:hover { text-decoration: underline; text-decoration-thickness: 1px
 .back { font-size: var(--small); margin-top: calc(var(--pad) * 3); }
 
 /* ============ Footer ============ */
-/* footer a tre colonne uguali: data, lingua, modalità (con ¶ all'estrema destra).
+/* footer sulla griglia della pagina: data a sinistra; lingua e modalità
+   nella colonna di C.V. e Progetti; ¶ da solo all'estrema destra.
    Le colonne sono fisse: cambiando lingua le scritte non si spostano. */
 footer {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: start;
   gap: .4em calc(var(--pad) * 2);
   margin-top: auto;
