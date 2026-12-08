@@ -6,8 +6,7 @@
   --hidden: #CBD0CC;  /* colore dei caratteri nascosti: grigio RAL 7035 (grigio luce), pieno */
   --hidden-opacity: .25;  /* trasparenza del ¶ nel footer quando i caratteri nascosti sono spenti */
   --hidden-opacity-selected: .5;  /* trasparenza delle cornici segnaposto delle immagini */
-  --hidden-inv: #505050;  /* caratteri nascosti sul nero: grigio neutro scuro, pieno
-                            (stessa distanza dal fondo che ha il RAL 7035 sul bianco) */
+  --hidden-opacity-dark: .5;  /* caratteri nascosti sulle parti nere: bianchi, con questa trasparenza */
   --font: Helvetica, "Helvetica Neue", Arial, sans-serif;
   --size: clamp(32px, 5.8vw, 92px);  /* grandezza della lista */
   --intro-size: clamp(20px, 2.1vw, 34px);  /* grandezza della descrizione */
@@ -18,7 +17,7 @@
 }
 
 /* modalità scura: si invertono i due colori */
-:root[data-theme="dark"] { --bg: #000; --fg: #fff; --hidden: #505050; --hidden-inv: #CBD0CC; color-scheme: dark; }
+:root[data-theme="dark"] { --bg: #000; --fg: #fff; --hidden: #505050; color-scheme: dark; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -93,7 +92,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   color: var(--bg);
   padding: calc(var(--pad) * 1.2);
 }
-.about.has-cv { --hidden: var(--hidden-inv); }
+.about.has-cv { --hidden: var(--bg); }
 /* nel C.V. il nome non si ripete */
 .about.has-cv .crumbs { display: none; }
 .about.has-cv ::selection { background: var(--bg); color: var(--fg); }
@@ -109,7 +108,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   padding: calc(var(--pad) * 1.2);
   min-height: calc(100vh - var(--pad) * 2);
 }
-/* nella scheda nera i caratteri nascosti sono bianchi, come il testo */
+/* nella scheda nera i caratteri nascosti sono bianchi in trasparenza */
 .side.has-detail { --hidden: var(--bg); }
 /* e anche le righe della tabella sono bianche piene */
 .side.has-detail .facts,
@@ -172,9 +171,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-/* sulla selezione nera: il grigio scuro pieno */
+/* sulla selezione nera: bianchi in trasparenza */
 .item.open > .row,
-.folder.opening { --hidden: var(--hidden-inv); }
+.folder.opening { --hidden: var(--bg); }
+/* su tutte le parti nere (C.V., scheda, titolo selezionato) i caratteri nascosti
+   sono bianchi, in trasparenza */
+:is(.about.has-cv, .side.has-detail, .item.open > .row, .folder.opening) .hc,
+:is(.about.has-cv, .side.has-detail, .item.open > .row, .folder.opening) .sp::after { opacity: var(--hidden-opacity-dark); }
 sup {
   font-size: .22em;
   letter-spacing: 0;
