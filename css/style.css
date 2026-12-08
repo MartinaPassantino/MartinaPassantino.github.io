@@ -6,6 +6,7 @@
   --hidden: #CBD0CC;  /* colore dei caratteri nascosti: grigio RAL 7035 (grigio luce), pieno */
   --hidden-opacity: .25;  /* trasparenza del ¶ nel footer quando i caratteri nascosti sono spenti */
   --hidden-opacity-selected: .5;  /* trasparenza delle cornici segnaposto delle immagini */
+  --hidden-opacity-dark: .45;  /* sul nero il grigio RAL 7035 va in trasparenza, così si stacca dal testo bianco */
   --font: Helvetica, "Helvetica Neue", Arial, sans-serif;
   --size: clamp(32px, 5.8vw, 92px);  /* grandezza della lista */
   --intro-size: clamp(20px, 2.1vw, 34px);  /* grandezza della descrizione */
@@ -26,6 +27,7 @@ body {
   font-family: var(--font);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  font-kerning: normal;  /* usa sempre le coppie di crenatura dell'Helvetica */
   padding: var(--pad);
 }
 /* nessuna barra di scorrimento visibile (si scorre lo stesso) */
@@ -42,7 +44,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .crumbs, .item {
   font-size: var(--size);
   line-height: .98;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.015em;  /* appena stretta: l'Helvetica grande respira meglio */
 }
 .crumbs { margin-bottom: calc(var(--pad) * 1.5); animation: rise .6s var(--ease) both; }
 .crumbs .home:hover { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .1em; }
@@ -68,7 +70,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .desk-grid .intro { margin-bottom: 0; }
 /* nome, C.V. e Progetti: il nome (con il suo ¶) riempie tutta la larghezza
    della colonna di sinistra, su una riga sola, come una testata */
-.desk-grid .crumbs, .desk > .item { font-size: calc((50vw - var(--pad) * 2) / 8.6); }
+.desk-grid .crumbs, .desk > .item { font-size: calc((50vw - var(--pad) * 2) / 8.85); }
 .desk > .item { line-height: 1.12; }
 .desk > .item > .row { white-space: nowrap; }
 .side { padding-bottom: .15em; }
@@ -91,7 +93,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   padding: calc(var(--pad) * 1.2);
 }
 .about.has-cv .hc,
-.about.has-cv .sp::after { opacity: 1; }
+.about.has-cv .sp::after { opacity: var(--hidden-opacity-dark); }
 /* nel C.V. il nome non si ripete */
 .about.has-cv .crumbs { display: none; }
 .about.has-cv ::selection { background: var(--bg); color: var(--fg); }
@@ -108,13 +110,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   min-height: calc(100vh - var(--pad) * 2);
 }
 .side.has-detail .hc,
-.side.has-detail .sp::after { opacity: 1; }
+.side.has-detail .sp::after { opacity: var(--hidden-opacity-dark); }
 .side.has-detail ::selection { background: var(--bg); color: var(--fg); }
 .detail-title {
   font-weight: inherit;
   font-size: var(--project-size);
   line-height: 1.02;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
   margin-bottom: calc(var(--pad) * 1.2);
 }
 #detail .text { grid-template-columns: minmax(0, 1fr); gap: calc(var(--pad) * 1.2); margin-bottom: calc(var(--pad) * 1.5); }
@@ -128,7 +130,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   /* interlinea abbastanza ampia: il rettangolo nero del progetto selezionato
      non copre le discendenti (g, p, f…) del titolo sopra */
   line-height: 1.18;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
   white-space: normal;
   animation: none;
 }
@@ -163,11 +165,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-/* anche sulla selezione nera i caratteri nascosti restano grigio RAL 7035 */
+/* sulla selezione nera: grigio RAL 7035 in trasparenza */
 .item.open > .row .hc,
 .item.open > .row .sp::after,
 .folder.opening .hc,
-.folder.opening .sp::after { color: var(--hidden); opacity: 1; }
+.folder.opening .sp::after { color: var(--hidden); opacity: var(--hidden-opacity-dark); }
 sup {
   font-size: .22em;
   letter-spacing: 0;
