@@ -104,7 +104,10 @@ const footer = () => `
   </footer>
   <img class="preview" id="preview" alt="">`;
 
-/* ---------- Le due viste ---------- */
+/* ---------- La pagina (una sola) ----------
+   A sinistra nome e descrizione; a destra "C.V." e "Progetti".
+   Cliccando una cartella il contenuto si apre lì sotto, nella stessa colonna:
+   non si cambia pagina. */
 function renderDesk() {
   page.className = "desk-view";
   page.innerHTML = `
@@ -115,8 +118,11 @@ function renderDesk() {
       </div>
       <ul class="list desk">
         ${folders.map((f, i) => `
-          <li class="item">
+          <li class="item" data-folder="${f.id}">
             <a class="row folder" href="#${f.id}">${h(t(f.name))}${i === folders.length - 1 ? EOS : PIL}</a>
+            <div class="panel"><div><div class="panel-inner">
+              ${f.cv ? `<div class="cv-view">${cvBody()}</div>` : `<div class="projects">${projectList(f)}</div>`}
+            </div></div></div>
           </li>`).join("")}
       </ul>
     </div>
@@ -135,59 +141,41 @@ function projectList(f) {
     }).join("")}</ul>`).join("");
 }
 
-function renderFolder(f, openSlug) {
-  page.className = "folder-view";
-  page.innerHTML = `
-    <header class="crumbs">
-      <a href="#" class="home">${h(SITE.name)}</a>/${h(t(f.name))}${PIL}
-    </header>
-    ${f.cv
-      ? `<div class="cv-view">${cvBody()}</div>`
-      : projectList(f)}
-    <p class="back"><a href="#">←${h(" " + S("back"))}</a></p>
-    ${footer()}`;
-  if (openSlug) openItem(openSlug, false);
-}
-
 function render() {
   let [fid, pid] = location.hash.slice(1).split("/");
   if (OLD.includes(fid)) fid = "progetti";
-  const f = folders.find((x) => x.id === fid);
   document.documentElement.lang = lang;
-  f ? renderFolder(f, pid) : renderDesk();
+  renderDesk();
   setHC(hcOn);
   setTheme(theme);
-  window.scrollTo(0, 0);
+  setOpen(fid, pid, false);
 }
 
-/* ---------- Apri / chiudi un progetto dentro la cartella ---------- */
-function openItem(slug, scroll) {
-  const el = slug && document.getElementById(slug);
-  const valid = !!(el && el.querySelector(".panel"));
-  document.querySelectorAll(".item").forEach((li) => li.classList.toggle("open", valid && li === el));
-  page.classList.toggle("has-open", valid);
-  const fid = location.hash.slice(1).split("/")[0];
-  history.replaceState(null, "", `#${fid}${valid ? "/" + slug : ""}`);
-  if (valid && scroll) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+/* ---------- Apri / chiudi (una cartella alla volta, un progetto alla volta) ---------- */
+let openFolder = null, openProject = null;
+function setOpen(fid, pid, scroll) {
+  if (!folders.some((f) => f.id === fid)) fid = null;
+  const pel = fid === "progetti" && pid ? document.getElementById(pid) : null;
+  if (!pel) pid = null;
+  openFolder = fid; openProject = pid;
+  document.querySelectorAll(".desk > .item").forEach((li) => li.classList.toggle("open", li.dataset.folder === fid));
+  document.querySelectorAll(".projects .item").forEach((li) => li.classList.toggle("open", li.id === pid));
+  history.replaceState(null, "", fid ? `#${fid}${pid ? "/" + pid : ""}` : location.pathname + location.search);
+  const target = pel || (fid && document.querySelector(`.desk > [data-folder="${fid}"]`));
+  if (target && scroll) setTimeout(() => {
+    const top = target.getBoundingClientRect().top;
+    if (top < 0 || top > innerHeight * .6) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 120);
 }
 
 page.addEventListener("click", (e) => {
-  // apertura cartella con animazione
-  const folder = e.target.closest(".folder");
-  if (folder) {
-    e.preventDefault();
-    if (folder.classList.contains("opening")) return;
-    folder.classList.add("opening");
-    page.classList.add("leaving");
-    setTimeout(() => (location.hash = folder.getAttribute("href")), 280);
-    return;
-  }
   const r = e.target.closest(".row");
   if (r) {
     e.preventDefault();
     hidePreview();
     const li = r.parentElement;
-    openItem(li.classList.contains("open") ? null : li.id, true);
+    if (li.dataset.folder) setOpen(openFolder === li.dataset.folder ? null : li.dataset.folder, null, true);
+    else setOpen("progetti", openProject === li.id ? null : li.id, true);
     return;
   }
   if (e.target.closest("#toggle-hc")) setHC(!hcOn);
@@ -197,6 +185,7 @@ page.addEventListener("click", (e) => {
     try { localStorage.setItem("lang", lang); } catch (e) {}
     const y = window.scrollY;
     render();
+    setOpen(openFolder, openProject, false);
     window.scrollTo(0, y);
   }
 });
@@ -262,5 +251,9 @@ function setTheme(next, save) {
   if (save) try { localStorage.setItem("theme", next); } catch (e) {}
 }
 
-window.addEventListener("hashchange", render);
+window.addEventListener("hashchange", () => {
+  let [fid, pid] = location.hash.slice(1).split("/");
+  if (OLD.includes(fid)) fid = "progetti";
+  setOpen(fid, pid, true);
+});
 render();

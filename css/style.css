@@ -8,6 +8,7 @@
   --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --size: clamp(32px, 5.8vw, 92px);  /* grandezza della lista */
   --intro-size: clamp(20px, 2.1vw, 34px);  /* grandezza della descrizione */
+  --project-size: clamp(22px, 2.5vw, 40px);  /* titoli dei progetti dentro "Progetti" */
   --small: 14px;
   --pad: clamp(12px, 1.4vw, 20px);
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -62,7 +63,23 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .desk-grid .intro { margin-bottom: 0; }
 /* nome e cartelle un po' più piccoli, così il nome sta su una riga nella sua colonna */
-.desk-grid .crumbs, .desk-grid .item { font-size: min(var(--size), 4.4vw); white-space: nowrap; }
+.desk-grid .crumbs, .desk > .item { font-size: min(var(--size), 4.4vw); }
+.desk > .item > .row { white-space: nowrap; }
+/* il nome e la descrizione restano fermi mentre a destra si scorre */
+.about { position: sticky; top: var(--pad); }
+
+/* dentro la colonna: C.V. e progetti si aprono sotto la loro cartella */
+.desk > .item > .panel > div > .panel-inner { padding: calc(var(--pad) * 1.5) 0 calc(var(--pad) * 2.5); }
+.projects .item {
+  font-size: var(--project-size);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  white-space: normal;
+  animation: none;
+}
+.projects .panel-inner { padding: var(--pad) 0 calc(var(--pad) * 2); }
+.desk .text { grid-template-columns: minmax(0, 1fr); gap: var(--pad); }
+.desk .strip img { height: min(46vh, 480px); }
 
 /* dentro "Progetti": il nome della categoria, in piccolo */
 .group {
@@ -225,7 +242,8 @@ footer {
 /* ============ Telefono ============ */
 @media (max-width: 700px) {
   .desk-grid { grid-template-columns: 1fr; gap: calc(var(--pad) * 3); }
-  .desk-grid .crumbs, .desk-grid .item { font-size: var(--size); white-space: normal; }
+  .desk-grid .crumbs, .desk > .item { font-size: var(--size); }
+  .about { position: static; }
   .text { grid-template-columns: 1fr; gap: calc(var(--pad) * 1.5); }
   .strip img { height: 50vh; }
   .preview { display: none; }
