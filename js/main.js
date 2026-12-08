@@ -95,22 +95,26 @@ const phFrame = (ratio, n, tot) => `
 
 const projectBody = (p) => {
   const images = p.images || [];
-  // specifiche dal generale al particolare
-  const facts = [
+  // specifiche dal generale al particolare, in due tabelle separate:
+  // prima il contesto (anno, corso, docente, collaboratori), poi i dettagli del volume
+  const context = [
     [S("year"), p.year],
     [S("course"), p.thesis ? S("thesisCourse") : t(p.course)],
     [S(p.thesis ? "supervisor" : "teacher"), t(p.teacher)],
     [S("collaborators"), t(p.collaborators)],
+  ].filter(([, v]) => v);
+  const volume = [
     [S("typesetting"), t(p.typesetting) || S("phTypesetting")],
     [S("interior"), t(p.interior) || S("phInterior")],
     [S("format"), t(p.format) || S("phFormat")],
     [S("pages"), t(p.pages) || S("phPages")],
     [S("binding"), t(p.binding) || S("phBinding")],
   ].filter(([, v]) => v);
+  const table = (rows) => `<dl class="facts">${rows.map(([k, v]) => `<dt>${h(k)}${TAB}</dt><dd>${h(String(v))}${PIL}</dd>`).join("")}</dl>`;
   const tot = PH_RATIOS.length;
   return `
   <div class="text">
-    <dl class="facts">${facts.map(([k, v]) => `<dt>${h(k)}${TAB}</dt><dd>${h(String(v))}${PIL}</dd>`).join("")}</dl>
+    <div class="specs">${table(context)}${table(volume)}</div>
     <p class="lead">${h(t(p.description) || S("phDesc"))}${PIL}</p>
   </div>
   ${images.length ? `<div class="strip">

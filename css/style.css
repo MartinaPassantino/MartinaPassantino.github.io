@@ -254,7 +254,12 @@ sup {
   gap: calc(var(--pad) * 4);
 }
 .lead { font-size: 17px; line-height: 1.35; letter-spacing: -0.005em; }
-.facts { display: grid; grid-template-columns: 13em 1fr; row-gap: .15em; align-content: start; }
+.facts { display: grid; grid-template-columns: 13em 1fr; align-content: start; }
+/* specifiche a tabella: una riga sottile sopra ogni voce e una in fondo;
+   tra il contesto (anno, corso, docente) e i dettagli del volume uno spazio vuoto */
+.facts dt, .facts dd { padding: .3em 0; border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+.facts { border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+.specs .facts + .facts { margin-top: 2.4em; }
 
 .cv-view { font-size: var(--small); line-height: 1.4; animation: rise .6s var(--ease) both; }
 .cv { list-style: none; margin-bottom: 1.2em; }
