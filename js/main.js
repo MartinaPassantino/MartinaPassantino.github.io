@@ -21,10 +21,10 @@ const EOS = '<span class="hc eos" aria-hidden="true">#</span>';
 /* ---------- Lingua (italiano / inglese) ---------- */
 const STR = {
   it: { updated: "Ultimo aggiornamento:", hcHide: "Nascondi caratteri nascosti", hcShow: "Mostra caratteri nascosti",
-        back: "Tutte le cartelle", soon: "In arrivo", client: "Committente", year: "Anno", role: "Ruolo", format: "Formato",
+        back: "Tutte le cartelle", soon: "In arrivo", client: "Committente", category: "Categoria", year: "Anno", role: "Ruolo", format: "Formato",
         projects: "Progetti", other: "Altro", lang: "English", dark: "Modalità scura", light: "Modalità chiara" },
   en: { updated: "Last updated:", hcHide: "Hide hidden characters", hcShow: "Show hidden characters",
-        back: "All folders", soon: "Coming soon", client: "Client", year: "Year", role: "Role", format: "Format",
+        back: "All folders", soon: "Coming soon", client: "Client", category: "Category", year: "Year", role: "Role", format: "Format",
         projects: "Projects", other: "Other", lang: "Italiano", dark: "Dark mode", light: "Light mode" },
 };
 let lang = "it";
@@ -67,29 +67,30 @@ const cvBody = () => `
   </div>`;
 
 // I campi vuoti non vengono mostrati; se non c'è ancora niente, appare "In arrivo"
+// Scheda del progetto, mostrata nella colonna di destra.
+// I campi vuoti non vengono mostrati; senza descrizione appare "In arrivo".
 const projectBody = (p) => {
   const images = p.images || [];
-  const facts = [[S("client"), t(p.client)], [S("year"), p.year], [S("role"), t(p.role)], [S("format"), t(p.format)]].filter(([, v]) => v);
-  if (!images.length && !t(p.description) && !facts.length) return `<p class="lead">${h(S("soon"))}${EOS}</p>`;
+  const cats = FOLDERS.filter((f) => types(p).includes(f.type)).map((f) => t(f.name)).join(", ");
+  const facts = [[S("year"), p.year], [S("category"), cats], [S("client"), t(p.client)], [S("role"), t(p.role)], [S("format"), t(p.format)]].filter(([, v]) => v);
   return `
+  <h2 class="detail-title">${h(p.title)}${PIL}</h2>
+  <div class="text">
+    <dl class="facts">${facts.map(([k, v]) => `<dt>${h(k)}${TAB}</dt><dd>${h(String(v))}${PIL}</dd>`).join("")}</dl>
+    <p class="lead">${h(t(p.description) || S("soon"))}${images.length ? PIL : EOS}</p>
+  </div>
   ${images.length ? `<div class="strip">
     ${images.map((src, n) => `
       <figure>
         <img src="${src}" alt="${esc(p.title)}, ${n + 1}" loading="lazy" draggable="false">
         <figcaption>${pad2(n + 1)}/${pad2(images.length)}</figcaption>
       </figure>`).join("")}
-  </div>` : ""}
-  <div class="text">
-    ${t(p.description) ? `<p class="lead">${h(t(p.description))}${PIL}</p>` : "<div></div>"}
-    <dl class="facts">${facts.map(([k, v]) => `<dt>${h(k)}${TAB}</dt><dd>${h(v)}${PIL}</dd>`).join("")}</dl>
-  </div>`;
+  </div>` : ""}`;
 };
 
-// uid: lo stesso progetto può comparire in due categorie, l'id dev'essere unico
 const row = (f, p, last, uid = p.slug) => `
   <li class="item" id="${uid}" data-slug="${p.slug}">
     <a href="#${f.id}/${uid}" class="row">${h(p.title)}${p.year ? `<sup>${p.year}</sup>` : ""}${last ? EOS : PIL}</a>
-    <div class="panel"><div><div class="panel-inner">${projectBody(p)}</div></div></div>
   </li>`;
 
 const footer = () => `
@@ -107,7 +108,8 @@ const footer = () => `
    A sinistra il nome e, sotto, la descrizione; a destra "C.V." e "Progetti".
    Cliccando una cartella il suo contenuto compare a sinistra, al posto della
    descrizione (non si cambia pagina). Ricliccandola, o cliccando il nome,
-   torna la descrizione. */
+   torna la descrizione. Cliccando un progetto, la sua scheda (anno, categoria,
+   descrizione, immagini) compare nella colonna di destra, sotto C.V. e Progetti. */
 const introHTML = () => t(SITE.intro)
   ? `<p class="intro">${h(t(SITE.intro).replace(/ (\S+)$/, ""))} <span class="nobr">${h(t(SITE.intro).split(" ").pop())}${PIL}</span></p>`
   : "";
@@ -127,12 +129,15 @@ function renderDesk() {
         <header class="crumbs"><a href="#" class="home">${h(SITE.name)}</a>${PIL}</header>
         <div id="view"></div>
       </div>
-      <ul class="list desk">
-        ${folders.map((f, i) => `
-          <li class="item" data-folder="${f.id}">
-            <a class="row folder" href="#${f.id}">${h(t(f.name))}${i === folders.length - 1 ? EOS : PIL}</a>
-          </li>`).join("")}
-      </ul>
+      <div class="side">
+        <ul class="list desk">
+          ${folders.map((f, i) => `
+            <li class="item" data-folder="${f.id}">
+              <a class="row folder" href="#${f.id}">${h(t(f.name))}${i === folders.length - 1 ? EOS : PIL}</a>
+            </li>`).join("")}
+        </ul>
+        <div id="detail"></div>
+      </div>
     </div>
     ${footer()}`;
 }
@@ -170,8 +175,15 @@ function setOpen(fid, pid, scroll) {
   openFolder = fid; openProject = pid;
   document.querySelectorAll(".desk > .item").forEach((li) => li.classList.toggle("open", li.dataset.folder === fid));
   document.querySelectorAll(".projects .item").forEach((li) => li.classList.toggle("open", li.id === pid));
+  // la scheda del progetto aperto, nella colonna di destra
+  const detail = document.getElementById("detail");
+  const p = pel && PROJECTS.find((x) => x.slug === pel.dataset.slug);
+  if (detail.dataset.uid !== (pid || "")) {
+    detail.innerHTML = p ? `<div class="detail-inner">${projectBody(p)}</div>` : "";
+    detail.dataset.uid = pid || "";
+  }
   history.replaceState(null, "", fid ? `#${fid}${pid ? "/" + pid : ""}` : location.pathname + location.search);
-  const target = pel || view;
+  const target = pid ? detail : view;
   if (scroll) setTimeout(() => {
     const top = target.getBoundingClientRect().top;
     if (top < 0 || top > innerHeight * .6) target.scrollIntoView({ behavior: "smooth", block: "start" });

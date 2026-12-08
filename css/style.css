@@ -65,8 +65,19 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* nome e cartelle un po' più piccoli, così il nome sta su una riga nella sua colonna */
 .desk-grid .crumbs, .desk > .item { font-size: min(var(--size), 4.4vw); }
 .desk > .item > .row { white-space: nowrap; }
-/* a destra C.V. e Progetti restano fermi mentre a sinistra si scorre */
-.desk { position: sticky; top: var(--pad); }
+/* la scheda del progetto aperto, a destra sotto C.V. e Progetti */
+#detail { font-size: var(--small); line-height: 1.4; }
+.detail-inner { padding-top: calc(var(--pad) * 2.5); animation: rise .5s var(--ease) both; }
+.detail-title {
+  font-weight: inherit;
+  font-size: var(--project-size);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin-bottom: calc(var(--pad) * 1.2);
+}
+#detail .text { grid-template-columns: minmax(0, 1fr); gap: calc(var(--pad) * 1.2); margin-bottom: calc(var(--pad) * 1.5); }
+#detail .lead { font-size: var(--intro-size); line-height: 1.1; letter-spacing: -0.025em; }
+#detail .strip img { height: min(46vh, 480px); }
 #view > * { animation: rise .5s var(--ease) both; }
 
 /* dentro la colonna: C.V. e progetti si aprono sotto la loro cartella */
@@ -247,7 +258,6 @@ footer {
 @media (max-width: 700px) {
   .desk-grid { grid-template-columns: 1fr; gap: calc(var(--pad) * 3); }
   .desk-grid .crumbs, .desk > .item { font-size: var(--size); }
-  .desk { position: static; }
   .text { grid-template-columns: 1fr; gap: calc(var(--pad) * 1.5); }
   .strip img { height: 50vh; }
   .preview { display: none; }
