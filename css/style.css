@@ -124,7 +124,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 #detail .text { grid-template-columns: minmax(0, 1fr); gap: calc(var(--pad) * 1.2); margin-bottom: calc(var(--pad) * 1.5); }
 /* descrizione del progetto: un po' più piccola della bio */
-#detail .lead { font-size: clamp(16px, 1.45vw, 23px); line-height: 1.2; letter-spacing: 0; }
+#detail .lead { font-size: clamp(16px, 1.45vw, 23px); line-height: 1.18; letter-spacing: -0.012em; word-spacing: -0.02em; }
 /* a ogni nuovo paragrafo un piccolo spazio sotto */
 #detail .lead + .lead { margin-top: .6em; }
 #detail .strip img { height: min(46vh, 480px); }
@@ -367,7 +367,7 @@ footer {
   .desk-grid > .about::-webkit-scrollbar { display: none; }
   .side { position: static; max-height: none; }
   .side.has-detail { min-height: 0; }
-  footer { padding-top: calc(var(--pad) * .8); }
+  footer { padding-top: calc(var(--pad) * .45); }
 }
 
 /* ============ Telefono ============ */
