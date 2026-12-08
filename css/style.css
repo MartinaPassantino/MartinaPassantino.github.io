@@ -205,6 +205,9 @@ sup {
 /* ============ Caratteri nascosti (stile InDesign) ============ */
 /* stessa grandezza del testo, in grigio RAL 7035 */
 .sp { position: relative; }
+/* come in InDesign, anche lo spazio dove la riga va a capo mostra il suo punto
+   (solo nei testi che vanno a capo, non nei titoli su una riga) */
+:is(.facts dd, .intro, #detail .lead) .sp { white-space: pre-wrap; }
 /* inline-block: così i segni non vengono sottolineati insieme al titolo */
 .hc { display: none; letter-spacing: 0; color: var(--hidden); }
 .hc-on .hc { display: inline-block; }
