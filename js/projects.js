@@ -31,13 +31,27 @@ const SITE = {
   linkedin: "https://linkedin.com/",
   updated: "12.2026",
   // Testo della cartella "C.V." (DA SCRIVERE: per ora è un esempio)
+  // Il curriculum (cv) è diviso in sezioni: ogni voce è [anni, righe]
   bio: {
     it: "Martina Passantino è una graphic designer specializzata in progettazione editoriale.",
     en: "Martina Passantino is a graphic designer specialising in editorial design.",
   },
   cv: [
-    ["2025—", { it: "Esempio, Editorial Designer", en: "Example, Editorial Designer" }],
-    ["2023", { it: "Esempio, Formazione", en: "Example, Education" }],
+    { section: "cvEdu", items: [
+      ["2021—2024", { it: ["Accademia di Belle Arti di Palermo", "Laurea Triennale in Design grafico", "110/110 e Lode"],
+                      en: ["Accademia di Belle Arti di Palermo", "Bachelor’s degree in Graphic Design", "110/110 cum laude"] }],
+      ["2016—2021", { it: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Diploma di istruzione secondaria superiore in Arti Figurative", "100/100"],
+                      en: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "High school diploma in Figurative Arts", "100/100"] }],
+    ] },
+    { section: "cvWork", items: [
+      [{ it: "Gen.—Feb. 2024", en: "Jan.—Feb. 2024" }, { it: ["Spazio Digitale s.r.l.", "Tirocinio curriculare, 50 h"], en: ["Spazio Digitale s.r.l.", "Curricular internship, 50 h"] }],
+      [{ it: "Set. 2022—Mar. 2023", en: "Sep. 2022—Mar. 2023" }, { it: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Tirocinio curriculare, 100 h"], en: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Curricular internship, 100 h"] }],
+    ] },
+    { section: "cvCollab", items: [
+      ["Il carro, la festa, la santa – ROSALIA400", { it: ["Progettazione grafica e allestimento degli spazi della mostra presso Palazzo Branciforte, nell’ambito del progetto PNRR “CHANGES – Cultural Heritage Active Innovation for Sustainable Society”", "Codice identificativo PE00000020 – CUP: B73D22000620004"],
+                                                       en: ["Graphic design and exhibition layout at Palazzo Branciforte, within the PNRR project “CHANGES – Cultural Heritage Active Innovation for Sustainable Society”", "Identification code PE00000020 – CUP: B73D22000620004"] }],
+      ["In memoria di Ko", { it: ["Progettazione editoriale di un catalogo tributo a Ko Sliggers", "ISBN 9788894568844"], en: ["Editorial design of a tribute catalogue to Ko Sliggers", "ISBN 9788894568844"] }],
+    ] },
   ],
 };
 
@@ -58,15 +72,20 @@ const FOLDERS = [
   - course          Materia (solo progetti universitari)          DA CAMBIARE
   - teacher         Docente (per la tesi: Relatore)               DA CAMBIARE
   - cosupervisor    Correlatore (solo tesi)
+  - role            Ruolo nel progetto (più voci: ["…", "…"], una per riga)
+  - coordinator     Coordinatore di corso
+  - editor          Coordinatore editoriale
   - thesis: true    progetto di tesi triennale (al posto della materia)
   - collaborators   Collaboratori                                  DA CAMBIARE
   - typesetting     Composizione tipografica
+  - cover           Copertina
   - interior        Allestimento interno (più carte: ["carta 1", "carta 2"], una per riga)
   - description     Descrizione: { it: "…", en: "…" } (riga vuota = nuovo paragrafo)
   - format          Formato
   - pages           Pagine
   - binding         Rilegatura
   - printed         Terminato di stampare (es. "Febbraio 2025")
+  - isbn            ISBN
   Finché typesetting, interior, format, pages e binding non sono scritti,
   la scheda mostra dei segnaposto.
 */
@@ -79,6 +98,7 @@ const PROJECTS = [
     teacher: "Alessandro Fiorentino",
     cosupervisor: "Giovanni Zuccarello",
     typesetting: "Elza Text by D. Sabino © Blackletra",
+    cover: { it: "Rigida plastificata opaca", en: "Matte laminated hardcover" },
     interior: ["Fedrigoni Splendorgel Extra White 100 g/m²", "Fedrigoni Murillo Nero 190 g/m²"],
     format: "21x28,5 cm",
     pages: "420",
@@ -87,10 +107,70 @@ const PROJECTS = [
     description: { it: "Può la tipografia definire l’identità di un luogo? Questa ricerca indaga il ruolo delle insegne tipografiche nello spazio urbano, con particolare riferimento al contesto di Palermo, città in cui la stratificazione storica si riflette anche nel paesaggio tipografico.\n\nOltre la loro funzione comunicativa, le insegne costituiscono testimonianze culturali e sociali. La loro progressiva scomparsa compromette la diversità tipografica, rendendo necessaria una riflessione sulla tutela di questo patrimonio visivo." },
     images: [] },
   // 2024
-  { slug: "oltre-il-muro", title: "Oltre il muro", year: 2024, type: "Editorial design", course: { it: "Nome della materia", en: "Course name" }, teacher: "Prof. Nome Cognome", images: [] },
-  { slug: "e-ora", title: "E ora?", year: 2024, type: "Editorial design", course: { it: "Nome della materia", en: "Course name" }, teacher: "Prof. Nome Cognome", images: [] },
-  { slug: "il-cammino-di-santiago", title: "Il Cammino di Santiago", year: 2024, type: "Visual identity", course: { it: "Nome della materia", en: "Course name" }, teacher: "Prof. Nome Cognome", collaborators: "Nome Cognome, Nome Cognome", images: [] },
-  { slug: "nonno-nunzio", title: "Nonno Nunzio", year: 2024, type: "Editorial design", collaborators: "Nome Cognome, Nome Cognome", images: [] },
+  { slug: "oltre-il-muro", title: "Oltre il muro", year: 2024, type: "Editorial design",
+    course: { it: "Graphic Design 3, corso annuale", en: "Graphic Design 3, annual course" },
+    teacher: "Giovanni Zuccarello",
+    typesetting: ["Parabolica by J. Hultquist-Todd © JTD", "Millesime by C. Diesel e G. W. Jacobson © Chank Co"],
+    cover: "Fedrigoni Woodstock Nero 260 g/m²",
+    interior: ["Fabriano Selena Green 120 g/m²", "Sappi Quattro Silk 130 g/m²"],
+    format: "17,6x25 cm",
+    pages: "192",
+    binding: { it: "Svizzera cucita a filo refe con punto catenella ed incrocio con dorsetto scoperto", en: "Swiss binding, thread-sewn with kettle stitch and cross stitch, exposed spine" },
+    printed: { it: "Novembre 2024", en: "November 2024" },
+    description: { it: "Qual è il limite tra libertà d’espressione e la sua repressione? Che cosa accade quando la parola si trasforma in un atto di resistenza? In un’epoca in cui la libertà è sempre più un privilegio, anzichè un diritto inalienabile, sorgono interrogativi cruciali sulla sua vera natura. In luoghi come la Palestina, dove la libertà è negata, cosa significa essere veramente liberi?" },
+    images: [] },
+  { slug: "e-ora", title: "E ora?", year: 2024, type: "Editorial design",
+    course: { it: "Graphic Design 3, corso annuale", en: "Graphic Design 3, annual course" },
+    teacher: "Giovanni Zuccarello",
+    typesetting: "OFL Sorts Mill Goudy by © The League of Moveable Type",
+    cover: "Fabriano Watercolor Grana Fine 300 g/m²",
+    interior: ["Fabriano Selena Green 120 g/m²", "Canson Mi-Teintes Nero 160 g/m²"],
+    format: "8,5x11,5 cm",
+    pages: "82",
+    binding: { it: "Copta con punto catenella", en: "Coptic binding with kettle stitch" },
+    printed: { it: "Novembre 2024", en: "November 2024" },
+    description: { it: "Cosa significa per te essere un adulto? Essere adulti non riguarda solo l’età, ma un processo continuo di crescita interiore. Questo progetto esplora il concetto di “adulting” attraverso la storia di L, che affronta il cambiamento non solo come allontanamento fisico, ma come un percorso emotivo di consapevolezza, imparando a guardare il futuro con occhi nuovi." },
+    images: [] },
+  { slug: "il-cammino-di-santiago", title: "Il Cammino di Santiago", year: 2024, type: "Visual identity",
+    course: { it: "Graphic Design 3, corso annuale", en: "Graphic Design 3, annual course" },
+    teacher: "Giovanni Zuccarello",
+    collaborators: "Lea Silvana Aiello, Gaia Amoroso",
+    role: {
+      it: ["Mappe dei 10 percorsi del Cammino di Santiago", "Mappa della città di Santiago", "Logo definitivo", "Animazione della costruzione del logo", "Impaginazione dei sottocapitoli 3.2 e 3.3 “Emanazioni”"],
+      en: ["Maps of the 10 routes of the Camino de Santiago", "Map of the city of Santiago", "Final logo", "Logo construction animation", "Layout of subchapters 3.2 and 3.3 “Emanazioni”"],
+    },
+    typesetting: "Austral Slab © Antipixel Type Studio",
+    cover: { it: "Rigida rivestita in similpelle a grana fine", en: "Hardcover in fine-grain faux leather" },
+    interior: ["GardaMatte patinata 130 g/m²", "Favini Shiro Echo Bright White 120 g/m²"],
+    format: "10x23,5 cm",
+    pages: "208",
+    binding: { it: "Cucito a filo refe con dorsetto scoperto", en: "Thread-sewn, exposed spine" },
+    printed: { it: "Settembre 2024", en: "September 2024" },
+    description: { it: "Il rebranding del Cammino di Santiago nasce per attualizzare la sua identità visiva senza intaccarne l’essenza culturale e spirituale. Il nuovo design combina un segno minimale con texture ispirate ai timbri dei viaggiatori e un carattere tipografico distintivo.\n\nIl risultato è un equilibrio tra autenticità e modernità, capace di preservare la storia del pellegrinaggio e renderlo accessibile alle nuove generazioni." },
+    images: [] },
+  { slug: "nonno-nunzio", title: "Nonno Nunzio", year: 2024, type: "Editorial design",
+    collaborators: "Lea Silvana Aiello",
+    typesetting: ["Garamond Premier Pro by R. Slimbach © Adobe Originals", "Nitti Typewriter by P. V. Rosmalen © Bold Monday"],
+    cover: { it: "Rigida rivestita in Buckram sabbia", en: "Hardcover in sand Buckram" },
+    interior: { it: ["Woodstock Betulla 110 g/m²", "Woodstock Cipria 140 g/m²", "Inserti in carta traslucida"], en: ["Woodstock Betulla 110 g/m²", "Woodstock Cipria 140 g/m²", "Translucent paper inserts"] },
+    format: "8,5x14 cm",
+    pages: "80",
+    printed: { it: "Dicembre 2024", en: "December 2024" },
+    description: { it: "Volume commemorativo che dà nuova vita alle poesie di Nonno Nunzio, trasformandole in un’esperienza visiva e materica. La diversità dei componimenti poetici si riflette nel progetto editoriale attraverso tre layout, tre tipologie di carta e inserti differenti, creando un equilibrio tra forma e contenuto. Un omaggio che preserva memoria e parole, rendendole tangibili." },
+    images: [] },
   // 2023
-  { slug: "in-memoria-di-ko", title: "In memoria di KO", year: 2023, type: "Editorial design", collaborators: "Nome Cognome, Nome Cognome", images: [] },
+  { slug: "in-memoria-di-ko", title: "In memoria di KO", year: 2023, type: "Editorial design",
+    collaborators: "Lea Silvana Aiello",
+    coordinator: "Fausto Gristina",
+    editor: "Giovanni Zuccarello",
+    typesetting: ["DF Stromboli by J. Sliggers © Dutchfonts", "PP Supply Mono by M. Desjardins © Pangram Pangram", "TT2020 by F. R. Brennan"],
+    cover: "Fedrigoni Materica Kraft 250 g/m²",
+    interior: "Fedrigoni Arena Smooth Natural 120 g/m²",
+    format: "17x24 cm",
+    pages: "160",
+    binding: { it: "Cucito a filo refe con dorsetto scoperto", en: "Thread-sewn, exposed spine" },
+    printed: { it: "Febbraio 2024", en: "February 2024" },
+    isbn: "9788894568844",
+    description: { it: "Il progetto si configura come un omaggio al graphic designer olandese Jakobus “Ko” Sliggers, la cui creatività ha avuto un impatto duraturo nel panorama del design. Il volume raccoglie i tributi editoriali realizzati dagli studenti del corso di Design Grafico dell’Accademia di Belle Arti di Palermo (A.A. 2022/2023), concepiti secondo un approccio da Libro d’Artista e ispirati allo stile di Dumbar. Strutturato in due sezioni, una in italiano e l’altra in inglese, distintiva per l’uso del colore rosso." },
+    images: [] },
 ];

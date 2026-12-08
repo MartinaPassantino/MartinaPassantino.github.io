@@ -114,9 +114,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
    così le linee sottili ravvicinate non "sfarfallano" sul fondo nero */
 .side.has-detail .facts,
 .side.has-detail .facts dt,
-.side.has-detail .facts dd { border-color: color-mix(in srgb, currentColor 28%, transparent); }
+.side.has-detail .facts dd,
+.about.has-cv .facts,
+.about.has-cv .facts dt,
+.about.has-cv .facts dd { border-color: color-mix(in srgb, currentColor 28%, transparent); }
 .side.has-detail .facts dt,
-.side.has-detail .facts dd { padding: .5em 0 .45em; }
+.side.has-detail .facts dd,
+.about.has-cv .facts dt,
+.about.has-cv .facts dd { padding: .5em 0 .45em; }
 .side.has-detail ::selection { background: var(--bg); color: var(--fg); }
 .detail-title {
   font-weight: inherit;
@@ -300,10 +305,12 @@ sup {
 #detail .specs { margin-bottom: 1.4em; }
 
 .cv-view { font-size: var(--small); line-height: 1.4; animation: rise .6s var(--ease) both; }
-.cv { list-style: none; margin-bottom: 1.2em; }
-.cv li { padding: .3em 0; border-top: 1px solid currentColor; }
-.cv li:last-child { border-bottom: 1px solid currentColor; }
-.cv li > span:first-child { display: inline-block; min-width: 4.5em; font-variant-numeric: tabular-nums; }
+/* C.V. a sezioni (Formazione, Esperienze, Collaborazioni): un titoletto e una tabella come nella scheda */
+.cv-head { margin: 2.2em 0 .6em; }
+.cv-head:first-child { margin-top: 0; }
+.facts.cv dt { font-variant-numeric: tabular-nums; padding-right: 1em; }
+.facts.cv { margin-bottom: 0; }
+.cv-view .links { margin-top: 2.2em; }
 .links { display: flex; gap: 1.4em; flex-wrap: wrap; }
 
 /* link ai profili: sottolineati solo passandoci sopra */

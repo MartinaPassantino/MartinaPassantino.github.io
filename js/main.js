@@ -24,7 +24,8 @@ const BRK = '<span class="hc brk" aria-hidden="true">¬</span><br>';
 const STR = {
   it: { updated: "Ultimo aggiornamento:", hcHide: "Nascondi caratteri nascosti", hcShow: "Mostra caratteri nascosti",
         back: "Tutte le cartelle", soon: "In arrivo", client: "Committente", category: "Categoria", year: "Anno", role: "Ruolo", format: "Formato",
-        course: "Materia", teacher: "Docente", supervisor: "Relatore", cosupervisor: "Correlatore", collaborators: "Collaboratori",
+        course: "Materia", teacher: "Docente", supervisor: "Relatore", cosupervisor: "Correlatore", collaborators: "Collaboratori", coordinator: "Coordinatore di corso", editor: "Coordinatore editoriale", cover: "Copertina", isbn: "ISBN",
+        cvEdu: "Formazione", cvWork: "Esperienze lavorative", cvCollab: "Collaborazioni",
         typesetting: "Composizione tipografica", interior: "Allestimento interno", pages: "Pagine", binding: "Rilegatura", printed: "Terminato di stampare",
         thesisCourse: "Tesi di laurea triennale",
         phTypesetting: "Carattere, corpo e interlinea", phInterior: "Carta, grammatura e stampa", phFormat: "17x24 cm", phPages: "160", phBinding: "Brossura cucita",
@@ -34,7 +35,8 @@ const STR = {
         projects: "Progetti", other: "Altro", lang: "English", dark: "Modalità scura", light: "Modalità chiara" },
   en: { updated: "Last updated:", hcHide: "Hide hidden characters", hcShow: "Show hidden characters",
         back: "All folders", soon: "Coming soon", client: "Client", category: "Category", year: "Year", role: "Role", format: "Format",
-        course: "Course", teacher: "Lecturer", supervisor: "Supervisor", cosupervisor: "Co-supervisor", collaborators: "Collaborators",
+        course: "Course", teacher: "Lecturer", supervisor: "Supervisor", cosupervisor: "Co-supervisor", collaborators: "Collaborators", coordinator: "Course coordinator", editor: "Editorial coordinator", cover: "Cover", isbn: "ISBN",
+        cvEdu: "Education", cvWork: "Work experience", cvCollab: "Collaborations",
         typesetting: "Typesetting", interior: "Interior", pages: "Pages", binding: "Binding", printed: "Printed",
         thesisCourse: "Bachelor’s thesis",
         phTypesetting: "Typeface, size and leading", phInterior: "Paper, weight and printing", phFormat: "17x24 cm", phPages: "160", phBinding: "Sewn paperback",
@@ -69,11 +71,15 @@ const OLD = ["editorial-design", "visual-identity", "altro"];
 
 
 /* ---------- Contenuti ---------- */
+// una voce del C.V. può avere più righe: un elenco diventa righe con a capo forzato
+const cvLines = (x) => (Array.isArray(x) ? x : [x]).map((l) => h(String(t(l)))).join(BRK);
 const cvBody = () => `
   <div class="text">
     <p class="lead">${h(t(SITE.bio))}${PIL}</p>
     <div>
-      <ul class="cv">${SITE.cv.map(([y, x]) => `<li><span>${h(y)}</span>${TAB}${h(t(x))}${PIL}</li>`).join("")}</ul>
+      ${SITE.cv.map((sec) => `
+        <h3 class="group cv-head">${h(S(sec.section))}${PIL}</h3>
+        <dl class="facts cv">${sec.items.map(([y, x]) => `<dt>${h(t(y))}${TAB}</dt><dd>${cvLines(t(x))}${PIL}</dd>`).join("")}</dl>`).join("")}
       <p class="links">
         <a href="mailto:${SITE.email}">${SITE.email}</a>
         <a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram</a>
@@ -111,14 +117,23 @@ const projectBody = (p, group = "") => {
     [S(p.thesis ? "supervisor" : "teacher"), t(p.teacher)],
     [S("cosupervisor"), t(p.cosupervisor)],
     [S("collaborators"), t(p.collaborators)],
+    [S("role"), t(p.role)],
+    [S("coordinator"), t(p.coordinator)],
+    [S("editor"), t(p.editor)],
   ].filter(([, v]) => v);
-  const volume = identity ? [] : [
-    [S("typesetting"), t(p.typesetting) || S("phTypesetting")],
-    [S("interior"), t(p.interior) || S("phInterior")],
-    [S("format"), t(p.format) || S("phFormat")],
-    [S("pages"), t(p.pages) || S("phPages")],
-    [S("binding"), t(p.binding) || S("phBinding")],
+  // se il progetto ha già i dati veri del volume, i campi mancanti non si vedono;
+  // altrimenti la scheda mostra i segnaposto
+  const real = ["typesetting", "cover", "interior", "format", "pages", "binding", "printed"].some((k) => p[k]);
+  const ph = (k) => (real ? null : S(k));
+  const volume = identity && !real ? [] : [
+    [S("typesetting"), t(p.typesetting) || ph("phTypesetting")],
+    [S("cover"), t(p.cover)],
+    [S("interior"), t(p.interior) || ph("phInterior")],
+    [S("format"), t(p.format) || ph("phFormat")],
+    [S("pages"), t(p.pages) || ph("phPages")],
+    [S("binding"), t(p.binding) || ph("phBinding")],
     [S("printed"), t(p.printed)],
+    [S("isbn"), t(p.isbn)],
   ].filter(([, v]) => v);
   // un valore può avere più righe (es. due carte): un elenco diventa righe con a capo forzato
   const val = (v) => (Array.isArray(v) ? v : [v]).map((x) => h(String(x))).join(BRK);
