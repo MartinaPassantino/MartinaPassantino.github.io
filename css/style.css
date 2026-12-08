@@ -280,6 +280,7 @@ sup {
 .group { text-transform: uppercase; letter-spacing: .06em; }
 /* voci della tabella nella scheda (Anno, Collaboratori…): tondo, in bold */
 .facts dt { font-weight: 700; }
+.facts dt .hc { font-weight: 400; }  /* i caratteri nascosti restano in tondo normale */
 /* una riga vuota tra la tabella delle specifiche e la descrizione */
 #detail .specs { margin-bottom: 1.4em; }
 
