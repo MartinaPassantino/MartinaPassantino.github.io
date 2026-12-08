@@ -236,11 +236,7 @@ sup {
 /* nel footer niente sottolineato */
 footer a, footer button { text-decoration: none; }
 footer .controls { display: flex; justify-content: flex-start; align-items: baseline; gap: .8em; }
-/* tutto spostato di una colonna: data nella 2ª, lingua nella 4ª,
-   modalità e ¶ insieme all'estrema destra */
-footer > span:first-child { grid-column: 2; grid-row: 1; }
-#toggle-lang { grid-column: 4; grid-row: 1; justify-self: start; }
-footer .controls { grid-column: 4; grid-row: 1; justify-self: end; }
+#toggle-lang { grid-column: 3; }
 #toggle-hc.off { opacity: var(--hidden-opacity); }
 footer button:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
@@ -293,7 +289,6 @@ footer {
   .strip img { height: 50vh; }
   .preview { display: none; }
   footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  footer > span:first-child { grid-column: 1 / -1; grid-row: auto; }
-  #toggle-lang { grid-column: 1; grid-row: auto; }
-  footer .controls { grid-column: 2; grid-row: auto; }
+  footer > span:first-child { grid-column: 1 / -1; }
+  #toggle-lang { grid-column: 1; }
 }
