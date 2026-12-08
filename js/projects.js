@@ -38,32 +38,23 @@ const SITE = {
   },
   cv: [
     { section: "cvEdu", items: [
-      [{ it: "2025 – oggi", en: "2025 – present" },
-        { it: ["Accademia di Belle Arti di Catania", "Diploma accademico di II livello", "in Design per l’Editoria", "In corso"],
-          en: ["Accademia di Belle Arti di Catania", "Master’s degree", "in Design for Publishing", "Ongoing"] }],
-      ["2021 – 2024",
-        { it: ["Accademia di Belle Arti di Palermo", "Laurea Triennale in Design grafico", "110/110 e Lode"],
-          en: ["Accademia di Belle Arti di Palermo", "Bachelor’s degree in Graphic Design", "110/110 cum laude"] }],
-      ["2016 – 2021",
-        { it: ["Liceo artistico", "“Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Diploma di istruzione secondaria superiore", "in Arti Figurative", "100/100"],
-          en: ["Liceo artistico", "“Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "High school diploma", "in Figurative Arts", "100/100"] }],
+      [{ it: "2025 – oggi", en: "2025 – present" }, { it: ["Accademia di Belle Arti di Catania", "Diploma accademico di II livello in Design per l’Editoria", "In corso"],
+                      en: ["Accademia di Belle Arti di Catania", "Master’s degree in Design for Publishing", "Ongoing"] }],
+      ["2021 – 2024", { it: ["Accademia di Belle Arti di Palermo", "Laurea Triennale in Design grafico", "110/110 e Lode"],
+                      en: ["Accademia di Belle Arti di Palermo", "Bachelor’s degree in Graphic Design", "110/110 cum laude"] }],
+      ["2016 – 2021", { it: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Diploma di istruzione secondaria superiore in Arti Figurative", "100/100"],
+                      en: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "High school diploma in Figurative Arts", "100/100"] }],
     ] },
     { section: "cvWork", items: [
-      [{ it: "Gennaio – febbraio 2024", en: "January – February 2024" },
-        { it: ["Spazio Digitale s.r.l.", "Tirocinio curriculare, 50 h"], en: ["Spazio Digitale s.r.l.", "Curricular internship, 50 h"] }],
-      [{ it: "Settembre 2022 – marzo 2023", en: "September 2022 – March 2023" },
-        { it: ["Liceo artistico", "“Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Tirocinio curriculare, 100 h"], en: ["Liceo artistico", "“Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Curricular internship, 100 h"] }],
+      [{ it: "Gennaio – febbraio 2024", en: "January – February 2024" }, { it: ["Spazio Digitale s.r.l.", "Tirocinio curriculare, 50 h"], en: ["Spazio Digitale s.r.l.", "Curricular internship, 50 h"] }],
+      [{ it: "Settembre 2022 – marzo 2023", en: "September 2022 – March 2023" }, { it: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Tirocinio curriculare, 100 h"], en: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Curricular internship, 100 h"] }],
     ] },
-    // in ordine di tempo, dalla più recente
     { section: "cvCollab", items: [
       // DA SCRIVERE: la descrizione di PoV
       ["PoV – Points of View", { it: "", en: "" }],
-      [["Il Carro, la Festa, la Santa", "– ROSALIA400"],
-        { it: ["Progettazione grafica e allestimento degli spazi", "della mostra presso Palazzo Branciforte,", "nell’ambito del progetto PNRR", "“CHANGES – Cultural Heritage Active Innovation", "for Sustainable Society”", "Codice identificativo PE00000020", "CUP: B73D22000620004"],
-          en: ["Graphic design and exhibition layout", "at Palazzo Branciforte,", "within the PNRR project", "“CHANGES – Cultural Heritage Active Innovation", "for Sustainable Society”", "Identification code PE00000020", "CUP: B73D22000620004"] }],
-      ["In memoria di Ko",
-        { it: ["Progettazione editoriale di un catalogo", "tributo a Ko Sliggers", "ISBN 9788894568844"],
-          en: ["Editorial design of a tribute catalogue", "to Ko Sliggers", "ISBN 9788894568844"] }],
+      ["Il Carro, la Festa, la Santa – ROSALIA400", { it: ["Progettazione grafica e allestimento degli spazi della mostra presso Palazzo Branciforte, nell’ambito del progetto PNRR “CHANGES – Cultural Heritage Active Innovation for Sustainable Society”", "Codice identificativo PE00000020 – CUP: B73D22000620004"],
+                                                       en: ["Graphic design and exhibition layout at Palazzo Branciforte, within the PNRR project “CHANGES – Cultural Heritage Active Innovation for Sustainable Society”", "Identification code PE00000020 – CUP: B73D22000620004"] }],
+      ["In memoria di Ko", { it: ["Progettazione editoriale di un catalogo tributo a Ko Sliggers", "ISBN 9788894568844"], en: ["Editorial design of a tribute catalogue to Ko Sliggers", "ISBN 9788894568844"] }],
     ] },
   ],
 };
