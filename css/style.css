@@ -431,3 +431,6 @@ footer {
 @media (min-width: 701px) {
   .about.has-cv .facts.cv { font-size: 16px; }
 }
+
+/* bio dentro il C.V., prima della tabella */
+.cv-view .intro.cv-bio { margin-bottom: calc(var(--pad) * 2.5); animation: none; }

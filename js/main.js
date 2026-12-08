@@ -202,10 +202,14 @@ const footer = () => `
    descrizione, immagini) compare nella colonna di destra, sotto C.V. e Progetti. */
 // la descrizione: ogni "\n\n" nel testo è un nuovo paragrafo (che finisce con ¶);
 // l'ultima parola resta attaccata al ¶ finale, così non va a capo da sola
-const introHTML = () => {
-  const txt = t(SITE.intro);
+// la bio sta dentro il C.V., prima della tabella (solo il secondo paragrafo); la home mostra solo il nome
+const BIO_IN_CV = true;
+const introHTML = (inCv = false) => {
+  if (BIO_IN_CV && !inCv) return "";
+  let txt = t(SITE.intro);
   if (!txt) return "";
-  return `<div class="intro">${txt.split(/\n\s*\n/).map((para) => {
+  if (inCv) txt = txt.split(/\n\s*\n/).pop();
+  return `<div class="intro${inCv ? " cv-bio" : ""}">${txt.split(/\n\s*\n/).map((para) => {
     const words = para.trim().split(" ");
     const last = words.pop();
     return `<p>${h(words.join(" "))} <span class="nobr">${h(last)}${PIL}</span></p>`;
@@ -215,7 +219,7 @@ const viewHTML = (fid) => {
   const f = folders.find((x) => x.id === fid);
   if (!f) return introHTML();
   if (f.contact) return `<div class="cv-view">${contactBody()}</div>`;
-  return f.cv ? `<div class="cv-view">${cvBody()}</div>` : `<div class="projects">${projectList(f)}</div>`;
+  return f.cv ? `<div class="cv-view">${BIO_IN_CV ? introHTML(true) : ""}${cvBody()}</div>` : `<div class="projects">${projectList(f)}</div>`;
 };
 
 let shown;   // la cartella mostrata ora a sinistra
