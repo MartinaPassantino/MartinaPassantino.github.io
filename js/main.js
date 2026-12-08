@@ -91,17 +91,18 @@ const cvBody = () => `
     </div>
   </div>`;
 
-// Contatti: grandi come C.V. e Progetti, solo il nome di ogni contatto (senza indirizzo)
+// Contatti: il nome grande come C.V. e Progetti, sotto il contatto scritto
+// nella grandezza della bio (senza l'indirizzo intero del link)
 const contactBody = () => {
   const rows = [
-    ["Email", SITE.email && `mailto:${SITE.email}`],
-    ["Instagram", SITE.instagram],
-    ["Behance", SITE.behance],
-    ["LinkedIn", SITE.linkedin],
+    ["Email", SITE.email && `mailto:${SITE.email}`, SITE.email],
+    ["Instagram", SITE.instagram, "@mp.folder"],
+    ["Behance", SITE.behance, "MartinaPassantino"],
+    ["LinkedIn", SITE.linkedin, "Martina Passantino"],
   ].filter(([, u]) => u);
   return `
-  <ul class="list contact-list">${rows.map(([k, u], i) => `
-    <li class="item"><a class="contact-link" href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${h(k)}</a>${i === rows.length - 1 ? EOS : PIL}</li>`).join("")}
+  <ul class="list contact-list">${rows.map(([k, u, v], i) => `
+    <li class="item"><a class="contact-link" href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}><span class="k">${h(k)}</span>${BRK}<span class="v">${h(v)}${i === rows.length - 1 ? EOS : PIL}</span></a></li>`).join("")}
   </ul>`;
 };
 
