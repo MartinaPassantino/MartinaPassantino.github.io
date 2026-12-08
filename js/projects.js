@@ -51,23 +51,25 @@ const SITE = {
       [{ it: "settembre 2022 – marzo 2023", en: "September 2022 – March 2023" }, { it: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Tirocinio curriculare, 100 h"], en: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Curricular internship, 100 h"] }],
     ] },
     { section: "cvWorkshop", items: [
-      // prima il workshop (titolo, chi lo ha curato, dove), poi il mio intervento
+      // [data, il workshop e cosa ho fatto, info tecniche (chi lo ha curato, dove)]
       [{ it: "30 maggio 2025", en: "30 May 2025" },
-        { it: ["“A Sensitive Portrait of Palermo”", "a cura di Maxime Leleux e Lorraine Hellwig", "Bottega 1 – Kulturensemble Palermo", "Presentazione del progetto di tesi triennale “Lettere urbane”"],
-          en: ["“A Sensitive Portrait of Palermo”", "led by Maxime Leleux and Lorraine Hellwig", "Bottega 1 – Kulturensemble Palermo", "Presentation of the bachelor’s thesis project “Lettere urbane”"] }],
+        { it: ["“A Sensitive Portrait of Palermo”", "Presentazione del progetto di tesi triennale “Lettere urbane”"],
+          en: ["“A Sensitive Portrait of Palermo”", "Presentation of the bachelor’s thesis project “Lettere urbane”"] },
+        { it: ["a cura di Maxime Leleux e Lorraine Hellwig", "Bottega 1 – Kulturensemble Palermo"],
+          en: ["led by Maxime Leleux and Lorraine Hellwig", "Bottega 1 – Kulturensemble Palermo"] }],
     ] },
     { section: "cvCollab", items: [
       // [titolo, cosa ho fatto, info tecniche (in tono più leggero, sotto)]
       ["PoV – Points of View",
         { it: "Progettazione del marchio, dell’identità visiva e del catalogo di fine attività",
           en: "Logo, visual identity and end-of-project catalogue design" },
-        { it: ["PRIN AFAM 2024 – Accademia di Belle Arti di Catania (capofila), Conservatorio di Musica “Vincenzo Bellini” di Catania, Accademia di Belle Arti di Urbino", "D.D. n. 2214 del 24 dicembre 2024"],
-          en: ["PRIN AFAM 2024 – Accademia di Belle Arti di Catania (lead partner), Conservatorio di Musica “Vincenzo Bellini” di Catania, Accademia di Belle Arti di Urbino", "Directorial Decree no. 2214 of 24 December 2024"] }],
+        { it: ["PRIN AFAM 2024 – Accademia di Belle Arti di Catania (capofila), Conservatorio di Musica “Vincenzo Bellini” di Catania, Accademia di Belle Arti di Urbino", "D.D. n. 2214 del 24 dicembre 2024"],
+          en: ["PRIN AFAM 2024 – Accademia di Belle Arti di Catania (lead partner), Conservatorio di Musica “Vincenzo Bellini” di Catania, Accademia di Belle Arti di Urbino", "Directorial Decree no. 2214 of 24 December 2024"] }],
       ["Il Carro, la Festa, la Santa – ROSALIA400",
         { it: "Progettazione grafica e allestimento degli spazi della mostra presso Palazzo Branciforte",
           en: "Graphic design and exhibition layout at Palazzo Branciforte" },
-        { it: ["PNRR “CHANGES – Cultural Heritage Active Innovation for Sustainable Society”", "Codice identificativo PE00000020 – CUP: B73D22000620004"],
-          en: ["PNRR “CHANGES – Cultural Heritage Active Innovation for Sustainable Society”", "Identification code PE00000020 – CUP: B73D22000620004"] }],
+        { it: ["PNRR “CHANGES – Cultural Heritage Active Innovation for Sustainable Society”", "Codice identificativo PE00000020 – CUP: B73D22000620004"],
+          en: ["PNRR “CHANGES – Cultural Heritage Active Innovation for Sustainable Society”", "Identification code PE00000020 – CUP: B73D22000620004"] }],
       ["In memoria di Ko",
         { it: "Progettazione editoriale di un catalogo tributo a Ko Sliggers", en: "Editorial design of a tribute catalogue to Ko Sliggers" },
         "ISBN 9788894568844"],
