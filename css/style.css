@@ -188,6 +188,9 @@ sup {
 /* in Helvetica il ¶ scende sotto la riga di base ed è più alto delle maiuscole:
    ridotto all'80% e rialzato, va dalla linea di base all'altezza delle maiuscole come # */
 .hc.pil { font-size: .8em; vertical-align: .144em; }
+/* il # di fine testo è alto come le maiuscole e accanto alle minuscole sembra più grande:
+   ridotto all'altezza delle minuscole (x-height), come in InDesign */
+.hc.eos { font-size: .72em; }
 
 /* ============ Pannello che si apre sotto il titolo ============ */
 .panel {
