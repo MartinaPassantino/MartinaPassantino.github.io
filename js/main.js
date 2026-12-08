@@ -13,7 +13,7 @@ const slugify = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").
 
 /* ---------- Caratteri nascosti ---------- */
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-const h = (s) => esc(s).replace(/ /g, '<span class="sp"> </span>');
+const h = (s) => esc(s).replace(/[ \u00a0]/g, (c) => `<span class="sp">${c}</span>`);
 const PIL = '<span class="hc pil" aria-hidden="true">¶</span>';
 const TAB = '<span class="hc tab" aria-hidden="true">»</span>';
 const EOS = '<span class="hc eos" aria-hidden="true">#</span>';

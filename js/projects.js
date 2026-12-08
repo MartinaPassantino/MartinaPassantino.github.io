@@ -39,16 +39,19 @@ const SITE = {
   },
   cv: [
     { section: "cvEdu", items: [
-      [{ it: "2025 – oggi", en: "2025 – present" }, { it: ["Accademia di Belle Arti di Catania", "Diploma accademico di II livello in Design per l’Editoria", "In corso"],
-                      en: ["Accademia di Belle Arti di Catania", "Master’s degree in Design for Publishing", "Ongoing"] }],
-      ["2021 – 2024", { it: ["Accademia di Belle Arti di Palermo", "Laurea Triennale in Design grafico", "110/110 e Lode"],
-                      en: ["Accademia di Belle Arti di Palermo", "Bachelor’s degree in Graphic Design", "110/110 cum laude"] }],
-      ["2016 – 2021", { it: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Diploma di istruzione secondaria superiore in Arti Figurative", "100/100"],
-                      en: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "High school diploma in Figurative Arts", "100/100"] }],
+      [{ it: "2025 – oggi", en: "2025 – present" }, "Accademia di Belle Arti di Catania",
+        { it: ["Diploma accademico di II livello in Design per l’Editoria", "In corso"],
+          en: ["Master’s degree in Design for Publishing", "Ongoing"] }],
+      ["2021 – 2024", "Accademia di Belle Arti di Palermo",
+        { it: ["Laurea Triennale in Design grafico", "110/110 e Lode"],
+          en: ["Bachelor’s degree in Graphic Design", "110/110 cum laude"] }],
+      ["2016 – 2021", "Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”",
+        { it: ["Diploma di istruzione secondaria superiore in Arti Figurative", "100/100"],
+          en: ["High school diploma in Figurative Arts", "100/100"] }],
     ] },
     { section: "cvWork", items: [
       [{ it: "gennaio – febbraio 2024", en: "January – February 2024" }, { it: ["Spazio Digitale s.r.l.", "Tirocinio curriculare, 50 h"], en: ["Spazio Digitale s.r.l.", "Curricular internship, 50 h"] }],
-      [{ it: "settembre 2022 – marzo 2023", en: "September 2022 – March 2023" }, { it: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Tirocinio curriculare, 100 h"], en: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Curricular internship, 100 h"] }],
+      [{ it: "settembre 2022 – marzo 2023", en: "September 2022 – March 2023" }, { it: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Tirocinio curriculare, 100 h"], en: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Curricular internship, 100 h"] }],
     ] },
     { section: "cvWorkshop", items: [
       // [data, il workshop e cosa ho fatto, info tecniche (chi lo ha curato, dove)]
