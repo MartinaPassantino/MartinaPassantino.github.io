@@ -62,7 +62,7 @@ const FOLDERS = [
   - collaborators   Collaboratori                                  DA CAMBIARE
   - typesetting     Composizione tipografica
   - interior        Allestimento interno (più carte: ["carta 1", "carta 2"], una per riga)
-  - description     Descrizione: { it: "…", en: "…" }
+  - description     Descrizione: { it: "…", en: "…" } (riga vuota = nuovo paragrafo)
   - format          Formato
   - pages           Pagine
   - binding         Rilegatura

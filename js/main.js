@@ -129,7 +129,8 @@ const projectBody = (p, group = "") => {
   return `
   <div class="text">
     <div class="specs">${table(context)}${volume.length ? table(volume) : ""}</div>
-    <p class="lead">${h(t(p.description) || S(identity ? "phDescId" : "phDesc"))}${PIL}</p>
+    <div class="desc">${(t(p.description) || S(identity ? "phDescId" : "phDesc"))
+      .split(/\n\s*\n/).map((par) => `<p class="lead">${h(par.trim())}${PIL}</p>`).join("")}</div>
   </div>
   ${images.length ? `<div class="strip">
     ${images.map((src, n) => `
