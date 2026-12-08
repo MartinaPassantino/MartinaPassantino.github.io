@@ -27,6 +27,7 @@ const STR = {
         thesisCourse: "Tesi di laurea triennale",
         phTypesetting: "Carattere, corpo e interlinea", phInterior: "Carta, grammatura e stampa", phFormat: "17x24 cm", phPages: "160", phBinding: "Brossura cucita",
         phDesc: "Testo di presentazione del progetto. In poche righe racconta il tema e il committente, poi le scelte che danno forma al libro: il formato, la carta, i caratteri, la gabbia e la rilegatura. Segue la sequenza delle immagini.",
+        phDescId: "Testo di presentazione del progetto. In poche righe racconta il tema e il committente, poi le scelte che danno forma all’identità: il marchio, i caratteri, i colori e le applicazioni. Segue la sequenza delle immagini.",
         phImg: "Immagine",
         projects: "Progetti", other: "Altro", lang: "English", dark: "Modalità scura", light: "Modalità chiara" },
   en: { updated: "Last updated:", hcHide: "Hide hidden characters", hcShow: "Show hidden characters",
@@ -36,6 +37,7 @@ const STR = {
         thesisCourse: "Bachelor’s thesis",
         phTypesetting: "Typeface, size and leading", phInterior: "Paper, weight and printing", phFormat: "17x24 cm", phPages: "160", phBinding: "Sewn paperback",
         phDesc: "Project introduction. In a few lines it describes the subject and the client, then the choices that shape the book: format, paper, typefaces, grid and binding. The sequence of images follows.",
+        phDescId: "Project introduction. In a few lines it describes the subject and the client, then the choices that shape the identity: the logo, typefaces, colours and applications. The sequence of images follows.",
         phImg: "Image",
         projects: "Projects", other: "Other", lang: "Italiano", dark: "Dark mode", light: "Light mode" },
 };
@@ -53,7 +55,7 @@ const byYear = (list) => [...list].sort((a, b) => (b.year || 0) - (a.year || 0))
 // Dentro "Progetti" i lavori sono divisi per categoria (vedi FOLDERS in projects.js).
 const known = new Set(FOLDERS.map((f) => f.type));
 const groups = [
-  ...FOLDERS.map((f) => ({ name: f.name, items: byYear(PROJECTS.filter((p) => types(p).includes(f.type))) })),
+  ...FOLDERS.map((f) => ({ name: f.name, type: f.type, items: byYear(PROJECTS.filter((p) => types(p).includes(f.type))) })),
   { name: { it: STR.it.other, en: STR.en.other }, items: byYear(PROJECTS.filter((p) => !types(p).some((x) => known.has(x)))) },
 ].filter((g) => g.items.length);
 const folders = [
@@ -93,7 +95,10 @@ const phFrame = (ratio, n, tot) => `
     <figcaption>${h(S("phImg"))} ${pad2(n)}/${pad2(tot)}</figcaption>
   </figure>`;
 
-const projectBody = (p) => {
+// group = la categoria da cui si apre il progetto: aperto da "Identità visiva"
+// non mostra le specifiche del libro (composizione, formato, pagine…)
+const projectBody = (p, group = "") => {
+  const identity = group === "Visual identity";
   const images = p.images || [];
   // specifiche dal generale al particolare, in due tabelle separate:
   // prima il contesto (anno, corso, docente, collaboratori), poi i dettagli del volume
@@ -104,7 +109,7 @@ const projectBody = (p) => {
     [S(p.thesis ? "supervisor" : "teacher"), t(p.teacher)],
     [S("collaborators"), t(p.collaborators)],
   ].filter(([, v]) => v);
-  const volume = [
+  const volume = identity ? [] : [
     [S("typesetting"), t(p.typesetting) || S("phTypesetting")],
     [S("interior"), t(p.interior) || S("phInterior")],
     [S("format"), t(p.format) || S("phFormat")],
@@ -117,8 +122,8 @@ const projectBody = (p) => {
   const tot = PH_RATIOS.length;
   return `
   <div class="text">
-    <div class="specs">${table(context)}${table(volume)}</div>
-    <p class="lead">${h(t(p.description) || S("phDesc"))}${PIL}</p>
+    <div class="specs">${table(context)}${volume.length ? table(volume) : ""}</div>
+    <p class="lead">${h(t(p.description) || S(identity ? "phDescId" : "phDesc"))}${PIL}</p>
   </div>
   ${images.length ? `<div class="strip">
     ${images.map((src, n) => `
@@ -129,8 +134,8 @@ const projectBody = (p) => {
   </div>` : `<div class="ph-grid">${PH_RATIOS.map((r, i) => phFrame(r, i + 1, tot)).join("")}</div><p class="ph-end">${EOS}</p>`}`;
 };
 
-const row = (f, p, last, uid = p.slug) => `
-  <li class="item" id="${uid}" data-slug="${p.slug}">
+const row = (f, p, last, uid = p.slug, type = "") => `
+  <li class="item" id="${uid}" data-slug="${p.slug}" data-type="${esc(type || "")}">
     <a href="#${f.id}/${uid}" class="row">${h(p.title)}${last ? EOS : PIL}</a>
   </li>`;
 
@@ -191,7 +196,7 @@ function projectList(f) {
     <ul class="list">${g.items.map((p, i) => {
       seen[p.slug] = (seen[p.slug] || 0) + 1;
       const uid = seen[p.slug] > 1 ? `${p.slug}--${seen[p.slug]}` : p.slug;
-      return row(f, p, gi === f.groups.length - 1 && i === g.items.length - 1, uid);
+      return row(f, p, gi === f.groups.length - 1 && i === g.items.length - 1, uid, g.type);
     }).join("")}</ul>`).join("");
 }
 
@@ -220,7 +225,7 @@ function setOpen(fid, pid, scroll) {
   const detail = document.getElementById("detail");
   const p = pel && PROJECTS.find((x) => x.slug === pel.dataset.slug);
   if (detail.dataset.uid !== (pid || "")) {
-    detail.innerHTML = p ? `<div class="detail-inner">${projectBody(p)}</div>` : "";
+    detail.innerHTML = p ? `<div class="detail-inner">${projectBody(p, pel.dataset.type)}</div>` : "";
     detail.dataset.uid = pid || "";
   }
   // con un progetto aperto, a destra resta solo la sua scheda (C.V. e Progetti spariscono)
