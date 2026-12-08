@@ -185,6 +185,9 @@ sup {
 .hc.tab { transform: scale(1.3); transform-origin: 50% 70%; }
 .hc.tab { margin: 0 .3em 0 .1em; }
 .hc.pil, .hc.eos { margin-left: .04em; }
+/* in Helvetica il ¶ scende sotto la riga di base ed è più alto delle maiuscole:
+   ridotto all'80% e rialzato, va dalla linea di base all'altezza delle maiuscole come # */
+.hc.pil { font-size: .8em; vertical-align: .144em; }
 
 /* ============ Pannello che si apre sotto il titolo ============ */
 .panel {
