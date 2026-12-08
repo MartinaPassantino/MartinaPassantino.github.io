@@ -51,10 +51,10 @@ const SITE = {
       [{ it: "settembre 2022 – marzo 2023", en: "September 2022 – March 2023" }, { it: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Tirocinio curriculare, 100 h"], en: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Curricular internship, 100 h"] }],
     ] },
     { section: "cvWorkshop", items: [
-      // dal generale al particolare: il workshop, il mio intervento, chi lo ha curato, dove
+      // prima il workshop (titolo, chi lo ha curato, dove), poi il mio intervento
       [{ it: "30 maggio 2025", en: "30 May 2025" },
-        { it: ["“A Sensitive Portrait of Palermo”", "Presentazione del progetto di tesi triennale “Lettere urbane”", "a cura di Maxime Leleux e Lorraine Hellwig", "Bottega 1 – Kulturensemble Palermo"],
-          en: ["“A Sensitive Portrait of Palermo”", "Presentation of the bachelor’s thesis project “Lettere urbane”", "led by Maxime Leleux and Lorraine Hellwig", "Bottega 1 – Kulturensemble Palermo"] }],
+        { it: ["“A Sensitive Portrait of Palermo”", "a cura di Maxime Leleux e Lorraine Hellwig", "Bottega 1 – Kulturensemble Palermo", "Presentazione del progetto di tesi triennale “Lettere urbane”"],
+          en: ["“A Sensitive Portrait of Palermo”", "led by Maxime Leleux and Lorraine Hellwig", "Bottega 1 – Kulturensemble Palermo", "Presentation of the bachelor’s thesis project “Lettere urbane”"] }],
     ] },
     { section: "cvCollab", items: [
       // DA SCRIVERE: la descrizione di PoV
