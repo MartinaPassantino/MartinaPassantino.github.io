@@ -426,3 +426,8 @@ footer {
 .facts.contact-facts dd { font-size: var(--project-size); line-height: 1.18; font-weight: 400; letter-spacing: -0.01em; }
 .about.has-cv .facts.contact-facts dt { padding: 0; }
 .about.has-cv .facts.contact-facts dd { padding: 0 0 .55em; white-space: nowrap; }
+/* su telefono un po' più piccoli, come la descrizione della home */
+@media (max-width: 700px) {
+  .facts.contact-facts dt,
+  .facts.contact-facts dd { font-size: var(--intro-size); }
+}
