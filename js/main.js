@@ -102,7 +102,6 @@ const contactBody = () => {
   return `
   <div class="text">
     <div>
-      <h3 class="cv-head"><span class="t">${h(t({ it: "Contatti", en: "Contact" }))}</span>${PIL}</h3>
       <dl class="facts cv contact-facts">${rows.map(([k, v, u], i) => `${v ? `<dt>${h(k)}${TAB}</dt>` : ""}<dd><a class="contact-link" href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${h(v || k)}</a>${i === rows.length - 1 ? EOS : PIL}</dd>`).join("")}</dl>
     </div>
   </div>`;
