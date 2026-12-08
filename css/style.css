@@ -13,8 +13,12 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
+/* modalità scura: si invertono i due colori */
+:root[data-theme="dark"] { --bg: #000; --fg: #fff; color-scheme: dark; }
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
+  transition: background .3s, color .3s;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font);
@@ -81,21 +85,6 @@ sup {
   font-variant-numeric: tabular-nums;
   display: inline-block;   /* niente sottolineatura sul numero */
 }
-
-/* sotto ogni cartella, in piccolo, cosa c'è dentro (così si capisce quanti progetti sono) */
-.desk .item { display: flex; align-items: flex-start; gap: calc(var(--pad) * 1.5); flex-wrap: wrap; }
-.peek {
-  list-style: none;
-  font-size: var(--small);
-  line-height: 1.35;
-  letter-spacing: 0;
-  padding-top: .5em;
-}
-.peek.two { columns: 2; column-gap: 2em; }
-.peek li { break-inside: avoid; }
-.peek.two li { padding-left: 3.2em; text-indent: -3.2em; }
-.peek .n { text-indent: 0; display: inline-block; min-width: 3.2em; font-variant-numeric: tabular-nums; }
-#page.leaving .peek { opacity: .15; transition: opacity .25s; }
 
 /* cartella cliccata: si "seleziona" in nero, poi si apre */
 .folder.opening { background: var(--fg); color: var(--bg); text-decoration: none; }
@@ -171,7 +160,9 @@ sup {
 .links a, .back a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .links a:hover, .back a:hover { text-decoration-thickness: 2px; }
 /* nel footer niente sottolineato */
-footer a, #toggle-hc { text-decoration: none; }
+footer a, footer button { text-decoration: none; }
+footer .controls { display: flex; flex-wrap: wrap; gap: .4em 1.6em; }
+footer button:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 .back { font-size: var(--small); margin-top: calc(var(--pad) * 3); }
 
@@ -214,5 +205,4 @@ footer {
   .strip img { height: 50vh; }
   .preview { display: none; }
   footer { flex-direction: column; align-items: flex-start; }
-  .peek.two { columns: 1; }
 }

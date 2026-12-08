@@ -13,22 +13,36 @@
   ============================================================
 */
 
+/*
+  TESTI IN DUE LINGUE: dove c'è { it: "...", en: "..." } scrivi la versione
+  italiana in "it" e quella inglese in "en". Un testo semplice tra virgolette
+  vale per tutte e due le lingue (per esempio i titoli dei progetti).
+*/
 const SITE = {
   name: "Martina Passantino",
   owner: "Martina Passantino",
   // La breve descrizione sotto il nome, nella pagina iniziale
-  intro: "Graphic and editorial designer con sede a Palermo, vive e svolge attualmente la propria attività a Catania (CT). Laureata con Lode in Graphic Design presso l’Accademia di Belle Arti di Palermo, continua i suoi studi frequentando il biennio specialistico in Design per l’Editoria. Con un forte interesse verso l’editoria, la tipografia e la rilegatoria, orienta la propria ricerca progettuale sull’esplorazione della progettazione editoriale come un’esperienza sensoriale e visiva.",
+  intro: {
+    it: "Graphic ed editorial designer con sede a Palermo, vive e svolge attualmente la propria attività a Catania (CT). Laureata con Lode in Graphic Design presso l’Accademia di Belle Arti di Palermo, continua i suoi studi frequentando il biennio specialistico in Design per l’Editoria. Con un forte interesse verso l’editoria, la tipografia e la rilegatoria, orienta la propria ricerca progettuale sull’esplorazione della progettazione editoriale come un’esperienza sensoriale e visiva.",
+    en: "Graphic and editorial designer based in Palermo, currently living and working in Catania (CT). After graduating with honours in Graphic Design from the Accademia di Belle Arti di Palermo, she is continuing her studies with a master’s degree in Design for Publishing. With a strong interest in publishing, typography and bookbinding, her design research explores editorial design as a sensory and visual experience.",
+  },
   // La frase in fondo alla pagina
-  tagline: "Editorial & book designer. Born in Palermo, based (for now) in Catania.",
+  tagline: {
+    it: "Editorial e book designer. Nata a Palermo, di base (per ora) a Catania.",
+    en: "Editorial & book designer. Born in Palermo, based (for now) in Catania.",
+  },
   email: "ciao@nomecognome.it",     // DA CAMBIARE
   instagram: "https://instagram.com/",
   linkedin: "https://linkedin.com/",
   updated: "12.2026",
   // Testo della cartella "C.V." (DA SCRIVERE: per ora è un esempio)
-  bio: "Martina Passantino è una graphic designer specializzata in progettazione editoriale.",
+  bio: {
+    it: "Martina Passantino è una graphic designer specializzata in progettazione editoriale.",
+    en: "Martina Passantino is a graphic designer specialising in editorial design.",
+  },
   cv: [
-    ["2025—", "Esempio, Editorial Designer"],
-    ["2023", "Esempio, Formazione"],
+    ["2025—", { it: "Esempio, Editorial Designer", en: "Example, Editorial Designer" }],
+    ["2023", { it: "Esempio, Formazione", en: "Example, Education" }],
   ],
 };
 
@@ -39,8 +53,8 @@ const SITE = {
   Dentro ogni cartella i progetti sono in ordine di anno, dal più recente.
 */
 const FOLDERS = [
-  { type: "Editorial design", name: "Editorial design" },
-  { type: "Visual identity", name: "Visual identity" },
+  { type: "Editorial design", id: "editorial-design", name: { it: "Progettazione editoriale", en: "Editorial design" } },
+  { type: "Visual identity", id: "visual-identity", name: { it: "Identità visiva", en: "Visual identity" } },
 ];
 
 const PROJECTS = [

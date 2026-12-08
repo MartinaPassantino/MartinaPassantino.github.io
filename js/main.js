@@ -4,7 +4,8 @@
    - Clic su una cartella: si apre e mostra i suoi progetti in lista
    - Clic su un progetto: immagini e testo si aprono sotto il titolo
    I "caratteri nascosti" (· spazio, ¶ fine paragrafo, » tabulazione, # fine storia)
-   sono disegnati come in InDesign e si accendono/spengono dal footer. */
+   sono disegnati come in InDesign e si accendono/spengono dal footer.
+   Dal footer si cambiano anche la lingua (italiano / inglese) e la modalità chiara / scura. */
 
 const page = document.getElementById("page");
 const pad2 = (n) => String(n).padStart(2, "0");
@@ -17,29 +18,44 @@ const PIL = '<span class="hc pil" aria-hidden="true">¶</span>';
 const TAB = '<span class="hc tab" aria-hidden="true">»</span>';
 const EOS = '<span class="hc eos" aria-hidden="true">#</span>';
 
+/* ---------- Lingua (italiano / inglese) ---------- */
+const STR = {
+  it: { updated: "Ultimo aggiornamento:", hcHide: "Nascondi caratteri nascosti", hcShow: "Mostra caratteri nascosti",
+        back: "Tutte le cartelle", soon: "In arrivo", client: "Committente", year: "Anno", role: "Ruolo", format: "Formato",
+        projects: "Progetti", other: "Altro", lang: "English", dark: "Modalità scura", light: "Modalità chiara" },
+  en: { updated: "Last updated:", hcHide: "Hide hidden characters", hcShow: "Show hidden characters",
+        back: "All folders", soon: "Coming soon", client: "Client", year: "Year", role: "Role", format: "Format",
+        projects: "Projects", other: "Other", lang: "Italiano", dark: "Dark mode", light: "Light mode" },
+};
+let lang = "it";
+try { if (localStorage.getItem("lang") === "en") lang = "en"; } catch (e) {}
+// un testo { it, en } diventa quello della lingua scelta; un testo semplice resta com'è
+const t = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v[lang] ?? v.it : v);
+const S = (k) => STR[lang][k];
+
 /* ---------- Le cartelle ---------- */
 // tipologie del progetto (una o più) e ordine per anno, dal più recente; senza anno va in fondo
 const types = (p) => [].concat(p.type || []);
 const byYear = (list) => [...list].sort((a, b) => (b.year || 0) - (a.year || 0));
 const folders = [
   { id: "cv", name: "C.V.", cv: true },
-  ...FOLDERS.map((f) => ({ id: slugify(f.name), name: f.name, items: byYear(PROJECTS.filter((p) => types(p).includes(f.type))) })),
+  ...FOLDERS.map((f) => ({ id: f.id || slugify(t(f.name)), name: f.name, items: byYear(PROJECTS.filter((p) => types(p).includes(f.type))) })),
 ].filter((f) => f.cv || f.items.length);
 // Progetti senza tipologia (o con una non elencata in FOLDERS) finiscono in "Progetti" / "Altro"
 const known = new Set(FOLDERS.map((f) => f.type));
 const others = byYear(PROJECTS.filter((p) => !types(p).some((t) => known.has(t))));
 if (others.length) {
-  const name = FOLDERS.length ? "Altro" : "Progetti";
-  folders.push({ id: slugify(name), name, items: others });
+  const key = FOLDERS.length ? "other" : "projects";
+  folders.push({ id: key === "other" ? "altro" : "progetti", name: { it: STR.it[key], en: STR.en[key] }, items: others });
 }
 
 
 /* ---------- Contenuti ---------- */
 const cvBody = () => `
   <div class="text">
-    <p class="lead">${h(SITE.bio)}${PIL}</p>
+    <p class="lead">${h(t(SITE.bio))}${PIL}</p>
     <div>
-      <ul class="cv">${SITE.cv.map(([y, t]) => `<li><span>${h(y)}</span>${TAB}${h(t)}${PIL}</li>`).join("")}</ul>
+      <ul class="cv">${SITE.cv.map(([y, x]) => `<li><span>${h(y)}</span>${TAB}${h(t(x))}${PIL}</li>`).join("")}</ul>
       <p class="links">
         <a href="mailto:${SITE.email}">${SITE.email}</a>
         <a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram</a>
@@ -51,8 +67,8 @@ const cvBody = () => `
 // I campi vuoti non vengono mostrati; se non c'è ancora niente, appare "In arrivo"
 const projectBody = (p) => {
   const images = p.images || [];
-  const facts = [["Committente", p.client], ["Anno", p.year], ["Ruolo", p.role], ["Formato", p.format]].filter(([, v]) => v);
-  if (!images.length && !p.description && !facts.length) return `<p class="lead">${h("In arrivo")}${EOS}</p>`;
+  const facts = [[S("client"), t(p.client)], [S("year"), p.year], [S("role"), t(p.role)], [S("format"), t(p.format)]].filter(([, v]) => v);
+  if (!images.length && !t(p.description) && !facts.length) return `<p class="lead">${h(S("soon"))}${EOS}</p>`;
   return `
   ${images.length ? `<div class="strip">
     ${images.map((src, n) => `
@@ -62,7 +78,7 @@ const projectBody = (p) => {
       </figure>`).join("")}
   </div>` : ""}
   <div class="text">
-    ${p.description ? `<p class="lead">${h(p.description)}${PIL}</p>` : "<div></div>"}
+    ${t(p.description) ? `<p class="lead">${h(t(p.description))}${PIL}</p>` : "<div></div>"}
     <dl class="facts">${facts.map(([k, v]) => `<dt>${h(k)}${TAB}</dt><dd>${h(v)}${PIL}</dd>`).join("")}</dl>
   </div>`;
 };
@@ -73,12 +89,16 @@ const row = (f, p, last) => `
     <div class="panel"><div><div class="panel-inner">${projectBody(p)}</div></div></div>
   </li>`;
 
-const footer = `
+const footer = () => `
   <footer>
     <a href="mailto:${SITE.email}">${SITE.email}</a>
-    <span>${h(SITE.tagline)}</span>
-    <span>${h("Ultimo aggiornamento:")} ${SITE.updated}</span>
-    <button id="toggle-hc" type="button"></button>
+    <span>${h(t(SITE.tagline))}</span>
+    <span>${h(S("updated"))} ${SITE.updated}</span>
+    <span class="controls">
+      <button id="toggle-lang" type="button" lang="${lang === "it" ? "en" : "it"}">${h(S("lang"))}</button>
+      <button id="toggle-theme" type="button"></button>
+      <button id="toggle-hc" type="button"></button>
+    </span>
   </footer>
   <img class="preview" id="preview" alt="">`;
 
@@ -87,17 +107,14 @@ function renderDesk() {
   page.className = "desk-view";
   page.innerHTML = `
     <header class="crumbs"><span>${h(SITE.name)}</span>${PIL}</header>
-    ${SITE.intro ? `<p class="intro">${h(SITE.intro.replace(/ (\S+)$/, ""))} <span class="nobr">${h(SITE.intro.split(" ").pop())}${PIL}</span></p>` : ""}
+    ${t(SITE.intro) ? `<p class="intro">${h(t(SITE.intro).replace(/ (\S+)$/, ""))} <span class="nobr">${h(t(SITE.intro).split(" ").pop())}${PIL}</span></p>` : ""}
     <ul class="list desk">
       ${folders.map((f, i) => `
         <li class="item">
-          <a class="row folder" href="#${f.id}">${h(f.name)}${i === folders.length - 1 ? EOS : PIL}</a>
-          <ol class="peek${f.items && f.items.length > 4 ? " two" : ""}" aria-hidden="true">${f.cv
-            ? ["Bio", "Esperienze", "Contatti"].map((t) => `<li>${h(t)}</li>`).join("")
-            : f.items.map((p) => `<li><span class="n">${p.year || "—"}</span>${h(p.title)}</li>`).join("")}</ol>
+          <a class="row folder" href="#${f.id}">${h(t(f.name))}${i === folders.length - 1 ? EOS : PIL}</a>
         </li>`).join("")}
     </ul>
-    ${footer}`;
+    ${footer()}`;
 }
 
 function renderFolder(f, openSlug) {
@@ -105,21 +122,23 @@ function renderFolder(f, openSlug) {
   const items = f.items || [];
   page.innerHTML = `
     <header class="crumbs">
-      <a href="#" class="home">${h(SITE.name)}</a>/${h(f.name)}${PIL}
+      <a href="#" class="home">${h(SITE.name)}</a>/${h(t(f.name))}${PIL}
     </header>
     ${f.cv
       ? `<div class="cv-view">${cvBody()}</div>`
       : `<ul class="list">${items.map((p, i) => row(f, p, i === items.length - 1)).join("")}</ul>`}
-    <p class="back"><a href="#">←${h(" Tutte le cartelle")}</a></p>
-    ${footer}`;
+    <p class="back"><a href="#">←${h(" " + S("back"))}</a></p>
+    ${footer()}`;
   if (openSlug) openItem(openSlug, false);
 }
 
 function render() {
   const [fid, pid] = location.hash.slice(1).split("/");
   const f = folders.find((x) => x.id === fid);
+  document.documentElement.lang = lang;
   f ? renderFolder(f, pid) : renderDesk();
   setHC(hcOn);
+  setTheme(theme);
   window.scrollTo(0, 0);
 }
 
@@ -154,6 +173,14 @@ page.addEventListener("click", (e) => {
     return;
   }
   if (e.target.closest("#toggle-hc")) setHC(!hcOn);
+  if (e.target.closest("#toggle-theme")) setTheme(theme === "dark" ? "light" : "dark", true);
+  if (e.target.closest("#toggle-lang")) {
+    lang = lang === "it" ? "en" : "it";
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    const y = window.scrollY;
+    render();
+    window.scrollTo(0, y);
+  }
 });
 
 /* ---------- Anteprima che segue il mouse (sui progetti chiusi) ---------- */
@@ -195,8 +222,19 @@ function setHC(on) {
   hcOn = on;
   document.body.classList.toggle("hc-on", on);
   const btn = document.getElementById("toggle-hc");
-  if (btn) btn.innerHTML = h(on ? "Nascondi caratteri nascosti" : "Mostra caratteri nascosti");
+  if (btn) btn.innerHTML = h(S(on ? "hcHide" : "hcShow"));
   try { localStorage.setItem("hc", on ? "1" : "0"); } catch (e) {}
+}
+
+/* ---------- Modalità chiara / scura (la scelta resta salvata) ---------- */
+// all'inizio segue l'impostazione del computer; il tema viene applicato già in index.html
+let theme = document.documentElement.dataset.theme || "light";
+function setTheme(next, save) {
+  theme = next;
+  document.documentElement.dataset.theme = next;
+  const btn = document.getElementById("toggle-theme");
+  if (btn) btn.innerHTML = h(S(next === "dark" ? "light" : "dark"));
+  if (save) try { localStorage.setItem("theme", next); } catch (e) {}
 }
 
 window.addEventListener("hashchange", render);
