@@ -74,7 +74,6 @@ const projectBody = (p) => {
   const cats = FOLDERS.filter((f) => types(p).includes(f.type)).map((f) => t(f.name)).join(", ");
   const facts = [[S("year"), p.year], [S("category"), cats], [S("client"), t(p.client)], [S("role"), t(p.role)], [S("format"), t(p.format)]].filter(([, v]) => v);
   return `
-  <h2 class="detail-title">${h(p.title)}${PIL}</h2>
   <div class="text">
     <dl class="facts">${facts.map(([k, v]) => `<dt>${h(k)}${TAB}</dt><dd>${h(String(v))}${PIL}</dd>`).join("")}</dl>
     <p class="lead">${h(t(p.description) || S("soon"))}${images.length ? PIL : EOS}</p>

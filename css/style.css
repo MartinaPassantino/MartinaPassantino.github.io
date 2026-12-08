@@ -79,6 +79,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 #detail { font-size: var(--small); line-height: 1.4; }
 .detail-inner { animation: rise .5s var(--ease) both; }
 .side.has-detail .desk { display: none; }
+/* con un progetto aperto la colonna di destra diventa nera, testo bianco */
+.side.has-detail {
+  background: var(--fg);
+  color: var(--bg);
+  padding: calc(var(--pad) * 1.2);
+  min-height: calc(100vh - var(--pad) * 2);
+}
+.side.has-detail .hc,
+.side.has-detail .sp::after { opacity: var(--hidden-opacity-selected); }
+.side.has-detail ::selection { background: var(--bg); color: var(--fg); }
 .detail-title {
   font-weight: inherit;
   font-size: var(--project-size);
@@ -269,6 +279,7 @@ footer {
 @media (max-width: 700px) {
   .desk-grid { grid-template-columns: 1fr; gap: calc(var(--pad) * 3); }
   .side { position: static; max-height: none; overflow: visible; }
+  .side.has-detail { min-height: 0; }
   .desk-grid .crumbs, .desk > .item { font-size: var(--size); }
   .text { grid-template-columns: 1fr; gap: calc(var(--pad) * 1.5); }
   .strip img { height: 50vh; }
