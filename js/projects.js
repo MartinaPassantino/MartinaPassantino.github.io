@@ -107,7 +107,7 @@ const PROJECTS = [
     cosupervisor: "Giovanni Zuccarello",
     typesetting: "Elza Text by D. Sabino © Blackletra",
     cover: { it: "Rigida plastificata opaca", en: "Matte laminated hardcover" },
-    interior: ["Fedrigoni Splendorgel Extra White 100 g/m²", "Fedrigoni Murillo Nero 190 g/m²"],
+    interior: ["Fedrigoni Splendorgel Extra White 115 g/m²", "Fedrigoni Murillo Nero 190 g/m²"],
     format: { it: "21x28,5 cm", en: "21x28.5 cm" },
     pages: "420",
     binding: { it: "Cucito a filo refe", en: "Thread-sewn" },
