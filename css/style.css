@@ -305,33 +305,21 @@ sup {
 
 .cv-view { font-size: var(--small); line-height: 1.4; animation: rise .6s var(--ease) both; }
 /* C.V. a sezioni (Formazione, Esperienze, Collaborazioni): un titoletto e una tabella come nella scheda */
-/* gerarchia: titolo di sezione grande (come la descrizione), poi anni in bold e voci */
+/* gerarchia: titolo di sezione grande, maiuscolo e sottolineato; poi anni in bold e voci */
 .cv-head {
   font-weight: 400;
   font-size: clamp(18px, 1.6vw, 26px);
   line-height: 1.1;
-  letter-spacing: -0.012em;
+  letter-spacing: .02em;
+  text-transform: uppercase;
   margin: 2.4em 0 .7em;
 }
+/* sottolineato solo sul testo (non sul ¶) */
+.cv-head .t { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .14em; }
 .cv-head:first-child { margin-top: 0; }
 .facts.cv dt { font-variant-numeric: tabular-nums; padding-right: 1em; }
 .facts.cv { margin-bottom: 0; }
 
-/* email e profili in fondo alla colonna nera, sulla stessa divisione in colonne del
-   footer ripetuta dentro la colonna: email nelle prime due, Instagram e LinkedIn nelle altre */
-.links.cv-links {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: .4em calc(var(--pad) * 2);
-  margin-top: calc(var(--pad) * 3);
-}
-.links.cv-links .mail { grid-column: span 2; }
-@media (min-width: 701px) {
-  /* il C.V. riempie l'altezza della colonna, così i contatti stanno in fondo */
-  .about.has-cv { display: flex; flex-direction: column; }
-  .about.has-cv #view, .about.has-cv .cv-view, .about.has-cv .cv-view .text { flex: 1 0 auto; display: flex; flex-direction: column; }
-  .about.has-cv .cv-links { margin-top: auto; padding-top: calc(var(--pad) * 3); }
-}
 .links { display: flex; gap: 1.4em; flex-wrap: wrap; }
 
 /* link ai profili: sottolineati solo passandoci sopra */
