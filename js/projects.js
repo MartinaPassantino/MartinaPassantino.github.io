@@ -80,7 +80,8 @@ const FOLDERS = [
   - coordinator     Coordinatore di corso
   - editor          Coordinatore editoriale
   - thesis: true    progetto di tesi triennale (al posto della materia)
-  - collaborators   Collaboratori                                  DA CAMBIARE
+  - collaborators   Collaboratori (con un solo nome diventa "Collaboratore";
+                    aggiungi collaboratorFemale: true per "Collaboratrice")
   - typesetting     Composizione tipografica
   - cover           Copertina
   - interior        Allestimento interno (più carte: ["carta 1", "carta 2"], una per riga)
@@ -96,7 +97,7 @@ const FOLDERS = [
 const PROJECTS = [
   // 2026
   { slug: "pov-points-of-view", title: "PoV – Points of View", year: 2026, type: ["Visual identity", "Editorial design"], collaborators: "Alessio Palermo", images: [] },
-  { slug: "archivio-fotografico-lettere-urbane", title: "Archivio fotografico Lettere urbane", year: 2026, type: "Editorial design", course: { it: "Nome della materia", en: "Course name" }, teacher: "Prof. Nome Cognome", images: [] },
+  { slug: "archivio-fotografico-lettere-urbane", title: "Archivio fotografico lettere urbane", year: 2026, type: "Editorial design", course: { it: "Packaging per l’editoria", en: "Packaging for publishing" }, teacher: "Ludovica Privitera", images: [] },
   // 2025
   { slug: "lettere-urbane", title: "Lettere urbane", year: 2025, type: "Editorial design", thesis: true,
     teacher: "Alessandro Fiorentino",
@@ -153,7 +154,7 @@ const PROJECTS = [
     description: { it: "Il rebranding del Cammino di Santiago nasce per attualizzare la sua identità visiva senza intaccarne l’essenza culturale e spirituale. Il nuovo design combina un segno minimale con texture ispirate ai timbri dei viaggiatori e un carattere tipografico distintivo.\n\nIl risultato è un equilibrio tra autenticità e modernità, capace di preservare la storia del pellegrinaggio e renderlo accessibile alle nuove generazioni." },
     images: [] },
   { slug: "nonno-nunzio", title: "Nonno Nunzio", year: 2024, type: "Editorial design",
-    collaborators: "Lea Silvana Aiello",
+    collaborators: "Lea Silvana Aiello", collaboratorFemale: true,
     typesetting: ["Garamond Premier Pro by R. Slimbach © Adobe Originals", "Nitti Typewriter by P. V. Rosmalen © Bold Monday"],
     cover: { it: "Rigida rivestita in Buckram sabbia", en: "Hardcover in sand Buckram" },
     interior: { it: ["Woodstock Betulla 110 g/m²", "Woodstock Cipria 140 g/m²", "Inserti in carta traslucida"], en: ["Woodstock Betulla 110 g/m²", "Woodstock Cipria 140 g/m²", "Translucent paper inserts"] },
@@ -165,7 +166,7 @@ const PROJECTS = [
     images: [] },
   // 2023
   { slug: "in-memoria-di-ko", title: "In memoria di KO", year: 2023, type: "Editorial design",
-    collaborators: "Lea Silvana Aiello",
+    collaborators: "Lea Silvana Aiello", collaboratorFemale: true,
     coordinator: "Fausto Gristina",
     editor: "Giovanni Zuccarello",
     typesetting: ["DF Stromboli by J. Sliggers © Dutchfonts", "PP Supply Mono by M. Desjardins © Pangram Pangram", "TT2020 by F. R. Brennan"],
