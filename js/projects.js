@@ -159,6 +159,7 @@ const PROJECTS = [
     interior: { it: ["Woodstock Betulla 110 g/m²", "Woodstock Cipria 140 g/m²", "Inserti in carta traslucida"], en: ["Woodstock Betulla 110 g/m²", "Woodstock Cipria 140 g/m²", "Translucent paper inserts"] },
     format: "8,5x14 cm",
     pages: "80",
+    binding: { it: "Cucito a filo refe con copertina rigida", en: "Thread-sewn, hardcover" },
     printed: { it: "Dicembre 2024", en: "December 2024" },
     description: { it: "Volume commemorativo che dà nuova vita alle poesie di Nonno Nunzio, trasformandole in un’esperienza visiva e materica. La diversità dei componimenti poetici si riflette nel progetto editoriale attraverso tre layout, tre tipologie di carta e inserti differenti, creando un equilibrio tra forma e contenuto. Un omaggio che preserva memoria e parole, rendendole tangibili." },
     images: [] },
