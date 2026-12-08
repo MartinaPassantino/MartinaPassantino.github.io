@@ -180,7 +180,7 @@ const projectBody = (p, group = "") => {
 
 const row = (f, p, last, uid = p.slug, type = "") => `
   <li class="item" id="${uid}" data-slug="${p.slug}" data-type="${esc(type || "")}">
-    <a href="#${f.id}/${uid}" class="row">${h(p.title)}${last ? EOS : PIL}</a>
+    <a href="#${f.id}/${uid}" class="row">${h(type === "Editorial design" && p.editorialTitle || p.title)}${last ? EOS : PIL}</a>
   </li>`;
 
 const footer = () => `

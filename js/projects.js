@@ -119,7 +119,7 @@ const FOLDERS = [
 */
 const PROJECTS = [
   // 2026
-  { slug: "pov-points-of-view", title: "PoV – Points of View", year: 2026, type: ["Visual identity", "Editorial design"], collaborators: "Alessio Palermo",
+  { slug: "pov-points-of-view", title: "PoV – Points of View", editorialTitle: "Catalogo PoV – Points of View", year: 2026, type: ["Visual identity", "Editorial design"], collaborators: "Alessio Palermo",
     artDirection: "Ludovica Privitera", visualCuration: "Ludovica Privitera", images: [] },
   { slug: "archivio-fotografico-lettere-urbane", title: "Archivio fotografico lettere urbane", year: 2026, type: "Editorial design", course: { it: "Packaging per l’editoria", en: "Packaging for publishing" }, teacher: "Ludovica Privitera", images: [] },
   // 2025
