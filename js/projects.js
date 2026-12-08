@@ -52,6 +52,8 @@ const SITE = {
     { section: "cvCollab", items: [
       ["Il Carro, la Festa, la Santa – ROSALIA400", { it: ["Progettazione grafica e allestimento degli spazi della mostra presso Palazzo Branciforte, nell’ambito del progetto PNRR “CHANGES – Cultural Heritage Active Innovation for Sustainable Society”", "Codice identificativo PE00000020 – CUP: B73D22000620004"],
                                                        en: ["Graphic design and exhibition layout at Palazzo Branciforte, within the PNRR project “CHANGES – Cultural Heritage Active Innovation for Sustainable Society”", "Identification code PE00000020 – CUP: B73D22000620004"] }],
+      // DA SCRIVERE: la descrizione di PoV
+      ["PoV – Points of View", { it: "", en: "" }],
       ["In memoria di Ko", { it: ["Progettazione editoriale di un catalogo tributo a Ko Sliggers", "ISBN 9788894568844"], en: ["Editorial design of a tribute catalogue to Ko Sliggers", "ISBN 9788894568844"] }],
     ] },
   ],
@@ -93,7 +95,7 @@ const FOLDERS = [
 */
 const PROJECTS = [
   // 2026
-  { slug: "pov-points-of-view", title: "PoV – Points of View", year: 2026, type: ["Visual identity", "Editorial design"], collaborators: "Nome Cognome, Nome Cognome", images: [] },
+  { slug: "pov-points-of-view", title: "PoV – Points of View", year: 2026, type: ["Visual identity", "Editorial design"], collaborators: "Alessio Palermo", images: [] },
   { slug: "archivio-fotografico-lettere-urbane", title: "Archivio fotografico Lettere urbane", year: 2026, type: "Editorial design", course: { it: "Nome della materia", en: "Course name" }, teacher: "Prof. Nome Cognome", images: [] },
   // 2025
   { slug: "lettere-urbane", title: "Lettere urbane", year: 2025, type: "Editorial design", thesis: true,
@@ -104,13 +106,13 @@ const PROJECTS = [
     interior: ["Fedrigoni Splendorgel Extra White 100 g/m²", "Fedrigoni Murillo Nero 190 g/m²"],
     format: "21x28,5 cm",
     pages: "420",
-    binding: "Cucito a filo refe",
+    binding: { it: "Cucito a filo refe", en: "Thread-sewn" },
     printed: { it: "Febbraio 2025", en: "February 2025" },
     description: { it: "Può la tipografia definire l’identità di un luogo? Questa ricerca indaga il ruolo delle insegne tipografiche nello spazio urbano, con particolare riferimento al contesto di Palermo, città in cui la stratificazione storica si riflette anche nel paesaggio tipografico.\n\nOltre la loro funzione comunicativa, le insegne costituiscono testimonianze culturali e sociali. La loro progressiva scomparsa compromette la diversità tipografica, rendendo necessaria una riflessione sulla tutela di questo patrimonio visivo." },
     images: [] },
   // 2024
   { slug: "oltre-il-muro", title: "Oltre il muro", year: 2024, type: "Editorial design",
-    course: { it: "Graphic Design 3, corso annuale", en: "Graphic Design 3, annual course" },
+    course: "Graphic Design 3",
     teacher: "Giovanni Zuccarello",
     typesetting: ["Parabolica by J. Hultquist-Todd © JTD", "Millesime by C. Diesel e G. W. Jacobson © Chank Co"],
     cover: "Fedrigoni Woodstock Nero 260 g/m²",
@@ -122,7 +124,7 @@ const PROJECTS = [
     description: { it: "Qual è il limite tra libertà d’espressione e la sua repressione? Che cosa accade quando la parola si trasforma in un atto di resistenza? In un’epoca in cui la libertà è sempre più un privilegio, anzichè un diritto inalienabile, sorgono interrogativi cruciali sulla sua vera natura. In luoghi come la Palestina, dove la libertà è negata, cosa significa essere veramente liberi?" },
     images: [] },
   { slug: "e-ora", title: "E ora?", year: 2024, type: "Editorial design",
-    course: { it: "Graphic Design 3, corso annuale", en: "Graphic Design 3, annual course" },
+    course: "Graphic Design 3",
     teacher: "Giovanni Zuccarello",
     typesetting: "OFL Sorts Mill Goudy by © The League of Moveable Type",
     cover: "Fabriano Watercolor Grana Fine 300 g/m²",
@@ -134,7 +136,7 @@ const PROJECTS = [
     description: { it: "Cosa significa per te essere un adulto? Essere adulti non riguarda solo l’età, ma un processo continuo di crescita interiore. Questo progetto esplora il concetto di “adulting” attraverso la storia di L, che affronta il cambiamento non solo come allontanamento fisico, ma come un percorso emotivo di consapevolezza, imparando a guardare il futuro con occhi nuovi." },
     images: [] },
   { slug: "il-cammino-di-santiago", title: "Il Cammino di Santiago", year: 2024, type: "Visual identity",
-    course: { it: "Graphic Design 3, corso annuale", en: "Graphic Design 3, annual course" },
+    course: "Graphic Design 3",
     teacher: "Giovanni Zuccarello",
     collaborators: "Lea Silvana Aiello, Gaia Amoroso",
     role: {
