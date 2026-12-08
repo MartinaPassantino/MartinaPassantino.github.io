@@ -109,7 +109,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   padding: calc(var(--pad) * 1.2);
   min-height: calc(100vh - var(--pad) * 2);
 }
-.side.has-detail { --hidden: var(--hidden-inv); }
+/* nella scheda nera i caratteri nascosti sono bianchi, come il testo */
+.side.has-detail { --hidden: var(--bg); }
+/* e anche le righe della tabella sono bianche piene */
+.side.has-detail .facts,
+.side.has-detail .facts dt,
+.side.has-detail .facts dd { border-color: currentColor; }
 .side.has-detail ::selection { background: var(--bg); color: var(--fg); }
 .detail-title {
   font-weight: inherit;
