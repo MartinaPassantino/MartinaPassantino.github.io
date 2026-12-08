@@ -222,7 +222,14 @@ function setHC(on) {
   hcOn = on;
   document.body.classList.toggle("hc-on", on);
   const btn = document.getElementById("toggle-hc");
-  if (btn) btn.innerHTML = h(S(on ? "hcHide" : "hcShow"));
+  if (btn) {
+    // solo il simbolo ¶: pieno quando i caratteri nascosti sono accesi, sbiadito quando sono spenti
+    btn.textContent = "¶";
+    btn.classList.toggle("off", !on);
+    btn.setAttribute("aria-pressed", on);
+    btn.setAttribute("aria-label", S(on ? "hcHide" : "hcShow"));
+    btn.title = S(on ? "hcHide" : "hcShow");
+  }
   try { localStorage.setItem("hc", on ? "1" : "0"); } catch (e) {}
 }
 

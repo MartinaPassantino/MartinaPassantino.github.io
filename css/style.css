@@ -162,6 +162,7 @@ sup {
 /* nel footer niente sottolineato */
 footer a, footer button { text-decoration: none; }
 footer .controls { display: flex; flex-wrap: wrap; gap: .4em 1.6em; }
+#toggle-hc.off { opacity: var(--hidden-opacity); }
 footer button:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 .back { font-size: var(--small); margin-top: calc(var(--pad) * 3); }
