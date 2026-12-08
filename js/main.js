@@ -90,7 +90,7 @@ const projectBody = (p) => {
 
 const row = (f, p, last, uid = p.slug) => `
   <li class="item" id="${uid}" data-slug="${p.slug}">
-    <a href="#${f.id}/${uid}" class="row">${h(p.title)}${p.year ? `<sup>${p.year}</sup>` : ""}${last ? EOS : PIL}</a>
+    <a href="#${f.id}/${uid}" class="row">${h(p.title)}${last ? EOS : PIL}</a>
   </li>`;
 
 const footer = () => `
@@ -184,7 +184,8 @@ function setOpen(fid, pid, scroll) {
   }
   history.replaceState(null, "", fid ? `#${fid}${pid ? "/" + pid : ""}` : location.pathname + location.search);
   const target = pid ? detail : view;
-  if (scroll) setTimeout(() => {
+  // su computer la colonna di destra resta ferma: si scorre solo su telefono
+  if (scroll && matchMedia("(max-width: 700px)").matches) setTimeout(() => {
     const top = target.getBoundingClientRect().top;
     if (top < 0 || top > innerHeight * .6) target.scrollIntoView({ behavior: "smooth", block: "start" });
   }, 120);
