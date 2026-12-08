@@ -51,7 +51,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .intro {
   font-size: var(--intro-size);
   line-height: 1.1;
-  letter-spacing: -0.025em;
+  letter-spacing: 0;  /* paragrafi: spaziatura normale, non stretta come i titoli */
   margin-bottom: calc(var(--pad) * 3);
   animation: rise .6s var(--ease) both;
   animation-delay: .04s;
@@ -102,7 +102,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   margin-bottom: calc(var(--pad) * 1.2);
 }
 #detail .text { grid-template-columns: minmax(0, 1fr); gap: calc(var(--pad) * 1.2); margin-bottom: calc(var(--pad) * 1.5); }
-#detail .lead { font-size: var(--intro-size); line-height: 1.1; letter-spacing: -0.025em; }
+#detail .lead { font-size: var(--intro-size); line-height: 1.1; letter-spacing: 0; }
 #detail .strip img { height: min(46vh, 480px); }
 #view > * { animation: rise .5s var(--ease) both; }
 
@@ -120,7 +120,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .about .text { grid-template-columns: minmax(0, 1fr); gap: var(--pad); }
 .about .strip img { height: min(46vh, 480px); }
 /* nel C.V. la bio è grande come la descrizione */
-.cv-view .lead { font-size: var(--intro-size); line-height: 1.1; letter-spacing: -0.025em; }
+.cv-view .lead { font-size: var(--intro-size); line-height: 1.1; letter-spacing: 0; }
 
 /* dentro "Progetti": il nome della categoria, in piccolo */
 .group {
@@ -256,7 +256,7 @@ sup {
   grid-template-columns: minmax(0, 36em) minmax(0, 24em);
   gap: calc(var(--pad) * 4);
 }
-.lead { font-size: 17px; line-height: 1.35; letter-spacing: -0.005em; }
+.lead { font-size: 17px; line-height: 1.35; letter-spacing: 0; }
 .facts { display: grid; grid-template-columns: 13em 1fr; align-content: start; }
 /* specifiche a tabella: una riga sottile sopra ogni voce e una in fondo;
    tra il contesto (anno, corso, docente) e i dettagli del volume uno spazio vuoto */
