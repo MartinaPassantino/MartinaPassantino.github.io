@@ -38,6 +38,8 @@ const SITE = {
   },
   cv: [
     { section: "cvEdu", items: [
+      [{ it: "2025—oggi", en: "2025—present" }, { it: ["Accademia di Belle Arti di Catania", "Diploma accademico di II livello in Design per l’Editoria", "In corso"],
+                      en: ["Accademia di Belle Arti di Catania", "Master’s degree in Design for Publishing", "Ongoing"] }],
       ["2021—2024", { it: ["Accademia di Belle Arti di Palermo", "Laurea Triennale in Design grafico", "110/110 e Lode"],
                       en: ["Accademia di Belle Arti di Palermo", "Bachelor’s degree in Graphic Design", "110/110 cum laude"] }],
       ["2016—2021", { it: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Diploma di istruzione secondaria superiore in Arti Figurative", "100/100"],
