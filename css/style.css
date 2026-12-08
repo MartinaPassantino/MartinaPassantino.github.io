@@ -323,6 +323,8 @@ sup {
 .facts.cv { grid-template-columns: 15.5em 1fr; }
 .facts.cv dt { font-variant-numeric: tabular-nums; padding-right: 1em; }
 .facts.cv { margin-bottom: 0; }
+/* nel C.V., le info tecniche (bando, codici, ISBN) sotto quello che ho fatto, in tono più leggero */
+.facts.cv .tech { display: block; margin-top: .35em; opacity: .6; }
 
 .links { display: flex; gap: 1.4em; flex-wrap: wrap; }
 
