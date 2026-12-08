@@ -8,7 +8,7 @@
   --font: Helvetica, "Helvetica Neue", Arial, sans-serif;
   --size: clamp(32px, 5.8vw, 92px);  /* grandezza della lista */
   --intro-size: clamp(20px, 2.1vw, 34px);  /* grandezza della descrizione */
-  --project-size: clamp(22px, 2.5vw, 40px);  /* titoli dei progetti dentro "Progetti" */
+  --project-size: clamp(25px, 2.85vw, 46px);  /* titoli dei progetti dentro "Progetti" */
   --small: 14px;
   --pad: clamp(12px, 1.4vw, 20px);
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -27,6 +27,9 @@ body {
   text-rendering: optimizeLegibility;
   padding: var(--pad);
 }
+/* nessuna barra di scorrimento visibile (si scorre lo stesso) */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
 ::selection { background: var(--fg); color: var(--bg); }
@@ -260,6 +263,7 @@ sup {
 .facts dt, .facts dd { padding: .3em 0; border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
 .facts { border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
 .specs .facts + .facts { margin-top: 2.4em; }
+.facts .wide { grid-column: 1 / -1; }
 
 .cv-view { font-size: var(--small); line-height: 1.4; animation: rise .6s var(--ease) both; }
 .cv { list-style: none; margin-bottom: 1.2em; }
@@ -315,6 +319,24 @@ footer {
 @keyframes rise { from { opacity: 0; transform: translateY(.25em); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ============ Computer: tutto in una schermata ============ */
+/* La pagina è alta come la finestra: il footer resta sempre visibile in basso,
+   anche con la scheda di un progetto aperta. Se una colonna è più lunga,
+   scorre da sola, senza barra di scorrimento. */
+@media (min-width: 701px) {
+  #page { height: calc(100vh - var(--pad) * 2); min-height: 0; }
+  .desk-grid { flex: 1 1 auto; min-height: 0; align-items: stretch; }
+  .desk-grid > .about, .side {
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .desk-grid > .about::-webkit-scrollbar { display: none; }
+  .side { position: static; max-height: none; }
+  .side.has-detail { min-height: 0; }
+  footer { padding-top: calc(var(--pad) * 1.5); }
 }
 
 /* ============ Telefono ============ */
