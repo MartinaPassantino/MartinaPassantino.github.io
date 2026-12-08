@@ -75,7 +75,6 @@ const OLD = ["editorial-design", "visual-identity", "altro"];
 const cvLines = (x) => (Array.isArray(x) ? x : [x]).map((l) => h(String(t(l)))).join(BRK);
 const cvBody = () => `
   <div class="text">
-    <p class="lead">${h(t(SITE.bio))}${PIL}</p>
     <div>
       ${SITE.cv.map((sec) => `
         <h3 class="group cv-head">${h(S(sec.section))}${PIL}</h3>

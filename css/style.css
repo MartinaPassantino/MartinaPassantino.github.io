@@ -114,14 +114,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
    così le linee sottili ravvicinate non "sfarfallano" sul fondo nero */
 .side.has-detail .facts,
 .side.has-detail .facts dt,
-.side.has-detail .facts dd,
+.side.has-detail .facts dd { border-color: color-mix(in srgb, currentColor 28%, transparent); }
+.side.has-detail .facts dt,
+.side.has-detail .facts dd { padding: .5em 0 .45em; }
+/* nel C.V. niente righe: solo le voci, un po' distanziate */
 .about.has-cv .facts,
 .about.has-cv .facts dt,
-.about.has-cv .facts dd { border-color: color-mix(in srgb, currentColor 28%, transparent); }
-.side.has-detail .facts dt,
-.side.has-detail .facts dd,
-.about.has-cv .facts dt,
-.about.has-cv .facts dd { padding: .5em 0 .45em; }
+.about.has-cv .facts dd { border: 0; padding: .25em 0 .45em; }
 .side.has-detail ::selection { background: var(--bg); color: var(--fg); }
 .detail-title {
   font-weight: inherit;
