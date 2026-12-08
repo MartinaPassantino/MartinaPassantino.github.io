@@ -47,13 +47,13 @@ const SITE = {
                       en: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "High school diploma in Figurative Arts", "100/100"] }],
     ] },
     { section: "cvWork", items: [
-      [{ it: "Gennaio – febbraio 2024", en: "January – February 2024" }, { it: ["Spazio Digitale s.r.l.", "Tirocinio curriculare, 50 h"], en: ["Spazio Digitale s.r.l.", "Curricular internship, 50 h"] }],
-      [{ it: "Settembre 2022 – marzo 2023", en: "September 2022 – March 2023" }, { it: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Tirocinio curriculare, 100 h"], en: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Curricular internship, 100 h"] }],
+      [{ it: "gennaio – febbraio 2024", en: "January – February 2024" }, { it: ["Spazio Digitale s.r.l.", "Tirocinio curriculare, 50 h"], en: ["Spazio Digitale s.r.l.", "Curricular internship, 50 h"] }],
+      [{ it: "settembre 2022 – marzo 2023", en: "September 2022 – March 2023" }, { it: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Tirocinio curriculare, 100 h"], en: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Curricular internship, 100 h"] }],
     ] },
     { section: "cvWorkshop", items: [
       [{ it: "30 maggio 2025", en: "30 May 2025" },
-        { it: ["“A Sensitive Portrait of Palermo”", "a cura di Maxime Leleux e Lorraine Hellwig, presso Bottega 1 – Kulturensemble Palermo", "Intervento con la presentazione del progetto di tesi “Lettere urbane”"],
-          en: ["“A Sensitive Portrait of Palermo”", "led by Maxime Leleux and Lorraine Hellwig, at Bottega 1 – Kulturensemble Palermo", "Talk presenting the thesis project “Lettere urbane”"] }],
+        { it: ["“A Sensitive Portrait of Palermo”", "a cura di Maxime Leleux e Lorraine Hellwig, presso Bottega 1 – Kulturensemble Palermo", "Intervento con la presentazione del progetto di tesi triennale “Lettere urbane”"],
+          en: ["“A Sensitive Portrait of Palermo”", "led by Maxime Leleux and Lorraine Hellwig, at Bottega 1 – Kulturensemble Palermo", "Talk presenting the bachelor’s thesis project “Lettere urbane”"] }],
     ] },
     { section: "cvCollab", items: [
       // DA SCRIVERE: la descrizione di PoV
@@ -97,7 +97,7 @@ const FOLDERS = [
   - format          Formato
   - pages           Pagine
   - binding         Rilegatura
-  - printed         Terminato di stampare (es. "Febbraio 2025")
+  - printed         Terminato di stampare (es. "febbraio 2025")
   - isbn            ISBN
   Finché typesetting, interior, format, pages e binding non sono scritti,
   la scheda mostra dei segnaposto.
@@ -117,7 +117,7 @@ const PROJECTS = [
     format: { it: "21x28,5 cm", en: "21x28.5 cm" },
     pages: "420",
     binding: { it: "Cucito a filo refe", en: "Thread-sewn" },
-    printed: { it: "Febbraio 2025", en: "February 2025" },
+    printed: { it: "febbraio 2025", en: "February 2025" },
     description: { it: "Può la tipografia definire l’identità di un luogo? Questa ricerca indaga il ruolo delle insegne tipografiche nello spazio urbano, con particolare riferimento al contesto di Palermo, città in cui la stratificazione storica si riflette anche nel paesaggio tipografico.\n\nOltre la loro funzione comunicativa, le insegne costituiscono testimonianze culturali e sociali. La loro progressiva scomparsa compromette la diversità tipografica, rendendo necessaria una riflessione sulla tutela di questo patrimonio visivo.",
       en: "Can typography define the identity of a place? This research investigates the role of typographic signs in urban space, with particular reference to Palermo, a city where historical layering is also reflected in its typographic landscape.\n\nBeyond their communicative function, signs are cultural and social testimonies. Their gradual disappearance undermines typographic diversity, calling for a reflection on how to protect this visual heritage." },
     images: [] },
@@ -132,7 +132,7 @@ const PROJECTS = [
     format: { it: "17,6x25 cm", en: "17.6x25 cm" },
     pages: "192",
     binding: { it: "Svizzera cucita a filo refe con punto catenella ed incrocio con dorsetto scoperto", en: "Swiss binding, thread-sewn with kettle stitch and cross stitch, exposed spine" },
-    printed: { it: "Novembre 2024", en: "November 2024" },
+    printed: { it: "novembre 2024", en: "November 2024" },
     description: { it: "Qual è il limite tra libertà d’espressione e la sua repressione? Che cosa accade quando la parola si trasforma in un atto di resistenza? In un’epoca in cui la libertà è sempre più un privilegio, anzichè un diritto inalienabile, sorgono interrogativi cruciali sulla sua vera natura. In luoghi come la Palestina, dove la libertà è negata, cosa significa essere veramente liberi?",
       en: "Where is the line between freedom of expression and its repression? What happens when words become an act of resistance? In an age when freedom is increasingly a privilege rather than an inalienable right, crucial questions arise about its true nature. In places like Palestine, where freedom is denied, what does it mean to be truly free?" },
     images: [] },
@@ -145,7 +145,7 @@ const PROJECTS = [
     format: { it: "8,5x11,5 cm", en: "8.5x11.5 cm" },
     pages: "82",
     binding: { it: "Copta con punto catenella", en: "Coptic binding with kettle stitch" },
-    printed: { it: "Novembre 2024", en: "November 2024" },
+    printed: { it: "novembre 2024", en: "November 2024" },
     description: { it: "Cosa significa per te essere un adulto? Essere adulti non riguarda solo l’età, ma un processo continuo di crescita interiore. Questo progetto esplora il concetto di “adulting” attraverso la storia di L, che affronta il cambiamento non solo come allontanamento fisico, ma come un percorso emotivo di consapevolezza, imparando a guardare il futuro con occhi nuovi.",
       en: "What does being an adult mean to you? Being an adult is not just about age, but an ongoing process of inner growth. This project explores the concept of “adulting” through the story of L, who faces change not only as a physical departure but as an emotional journey of awareness, learning to look at the future with new eyes." },
     images: [] },
@@ -163,7 +163,7 @@ const PROJECTS = [
     format: { it: "10x23,5 cm", en: "10x23.5 cm" },
     pages: "208",
     binding: { it: "Cucito a filo refe con dorsetto scoperto", en: "Thread-sewn, exposed spine" },
-    printed: { it: "Settembre 2024", en: "September 2024" },
+    printed: { it: "settembre 2024", en: "September 2024" },
     description: { it: "Il rebranding del Cammino di Santiago nasce per attualizzare la sua identità visiva senza intaccarne l’essenza culturale e spirituale. Il nuovo design combina un segno minimale con texture ispirate ai timbri dei viaggiatori e un carattere tipografico distintivo.\n\nIl risultato è un equilibrio tra autenticità e modernità, capace di preservare la storia del pellegrinaggio e renderlo accessibile alle nuove generazioni.",
       en: "The rebranding of the Camino de Santiago updates its visual identity without compromising its cultural and spiritual essence. The new design combines a minimal mark with textures inspired by pilgrims’ stamps and a distinctive typeface.\n\nThe result is a balance between authenticity and modernity, preserving the history of the pilgrimage while making it accessible to new generations." },
     images: [] },
@@ -175,7 +175,7 @@ const PROJECTS = [
     format: { it: "8,5x14 cm", en: "8.5x14 cm" },
     pages: "80",
     binding: { it: "Cucito a filo refe con copertina rigida", en: "Thread-sewn, hardcover" },
-    printed: { it: "Dicembre 2024", en: "December 2024" },
+    printed: { it: "dicembre 2024", en: "December 2024" },
     description: { it: "Volume commemorativo che dà nuova vita alle poesie di Nonno Nunzio, trasformandole in un’esperienza visiva e materica. La diversità dei componimenti poetici si riflette nel progetto editoriale attraverso tre layout, tre tipologie di carta e inserti differenti, creando un equilibrio tra forma e contenuto. Un omaggio che preserva memoria e parole, rendendole tangibili.",
       en: "A commemorative volume that gives new life to Grandpa Nunzio’s poems, turning them into a visual and tactile experience. The variety of the poems is reflected in the editorial design through three layouts, three types of paper and different inserts, striking a balance between form and content. A tribute that preserves memories and words, making them tangible." },
     images: [] },
@@ -190,7 +190,7 @@ const PROJECTS = [
     format: "17x24 cm",
     pages: "160",
     binding: { it: "Cucito a filo refe con dorsetto scoperto", en: "Thread-sewn, exposed spine" },
-    printed: { it: "Febbraio 2024", en: "February 2024" },
+    printed: { it: "febbraio 2024", en: "February 2024" },
     isbn: "9788894568844",
     description: { it: "Il progetto si configura come un omaggio al graphic designer olandese Jakobus “Ko” Sliggers, la cui creatività ha avuto un impatto duraturo nel panorama del design. Il volume raccoglie i tributi editoriali realizzati dagli studenti del corso di Design Grafico dell’Accademia di Belle Arti di Palermo (A.A. 2022/2023), concepiti secondo un approccio da Libro d’Artista e ispirati allo stile di Dumbar. Strutturato in due sezioni, una in italiano e l’altra in inglese, distintiva per l’uso del colore rosso.",
       en: "The project is a tribute to the Dutch graphic designer Jakobus “Ko” Sliggers, whose creativity had a lasting impact on the design world. The volume collects the editorial tributes created by students of the Graphic Design course at the Accademia di Belle Arti di Palermo (academic year 2022/2023), conceived as artist’s books and inspired by Dumbar’s style. It is divided into two sections, one in Italian and one in English, distinguished by the use of the colour red." },
