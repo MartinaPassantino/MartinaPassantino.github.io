@@ -119,7 +119,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   margin-bottom: calc(var(--pad) * 1.2);
 }
 #detail .text { grid-template-columns: minmax(0, 1fr); gap: calc(var(--pad) * 1.2); margin-bottom: calc(var(--pad) * 1.5); }
-#detail .lead { font-size: var(--intro-size); line-height: 1.1; letter-spacing: 0; }
+/* descrizione del progetto: un po' più piccola della bio */
+#detail .lead { font-size: clamp(18px, 1.75vw, 28px); line-height: 1.15; letter-spacing: 0; }
 #detail .strip img { height: min(46vh, 480px); }
 #view > * { animation: rise .5s var(--ease) both; }
 
