@@ -50,6 +50,11 @@ const SITE = {
       [{ it: "Gennaio – febbraio 2024", en: "January – February 2024" }, { it: ["Spazio Digitale s.r.l.", "Tirocinio curriculare, 50 h"], en: ["Spazio Digitale s.r.l.", "Curricular internship, 50 h"] }],
       [{ it: "Settembre 2022 – marzo 2023", en: "September 2022 – March 2023" }, { it: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Tirocinio curriculare, 100 h"], en: ["Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", "Curricular internship, 100 h"] }],
     ] },
+    { section: "cvWorkshop", items: [
+      [{ it: "30 maggio 2025", en: "30 May 2025" },
+        { it: ["“A Sensitive Portrait of Palermo”", "a cura di Maxime Leleux e Lorraine Hellwig, presso Bottega 1 – Kulturensemble Palermo", "Intervento con la presentazione del progetto di tesi “Lettere urbane”"],
+          en: ["“A Sensitive Portrait of Palermo”", "led by Maxime Leleux and Lorraine Hellwig, at Bottega 1 – Kulturensemble Palermo", "Talk presenting the thesis project “Lettere urbane”"] }],
+    ] },
     { section: "cvCollab", items: [
       // DA SCRIVERE: la descrizione di PoV
       ["PoV – Points of View", { it: "", en: "" }],

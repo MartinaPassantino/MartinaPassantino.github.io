@@ -33,7 +33,7 @@ const STR = {
   it: { updated: "Ultimo aggiornamento:", hcHide: "Nascondi caratteri nascosti", hcShow: "Mostra caratteri nascosti",
         back: "Tutte le cartelle", soon: "In arrivo", client: "Committente", category: "Categoria", year: "Anno", role: "Ruolo", format: "Formato",
         course: "Materia", teacher: "Docente", supervisor: "Relatore", cosupervisor: "Correlatore", collaborators: "Collaboratori", collaborator: "Collaboratore", collaboratorF: "Collaboratrice", coordinator: "Coordinatore di corso", editor: "Coordinatore editoriale", artDirection: "Art direction", visualCuration: "Curatela visiva", cover: "Copertina", isbn: "ISBN",
-        cvEdu: "Formazione", cvWork: "Esperienze lavorative", cvCollab: "Collaborazioni",
+        cvEdu: "Formazione", cvWork: "Esperienze lavorative", cvWorkshop: "Workshop", cvCollab: "Collaborazioni",
         typesetting: "Composizione tipografica", interior: "Allestimento interno", pages: "Pagine", binding: "Rilegatura", printed: "Terminato di stampare",
         thesisCourse: "Tesi di laurea triennale",
         phTypesetting: "Carattere, corpo e interlinea", phInterior: "Carta, grammatura e stampa", phFormat: "17x24 cm", phPages: "160", phBinding: "Brossura cucita",
@@ -44,7 +44,7 @@ const STR = {
   en: { updated: "Last updated:", hcHide: "Hide hidden characters", hcShow: "Show hidden characters",
         back: "All folders", soon: "Coming soon", client: "Client", category: "Category", year: "Year", role: "Role", format: "Format",
         course: "Course", teacher: "Lecturer", supervisor: "Supervisor", cosupervisor: "Co-supervisor", collaborators: "Collaborators", collaborator: "Collaborator", collaboratorF: "Collaborator", coordinator: "Course coordinator", editor: "Editorial coordinator", artDirection: "Art direction", visualCuration: "Visual curation", cover: "Cover", isbn: "ISBN",
-        cvEdu: "Education", cvWork: "Work experience", cvCollab: "Collaborations",
+        cvEdu: "Education", cvWork: "Work experience", cvWorkshop: "Workshops", cvCollab: "Collaborations",
         typesetting: "Typesetting", interior: "Interior", pages: "Pages", binding: "Binding", printed: "Printed",
         thesisCourse: "Bachelor’s thesis",
         phTypesetting: "Typeface, size and leading", phInterior: "Paper, weight and printing", phFormat: "17x24 cm", phPages: "160", phBinding: "Sewn paperback",
@@ -91,18 +91,17 @@ const cvBody = () => `
     </div>
   </div>`;
 
-// Contatti: il nome grande come C.V. e Progetti, sotto il contatto scritto
-// nella grandezza della bio (senza l'indirizzo intero del link)
+// Contatti: grandi come C.V. e Progetti, solo il nome di ogni contatto (senza indirizzo)
 const contactBody = () => {
   const rows = [
-    ["Email", SITE.email && `mailto:${SITE.email}`, SITE.email],
-    ["Instagram", SITE.instagram, "@mp.folder"],
-    ["Behance", SITE.behance, "MartinaPassantino"],
-    ["LinkedIn", SITE.linkedin, "Martina Passantino"],
+    ["Email", SITE.email && `mailto:${SITE.email}`],
+    ["Instagram", SITE.instagram],
+    ["Behance", SITE.behance],
+    ["LinkedIn", SITE.linkedin],
   ].filter(([, u]) => u);
   return `
-  <ul class="list contact-list">${rows.map(([k, u, v], i) => `
-    <li class="item"><a class="contact-link" href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}><span class="k">${h(k)}</span>${BRK}<span class="v">${h(v)}${i === rows.length - 1 ? EOS : PIL}</span></a></li>`).join("")}
+  <ul class="list contact-list">${rows.map(([k, u], i) => `
+    <li class="item"><a class="contact-link" href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${h(k)}</a>${i === rows.length - 1 ? EOS : PIL}</li>`).join("")}
   </ul>`;
 };
 

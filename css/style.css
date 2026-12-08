@@ -75,10 +75,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .desk > .item > .row { white-space: nowrap; }
 /* Contatti: stessa grandezza di C.V. e Progetti, a sinistra nella colonna nera */
 .contact-list .item { font-size: calc((50vw - var(--pad) * 2) / 8.85); line-height: 1.12; white-space: nowrap; }
-.contact-list .item + .item { margin-top: .35em; }
-.contact-link { display: block; }
-.contact-link .v { display: block; font-size: var(--intro-size); line-height: 1.1; letter-spacing: 0; margin-top: .1em; }
-.contact-link:hover .k, .contact-link:hover .v { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .1em; }
+.contact-link:hover { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .1em; }
 .side { padding-bottom: .15em; }
 /* la colonna di destra (C.V., Progetti e la scheda del progetto) resta sempre
    visibile mentre a sinistra si scorre; se la scheda è lunga, scorre da sola */
