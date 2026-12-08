@@ -77,7 +77,7 @@ const PROJECTS = [
   { slug: "oltre-il-muro", title: "Oltre il muro", year: 2024, type: "Editorial design", course: { it: "Nome della materia", en: "Course name" }, teacher: "Prof. Nome Cognome", images: [] },
   { slug: "e-ora", title: "E ora?", year: 2024, type: "Editorial design", course: { it: "Nome della materia", en: "Course name" }, teacher: "Prof. Nome Cognome", images: [] },
   { slug: "il-cammino-di-santiago", title: "Il Cammino di Santiago", year: 2024, type: "Visual identity", course: { it: "Nome della materia", en: "Course name" }, teacher: "Prof. Nome Cognome", collaborators: "Nome Cognome, Nome Cognome", images: [] },
-  { slug: "nonno-nunzio", title: "Nonno nunzio", year: 2024, type: "Editorial design", collaborators: "Nome Cognome, Nome Cognome", images: [] },
+  { slug: "nonno-nunzio", title: "Nonno Nunzio", year: 2024, type: "Editorial design", collaborators: "Nome Cognome, Nome Cognome", images: [] },
   // 2023
   { slug: "in-memoria-di-ko", title: "In memoria di KO", year: 2023, type: "Editorial design", collaborators: "Nome Cognome, Nome Cognome", images: [] },
 ];

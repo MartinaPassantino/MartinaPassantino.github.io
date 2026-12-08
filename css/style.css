@@ -3,8 +3,9 @@
 :root {
   --bg: #fff;
   --fg: #000;
-  --hidden-opacity: .25;  /* trasparenza dei caratteri nascosti (0 = invisibili, 1 = neri pieni) */
-  --hidden-opacity-selected: .5;  /* la stessa, sul titolo selezionato (bianco su nero) */
+  --hidden: #CBD0CC;  /* colore dei caratteri nascosti: grigio RAL 7035 (grigio luce), pieno */
+  --hidden-opacity: .25;  /* trasparenza del ¶ nel footer quando i caratteri nascosti sono spenti */
+  --hidden-opacity-selected: .5;  /* trasparenza delle cornici segnaposto delle immagini */
   --font: Helvetica, "Helvetica Neue", Arial, sans-serif;
   --size: clamp(32px, 5.8vw, 92px);  /* grandezza della lista */
   --intro-size: clamp(20px, 2.1vw, 34px);  /* grandezza della descrizione */
@@ -90,7 +91,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   padding: calc(var(--pad) * 1.2);
 }
 .about.has-cv .hc,
-.about.has-cv .sp::after { opacity: var(--hidden-opacity-selected); }
+.about.has-cv .sp::after { opacity: 1; }
 /* nel C.V. il nome non si ripete */
 .about.has-cv .crumbs { display: none; }
 .about.has-cv ::selection { background: var(--bg); color: var(--fg); }
@@ -107,7 +108,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   min-height: calc(100vh - var(--pad) * 2);
 }
 .side.has-detail .hc,
-.side.has-detail .sp::after { opacity: var(--hidden-opacity-selected); }
+.side.has-detail .sp::after { opacity: 1; }
 .side.has-detail ::selection { background: var(--bg); color: var(--fg); }
 .detail-title {
   font-weight: inherit;
@@ -162,12 +163,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-/* sulla selezione nera i caratteri nascosti sono bianchi in trasparenza
-   (un po' meno trasparenti, altrimenti sul nero quasi spariscono) */
+/* anche sulla selezione nera i caratteri nascosti restano grigio RAL 7035 */
 .item.open > .row .hc,
 .item.open > .row .sp::after,
 .folder.opening .hc,
-.folder.opening .sp::after { color: var(--bg); opacity: var(--hidden-opacity-selected); }
+.folder.opening .sp::after { color: var(--hidden); opacity: 1; }
 sup {
   font-size: .22em;
   letter-spacing: 0;
@@ -183,10 +183,10 @@ sup {
 #page.leaving .folder:not(.opening) { opacity: .15; transition: opacity .25s; }
 
 /* ============ Caratteri nascosti (stile InDesign) ============ */
-/* stessa grandezza del testo, solo più trasparenti */
+/* stessa grandezza del testo, in grigio RAL 7035 */
 .sp { position: relative; }
 /* inline-block: così i segni non vengono sottolineati insieme al titolo */
-.hc { display: none; letter-spacing: 0; opacity: var(--hidden-opacity); }
+.hc { display: none; letter-spacing: 0; color: var(--hidden); }
 .hc-on .hc { display: inline-block; }
 /* il punto dello spazio: un tondo pieno, spesso come le aste delle lettere */
 .hc-on .sp::after {
@@ -194,9 +194,8 @@ sup {
   position: absolute; left: 50%; top: .6em;
   width: .13em; height: .13em;
   border-radius: 50%;
-  background: currentColor;
+  background: var(--hidden);
   transform: translate(-50%, -50%);
-  opacity: var(--hidden-opacity);
   pointer-events: none;
 }
 /* » più grande, alto come le minuscole */
