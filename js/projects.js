@@ -66,6 +66,7 @@ const FOLDERS = [
   - format          Formato
   - pages           Pagine
   - binding         Rilegatura
+  - printed         Terminato di stampare (es. "Febbraio 2025")
   Finché typesetting, interior, format, pages e binding non sono scritti,
   la scheda mostra dei segnaposto.
 */
@@ -81,6 +82,8 @@ const PROJECTS = [
     interior: ["Fedrigoni Splendorgel Extra White 100 g/m²", "Fedrigoni Murillo Nero 190 g/m²"],
     format: "21x28,5 cm",
     pages: "420",
+    binding: "Cucito a filo refe",
+    printed: { it: "Febbraio 2025", en: "February 2025" },
     description: { it: "Può la tipografia definire l’identità di un luogo? Questa ricerca indaga il ruolo delle insegne tipografiche nello spazio urbano, con particolare riferimento al contesto di Palermo, città in cui la stratificazione storica si riflette anche nel paesaggio tipografico. Oltre la loro funzione comunicativa, le insegne costituiscono testimonianze culturali e sociali. La loro progressiva scomparsa compromette la diversità tipografica, rendendo necessaria una riflessione sulla tutela di questo patrimonio visivo." },
     images: [] },
   // 2024

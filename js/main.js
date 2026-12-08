@@ -25,7 +25,7 @@ const STR = {
   it: { updated: "Ultimo aggiornamento:", hcHide: "Nascondi caratteri nascosti", hcShow: "Mostra caratteri nascosti",
         back: "Tutte le cartelle", soon: "In arrivo", client: "Committente", category: "Categoria", year: "Anno", role: "Ruolo", format: "Formato",
         course: "Materia", teacher: "Docente", supervisor: "Relatore", cosupervisor: "Correlatore", collaborators: "Collaboratori",
-        typesetting: "Composizione tipografica", interior: "Allestimento interno", pages: "Pagine", binding: "Rilegatura",
+        typesetting: "Composizione tipografica", interior: "Allestimento interno", pages: "Pagine", binding: "Rilegatura", printed: "Terminato di stampare",
         thesisCourse: "Tesi di laurea triennale",
         phTypesetting: "Carattere, corpo e interlinea", phInterior: "Carta, grammatura e stampa", phFormat: "17x24 cm", phPages: "160", phBinding: "Brossura cucita",
         phDesc: "Testo di presentazione del progetto. In poche righe racconta il tema e il committente, poi le scelte che danno forma al libro: il formato, la carta, i caratteri, la gabbia e la rilegatura. Segue la sequenza delle immagini.",
@@ -35,7 +35,7 @@ const STR = {
   en: { updated: "Last updated:", hcHide: "Hide hidden characters", hcShow: "Show hidden characters",
         back: "All folders", soon: "Coming soon", client: "Client", category: "Category", year: "Year", role: "Role", format: "Format",
         course: "Course", teacher: "Lecturer", supervisor: "Supervisor", cosupervisor: "Co-supervisor", collaborators: "Collaborators",
-        typesetting: "Typesetting", interior: "Interior", pages: "Pages", binding: "Binding",
+        typesetting: "Typesetting", interior: "Interior", pages: "Pages", binding: "Binding", printed: "Printed",
         thesisCourse: "Bachelor’s thesis",
         phTypesetting: "Typeface, size and leading", phInterior: "Paper, weight and printing", phFormat: "17x24 cm", phPages: "160", phBinding: "Sewn paperback",
         phDesc: "Project introduction. In a few lines it describes the subject and the client, then the choices that shape the book: format, paper, typefaces, grid and binding. The sequence of images follows.",
@@ -118,6 +118,7 @@ const projectBody = (p, group = "") => {
     [S("format"), t(p.format) || S("phFormat")],
     [S("pages"), t(p.pages) || S("phPages")],
     [S("binding"), t(p.binding) || S("phBinding")],
+    [S("printed"), t(p.printed)],
   ].filter(([, v]) => v);
   // un valore può avere più righe (es. due carte): un elenco diventa righe con a capo forzato
   const val = (v) => (Array.isArray(v) ? v : [v]).map((x) => h(String(x))).join(BRK);
