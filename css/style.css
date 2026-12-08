@@ -76,9 +76,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* Contatti: stessa grandezza di C.V. e Progetti, a sinistra nella colonna nera */
 .contact-list .item { font-size: calc((50vw - var(--pad) * 2) / 8.85); line-height: 1.12; white-space: nowrap; }
 .contact-link:hover { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .1em; }
-/* email e @: in grigio, diventano bianchi (e sottolineati) al passaggio del mouse */
-.contact-link.dim { opacity: .6; transition: opacity .2s; }
-.contact-link.dim:hover { opacity: 1; }
 .side { padding-bottom: .15em; }
 /* la colonna di destra (C.V., Progetti e la scheda del progetto) resta sempre
    visibile mentre a sinistra si scorre; se la scheda è lunga, scorre da sola */
@@ -423,15 +420,9 @@ footer {
   #toggle-lang { grid-column: 1; }
 }
 
-/* Contatti: stessa struttura del C.V., ma grandi come i titoli della lista dei progetti;
-   la voce (grigia) sta sopra il contatto, così anche l'email resta su una riga */
+/* Contatti: un nome per riga, grandi come i titoli della lista dei progetti */
 .facts.contact-facts { grid-template-columns: minmax(0, 1fr); }
 .facts.contact-facts dt,
 .facts.contact-facts dd { font-size: var(--project-size); line-height: 1.18; font-weight: 400; letter-spacing: -0.01em; }
 .about.has-cv .facts.contact-facts dt { padding: 0; }
 .about.has-cv .facts.contact-facts dd { padding: 0 0 .55em; white-space: nowrap; }
-/* su telefono un po' più piccoli, come la descrizione, perché l'email entri nella colonna */
-@media (max-width: 700px) {
-  .facts.contact-facts dt,
-  .facts.contact-facts dd { font-size: var(--intro-size); }
-}
