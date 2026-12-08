@@ -110,10 +110,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 /* nella scheda nera i caratteri nascosti sono bianchi in trasparenza */
 .side.has-detail { --hidden: var(--bg); }
-/* e anche le righe della tabella sono bianche piene */
+/* righe della tabella sul nero: bianche ma attenuate e un po' più distanti tra loro,
+   così le linee sottili ravvicinate non "sfarfallano" sul fondo nero */
 .side.has-detail .facts,
 .side.has-detail .facts dt,
-.side.has-detail .facts dd { border-color: currentColor; }
+.side.has-detail .facts dd { border-color: color-mix(in srgb, currentColor 40%, transparent); }
+.side.has-detail .facts dt,
+.side.has-detail .facts dd { padding: .5em 0 .45em; }
 .side.has-detail ::selection { background: var(--bg); color: var(--fg); }
 .detail-title {
   font-weight: inherit;
@@ -367,7 +370,7 @@ footer {
   .desk-grid > .about::-webkit-scrollbar { display: none; }
   .side { position: static; max-height: none; }
   .side.has-detail { min-height: 0; }
-  footer { padding-top: calc(var(--pad) * .45); }
+  footer { padding-top: calc(var(--pad) * .8); }
 }
 
 /* ============ Telefono ============ */
