@@ -22,9 +22,15 @@ const EOS = '<span class="hc eos" aria-hidden="true">#</span>';
 const STR = {
   it: { updated: "Ultimo aggiornamento:", hcHide: "Nascondi caratteri nascosti", hcShow: "Mostra caratteri nascosti",
         back: "Tutte le cartelle", soon: "In arrivo", client: "Committente", category: "Categoria", year: "Anno", role: "Ruolo", format: "Formato",
+        phClient: "Nome del committente", phRole: "Progetto grafico, impaginazione e rilegatura", phFormat: "17 × 24 cm, 160 pagine",
+        phDesc: "Testo di presentazione del progetto. In poche righe racconta il tema e il committente, poi le scelte che danno forma al libro: il formato, la carta, i caratteri, la gabbia e la rilegatura. Segue la sequenza delle immagini.",
+        phImg: "Immagine",
         projects: "Progetti", other: "Altro", lang: "English", dark: "Modalità scura", light: "Modalità chiara" },
   en: { updated: "Last updated:", hcHide: "Hide hidden characters", hcShow: "Show hidden characters",
         back: "All folders", soon: "Coming soon", client: "Client", category: "Category", year: "Year", role: "Role", format: "Format",
+        phClient: "Client name", phRole: "Graphic design, layout and binding", phFormat: "17 × 24 cm, 160 pages",
+        phDesc: "Project introduction. In a few lines it describes the subject and the client, then the choices that shape the book: format, paper, typefaces, grid and binding. The sequence of images follows.",
+        phImg: "Image",
         projects: "Projects", other: "Other", lang: "Italiano", dark: "Dark mode", light: "Light mode" },
 };
 let lang = "it";
@@ -69,14 +75,27 @@ const cvBody = () => `
 // I campi vuoti non vengono mostrati; se non c'è ancora niente, appare "In arrivo"
 // Scheda del progetto, mostrata nella colonna di destra.
 // I campi vuoti non vengono mostrati; senza descrizione appare "In arrivo".
+// Finché un progetto non ha testi e immagini, la scheda mostra dei segnaposto
+// (committente, ruolo, formato, descrizione e cornici vuote come in InDesign).
+// Appena in projects.js si scrivono i dati veri, i segnaposto spariscono.
+const PH_RATIOS = ["3/2", "2/3", "2/3", "4/3", "3/2"];
+const phFrame = (ratio, n, tot) => `
+  <figure class="ph-frame" style="aspect-ratio:${ratio}">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0" y="0" width="100" height="100"/><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/>
+    </svg>
+    <figcaption>${h(S("phImg"))} ${pad2(n)}/${pad2(tot)}</figcaption>
+  </figure>`;
+
 const projectBody = (p) => {
   const images = p.images || [];
   const cats = FOLDERS.filter((f) => types(p).includes(f.type)).map((f) => t(f.name)).join(", ");
-  const facts = [[S("year"), p.year], [S("category"), cats], [S("client"), t(p.client)], [S("role"), t(p.role)], [S("format"), t(p.format)]].filter(([, v]) => v);
+  const facts = [[S("year"), p.year], [S("category"), cats], [S("client"), t(p.client) || S("phClient")], [S("role"), t(p.role) || S("phRole")], [S("format"), t(p.format) || S("phFormat")]].filter(([, v]) => v);
+  const tot = PH_RATIOS.length;
   return `
   <div class="text">
     <dl class="facts">${facts.map(([k, v]) => `<dt>${h(k)}${TAB}</dt><dd>${h(String(v))}${PIL}</dd>`).join("")}</dl>
-    <p class="lead">${h(t(p.description) || S("soon"))}${images.length ? PIL : EOS}</p>
+    <p class="lead">${h(t(p.description) || S("phDesc"))}${PIL}</p>
   </div>
   ${images.length ? `<div class="strip">
     ${images.map((src, n) => `
@@ -84,7 +103,7 @@ const projectBody = (p) => {
         <img src="${src}" alt="${esc(p.title)}, ${n + 1}" loading="lazy" draggable="false">
         <figcaption>${pad2(n + 1)}/${pad2(images.length)}</figcaption>
       </figure>`).join("")}
-  </div>` : ""}`;
+  </div>` : `<div class="ph-grid">${PH_RATIOS.map((r, i) => phFrame(r, i + 1, tot)).join("")}</div><p class="ph-end">${EOS}</p>`}`;
 };
 
 const row = (f, p, last, uid = p.slug) => `

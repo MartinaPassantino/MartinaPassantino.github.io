@@ -205,6 +205,33 @@ sup {
 .item.open > .panel { grid-template-rows: 1fr; }
 .panel-inner { padding: calc(var(--pad) * 1.2) 0 calc(var(--pad) * 3); }
 
+/* Immagini segnaposto nella scheda: cornici vuote con la X, come in InDesign.
+   Una grande, due affiancate (verticali), poi di nuovo grandi. */
+.ph-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--pad) * .8);
+  margin-top: calc(var(--pad) * 1.5);
+}
+.ph-frame { grid-column: 1 / -1; }
+.ph-frame:nth-child(2), .ph-frame:nth-child(3) { grid-column: auto; }
+.ph-frame { position: relative; }
+.ph-frame svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ph-frame rect, .ph-frame line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  opacity: var(--hidden-opacity-selected);
+}
+.ph-frame figcaption {
+  position: absolute; left: 0; top: 100%;
+  margin-top: .3em;
+  font-variant-numeric: tabular-nums;
+}
+.ph-frame { margin-bottom: 1.6em; }
+.ph-end { margin-top: -.6em; }
+
 /* Immagini in fila, scorrono in orizzontale (anche trascinando) */
 .strip {
   display: flex;
