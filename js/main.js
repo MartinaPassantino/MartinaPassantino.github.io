@@ -91,21 +91,18 @@ const cvBody = () => `
     </div>
   </div>`;
 
-// Contatti: stessa tabella del C.V. (etichetta e valore in colonna), con i link
-const bare = (u) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+// Contatti: grandi come C.V. e Progetti, solo il nome di ogni contatto (senza indirizzo)
 const contactBody = () => {
   const rows = [
-    ["Email", SITE.email && `mailto:${SITE.email}`, SITE.email],
-    ["Instagram", SITE.instagram, SITE.instagram && "@" + bare(SITE.instagram).split("/").pop()],
-    ["Behance", SITE.behance, SITE.behance && bare(SITE.behance)],
-    ["LinkedIn", SITE.linkedin, SITE.linkedin && bare(SITE.linkedin)],
+    ["Email", SITE.email && `mailto:${SITE.email}`],
+    ["Instagram", SITE.instagram],
+    ["Behance", SITE.behance],
+    ["LinkedIn", SITE.linkedin],
   ].filter(([, u]) => u);
   return `
-  <div class="text">
-    <div>
-      <dl class="facts cv contact">${rows.map(([k, u, v]) => `<dt>${h(k)}${TAB}</dt><dd><a href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${h(v)}</a>${PIL}</dd>`).join("")}</dl>
-    </div>
-  </div>`;
+  <ul class="list contact-list">${rows.map(([k, u], i) => `
+    <li class="item"><a class="contact-link" href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${h(k)}</a>${i === rows.length - 1 ? EOS : PIL}</li>`).join("")}
+  </ul>`;
 };
 
 // I campi vuoti non vengono mostrati; se non c'è ancora niente, appare "In arrivo"
