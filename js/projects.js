@@ -26,11 +26,6 @@ const SITE = {
     it: "Graphic ed editorial designer con sede a Palermo, vive e svolge attualmente la propria attività a Catania (CT). Laureata con Lode in Graphic Design presso l’Accademia di Belle Arti di Palermo, continua i suoi studi frequentando il biennio specialistico in Design per l’Editoria. Con un forte interesse verso l’editoria, la tipografia e la rilegatoria, orienta la propria ricerca progettuale sull’esplorazione della progettazione editoriale come un’esperienza sensoriale e visiva.",
     en: "Graphic and editorial designer based in Palermo, currently living and working in Catania (CT). After graduating with honours in Graphic Design from the Accademia di Belle Arti di Palermo, she is continuing her studies with a master’s degree in Design for Publishing. With a strong interest in publishing, typography and bookbinding, her design research explores editorial design as a sensory and visual experience.",
   },
-  // La frase in fondo alla pagina
-  tagline: {
-    it: "Editorial e book designer. Nata a Palermo, di base (per ora) a Catania.",
-    en: "Editorial & book designer. Born in Palermo, based (for now) in Catania.",
-  },
   email: "ciao@nomecognome.it",     // DA CAMBIARE
   instagram: "https://instagram.com/",
   linkedin: "https://linkedin.com/",

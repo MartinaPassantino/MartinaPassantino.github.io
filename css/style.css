@@ -180,17 +180,20 @@ sup {
 .links a:hover, .back a:hover { text-decoration-thickness: 2px; }
 /* nel footer niente sottolineato */
 footer a, footer button { text-decoration: none; }
-footer .controls { display: flex; flex-wrap: wrap; gap: .4em 1.6em; }
+footer .controls { display: flex; justify-content: space-between; gap: 1.6em; }
 #toggle-hc.off { opacity: var(--hidden-opacity); }
 footer button:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 .back { font-size: var(--small); margin-top: calc(var(--pad) * 3); }
 
 /* ============ Footer ============ */
+/* quattro colonne uguali e fisse: cambiando lingua le scritte non si spostano.
+   La terza colonna parte a metà pagina, allineata a C.V. e Progetti. */
 footer {
-  display: flex; flex-wrap: wrap;
-  justify-content: space-between;
-  gap: .4em 2em;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: .4em calc(var(--pad) * 2);
   margin-top: auto;
   padding-top: calc(var(--pad) * 5);
   font-size: var(--small);
@@ -226,5 +229,5 @@ footer {
   .text { grid-template-columns: 1fr; gap: calc(var(--pad) * 1.5); }
   .strip img { height: 50vh; }
   .preview { display: none; }
-  footer { flex-direction: column; align-items: flex-start; }
+  footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
