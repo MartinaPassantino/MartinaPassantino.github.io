@@ -250,6 +250,9 @@ function setOpen(fid, pid, scroll) {
 }
 
 page.addEventListener("click", (e) => {
+  // link ai profili: restano in grassetto dopo il clic
+  const lk = e.target.closest(".links a");
+  if (lk) { document.querySelectorAll(".links a").forEach((a) => a.classList.toggle("clicked", a === lk)); }
   if (e.target.closest(".home")) { e.preventDefault(); setOpen(null, null, true); return; }
   const r = e.target.closest(".row");
   if (r) {

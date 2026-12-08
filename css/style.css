@@ -90,6 +90,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .about.has-cv .hc,
 .about.has-cv .sp::after { opacity: var(--hidden-opacity-selected); }
+/* nel C.V. il nome non si ripete */
+.about.has-cv .crumbs { display: none; }
 .about.has-cv ::selection { background: var(--bg); color: var(--fg); }
 
 /* la scheda del progetto aperto, a destra sotto C.V. e Progetti */
@@ -285,9 +287,10 @@ sup {
 .cv li > span:first-child { display: inline-block; min-width: 4.5em; font-variant-numeric: tabular-nums; }
 .links { display: flex; gap: 1.4em; flex-wrap: wrap; }
 
-/* link piccoli: sottolineati */
-.links a, .back a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.links a:hover, .back a:hover { text-decoration-thickness: 2px; }
+/* link ai profili: sottolineati solo passandoci sopra, in grassetto quando si cliccano */
+.links a, .back a { text-decoration: none; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.links a:hover, .back a:hover { text-decoration-line: underline; }
+.links a:active, .links a.clicked { font-weight: 700; }
 /* nel footer niente sottolineato */
 footer a, footer button { text-decoration: none; }
 #toggle-lang { grid-column: 3; }
