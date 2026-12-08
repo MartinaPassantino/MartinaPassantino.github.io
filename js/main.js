@@ -88,7 +88,10 @@ function renderDesk() {
     <ul class="list desk">
       ${folders.map((f, i) => `
         <li class="item">
-          <a class="row folder" href="#${f.id}">${h(f.name)}/${f.items ? `<sup>${f.items.length}</sup>` : ""}${i === folders.length - 1 ? EOS : PIL}</a>
+          <a class="row folder" href="#${f.id}">${h(f.name)}${i === folders.length - 1 ? EOS : PIL}</a>
+          <ol class="peek${f.items && f.items.length > 4 ? " two" : ""}" aria-hidden="true">${f.cv
+            ? ["Bio", "Esperienze", "Contatti"].map((t) => `<li>${h(t)}</li>`).join("")
+            : f.items.map((p, n) => `<li><span class="n">${pad2(n + 1)}</span>${h(p.title)}</li>`).join("")}</ol>
         </li>`).join("")}
     </ul>
     ${footer}`;
@@ -99,7 +102,7 @@ function renderFolder(f, openSlug) {
   const items = f.items || [];
   page.innerHTML = `
     <header class="crumbs">
-      <a href="#" class="home">${h(SITE.name)}</a>/${h(f.name)}/${PIL}
+      <a href="#" class="home">${h(SITE.name)}</a>/${h(f.name)}${PIL}
     </header>
     ${f.cv
       ? `<div class="cv-view">${cvBody()}</div>`

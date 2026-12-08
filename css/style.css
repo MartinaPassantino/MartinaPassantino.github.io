@@ -82,6 +82,21 @@ sup {
   display: inline-block;   /* niente sottolineatura sul numero */
 }
 
+/* sotto ogni cartella, in piccolo, cosa c'è dentro (così si capisce quanti progetti sono) */
+.desk .item { display: flex; align-items: flex-start; gap: calc(var(--pad) * 1.5); flex-wrap: wrap; }
+.peek {
+  list-style: none;
+  font-size: var(--small);
+  line-height: 1.35;
+  letter-spacing: 0;
+  padding-top: .5em;
+}
+.peek.two { columns: 2; column-gap: 2em; }
+.peek li { break-inside: avoid; }
+.peek.two li { padding-left: 2.2em; text-indent: -2.2em; }
+.peek .n { text-indent: 0; display: inline-block; min-width: 2.2em; font-variant-numeric: tabular-nums; }
+#page.leaving .peek { opacity: .15; transition: opacity .25s; }
+
 /* cartella cliccata: si "seleziona" in nero, poi si apre */
 .folder.opening { background: var(--fg); color: var(--bg); text-decoration: none; }
 #page.leaving .folder:not(.opening) { opacity: .15; transition: opacity .25s; }
@@ -92,13 +107,19 @@ sup {
 /* inline-block: così i segni non vengono sottolineati insieme al titolo */
 .hc { display: none; letter-spacing: 0; opacity: var(--hidden-opacity); }
 .hc-on .hc { display: inline-block; }
+/* il punto dello spazio: un tondo pieno, spesso come le aste delle lettere */
 .hc-on .sp::after {
-  content: "·";
-  position: absolute; left: 50%; top: 0;
-  transform: translateX(-50%);
+  content: "";
+  position: absolute; left: 50%; top: .6em;
+  width: .13em; height: .13em;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translate(-50%, -50%);
   opacity: var(--hidden-opacity);
   pointer-events: none;
 }
+/* » più grande, alto come le minuscole */
+.hc.tab { transform: scale(1.3); transform-origin: 50% 70%; }
 .hc.tab { margin: 0 .3em 0 .1em; }
 .hc.pil, .hc.eos { margin-left: .04em; }
 
@@ -193,4 +214,5 @@ footer {
   .strip img { height: 50vh; }
   .preview { display: none; }
   footer { flex-direction: column; align-items: flex-start; }
+  .peek.two { columns: 1; }
 }
