@@ -91,7 +91,7 @@ const cvBody = () => `
     </div>
   </div>`;
 
-// Contatti: impaginati come il C.V.; email e Instagram con voce » contatto, Behance e LinkedIn solo il nome del sito
+// Contatti: email e @ di Instagram in grigio (bianchi al passaggio del mouse), Behance e LinkedIn solo il nome del sito
 const contactBody = () => {
   const rows = [
     ["Email", SITE.email, SITE.email && `mailto:${SITE.email}`],
@@ -102,7 +102,7 @@ const contactBody = () => {
   return `
   <div class="text">
     <div>
-      <dl class="facts cv contact-facts">${rows.map(([k, v, u], i) => `${v ? `<dt>${h(k)}${TAB}</dt>` : ""}<dd><a class="contact-link" href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${h(v || k)}</a>${i === rows.length - 1 ? EOS : PIL}</dd>`).join("")}</dl>
+      <dl class="facts cv contact-facts">${rows.map(([k, v, u], i) => `<dd><a class="contact-link${v ? " dim" : ""}" href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${h(v || k)}</a>${i === rows.length - 1 ? EOS : PIL}</dd>`).join("")}</dl>
     </div>
   </div>`;
 };
