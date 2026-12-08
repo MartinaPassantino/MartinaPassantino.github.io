@@ -65,8 +65,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   align-items: start;
 }
 .desk-grid .intro { margin-bottom: 0; }
-/* nome e cartelle un po' più piccoli, così il nome sta su una riga nella sua colonna */
-.desk-grid .crumbs, .desk > .item { font-size: min(var(--size), 4.4vw); }
+/* nome, C.V. e Progetti: il nome (con il suo ¶) riempie tutta la larghezza
+   della colonna di sinistra, su una riga sola, come una testata */
+.desk-grid .crumbs, .desk > .item { font-size: calc((50vw - var(--pad) * 2) / 8.6); }
 .desk > .item { line-height: 1.12; }
 .desk > .item > .row { white-space: nowrap; }
 .side { padding-bottom: .15em; }
