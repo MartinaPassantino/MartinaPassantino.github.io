@@ -55,6 +55,10 @@ const SITE = {
     ] },
     { section: "cvWorkshop", items: [
       // [data, il workshop e cosa ho fatto, info tecniche (chi lo ha curato, dove)]
+      [{ it: "6 giugno 2025", en: "6 June 2025" },
+        { it: ["Talk a “Una Marina di Libri”", "Presentazione del catalogo “In memoria di Ko”"],
+          en: ["Talk at “Una Marina di Libri”", "Presentation of the catalogue “In memoria di Ko”"] },
+        { it: "Palermo", en: "Palermo" }],
       [{ it: "30 maggio 2025", en: "30 May 2025" },
         { it: ["“A Sensitive Portrait of Palermo”", "Presentazione del progetto di tesi triennale “Lettere urbane”"],
           en: ["“A Sensitive Portrait of Palermo”", "Presentation of the bachelor’s thesis project “Lettere urbane”"] },
