@@ -98,8 +98,8 @@ const contactBody = () => {
   const and = lang === "en" ? " and " : " e ";
   const list = socials.length > 1 ? socials.slice(0, -1).join(", ") + h(and) + socials[socials.length - 1] : socials.join("");
   const T = lang === "en"
-    ? ["For collaborations, new projects or just to say hello, write to me at ", "You can also find me on"]
-    : ["Per collaborazioni, nuovi progetti o anche solo per un saluto, scrivimi a ", "Mi trovi anche su"];
+    ? ["For editorial projects, visual identities and collaborations: ", "You can also find me on"]
+    : ["Per progetti editoriali, identità visive e collaborazioni: ", "Mi trovi anche su"];
   return `
   <div class="text">
     <div class="contact-text">
