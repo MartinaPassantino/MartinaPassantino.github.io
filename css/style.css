@@ -14,8 +14,9 @@
   --small: 14px;
   --pad: clamp(12px, 1.4vw, 20px);
   --ease: cubic-bezier(.2, .7, .2, 1);
-  --dur: .3s;  /* entrata */
-  --dur-out: .15s;  /* uscita: una dissolvenza breve e continua */
+  --dur: .22s;  /* entrata e uscita: stessa durata */
+  --ease-in-view: cubic-bezier(.3, .6, .7, 1);   /* entrata: parte decisa e si posa morbida */
+  --ease-out-view: cubic-bezier(.3, 0, .7, .4);  /* uscita: la stessa curva allo specchio, così i due movimenti si passano il testimone senza pause */
 }
 
 /* modalità scura: si invertono i due colori */
@@ -48,7 +49,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   line-height: .98;
   letter-spacing: -0.015em;  /* appena stretta: l'Helvetica grande respira meglio */
 }
-.crumbs { margin-bottom: calc(var(--pad) * 1.5); animation: rise var(--dur) var(--ease) both; }
+.crumbs { margin-bottom: calc(var(--pad) * 1.5); animation: rise var(--dur) var(--ease-in-view) both; }
 .crumbs .home:hover { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .1em; }
 
 /* la breve descrizione sotto il nome (a tutta larghezza) */
@@ -58,7 +59,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   line-height: 1.1;
   letter-spacing: 0;  /* paragrafi: spaziatura normale, non stretta come i titoli */
   margin-bottom: calc(var(--pad) * 3);
-  animation: rise var(--dur) var(--ease) both;
+  animation: rise var(--dur) var(--ease-in-view) both;
   animation-delay: .04s;
 }
 
@@ -104,7 +105,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* la scheda del progetto aperto, a destra sotto C.V. e Progetti */
 #detail { font-size: var(--small); line-height: 1.4; }
-.detail-inner { animation: rise var(--dur) var(--ease) both; }
+.detail-inner { animation: rise var(--dur) var(--ease-in-view) both; }
 .side.has-detail .desk { display: none; }
 /* con un progetto aperto la colonna di destra diventa nera, testo bianco */
 .side.has-detail {
@@ -140,7 +141,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* a ogni nuovo paragrafo un piccolo spazio sotto */
 #detail .lead + .lead { margin-top: .6em; }
 #detail .strip img { height: min(46vh, 480px); }
-#view > * { animation: rise var(--dur) var(--ease) both; }
+#view > * { animation: rise var(--dur) var(--ease-in-view) both; }
 
 /* dentro la colonna: C.V. e progetti si aprono sotto la loro cartella */
 .projects .item {
@@ -163,12 +164,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font-size: clamp(15px, 1.25vw, 20px);  /* come i titoli delle sezioni del C.V. */
   font-weight: 500;  /* Helvetica Neue Medium */
   margin: calc(var(--pad) * 2.5) 0 .5em;
-  animation: rise var(--dur) var(--ease) both;
+  animation: rise var(--dur) var(--ease-in-view) both;
 }
 .group:first-of-type { margin-top: 0; }
 
 .list { list-style: none; }
-.item { animation: rise var(--dur) var(--ease) both; }
+.item { animation: rise var(--dur) var(--ease-in-view) both; }
 .row { cursor: pointer; }
 /* passando sopra: sottolineato */
 .row:hover {
@@ -312,7 +313,7 @@ sup {
 /* una riga vuota tra la tabella delle specifiche e la descrizione */
 #detail .specs { margin-bottom: 1.4em; }
 
-.cv-view { font-size: var(--small); line-height: 1.4; animation: rise var(--dur) var(--ease) both; }
+.cv-view { font-size: var(--small); line-height: 1.4; animation: rise var(--dur) var(--ease-in-view) both; }
 /* C.V. a sezioni (Formazione, Esperienze, Collaborazioni): un titoletto e una tabella come nella scheda */
 /* gerarchia: titolo di sezione grande, maiuscolo e sottolineato; poi anni in bold e voci */
 .cv-head {
@@ -379,10 +380,12 @@ footer {
 .item:nth-child(6) { animation-delay: .075s; }
 .item:nth-child(7) { animation-delay: .09s; }
 .item:nth-child(n+8) { animation-delay: .1s; }
-@keyframes rise { from { opacity: 0; transform: translateY(.25em); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(.15em); } to { opacity: 1; transform: none; } }
 @keyframes sink { from { opacity: 1; } to { opacity: 0; } }
 /* uscendo da una sezione il contenuto sparisce come appare, al contrario */
-.about.out, #view .out { animation: sink var(--dur-out) linear both; }
+.about.out, #view .out { animation: sink var(--dur) var(--ease-out-view) both; }
+/* nella colonna si anima solo il blocco intero: niente dissolvenze una dentro l'altra che si sommano */
+#view > * :is(.group, .item, .intro, .cv-view) { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

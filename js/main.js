@@ -286,7 +286,7 @@ function setOpen(fid, pid, scroll) {
       let done = false;
       const next = () => { if (done) return; done = true; const a = leaving; leaving = null; setOpen(...a); el.classList.remove("out"); };
       el.addEventListener("animationend", function end(e) { if (e.target === el && e.animationName === "sink") { el.removeEventListener("animationend", end); next(); } });
-      setTimeout(next, 250);
+      setTimeout(next, 320);  // sicurezza, se la fine della dissolvenza non arriva
       return;
     }
   }
