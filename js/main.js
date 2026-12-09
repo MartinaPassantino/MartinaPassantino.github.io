@@ -411,3 +411,12 @@ window.addEventListener("hashchange", () => {
   setOpen(fid, pid, true);
 });
 render();
+
+// guide di InDesign: la riga orizzontale in basso sta sopra il footer
+const placeGuides = () => {
+  const f = document.querySelector("footer");
+  if (f) document.body.style.setProperty("--guide-bottom", `${Math.round(f.getBoundingClientRect().top)}px`);
+};
+placeGuides();
+addEventListener("resize", placeGuides);
+addEventListener("load", placeGuides);

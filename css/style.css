@@ -217,6 +217,25 @@ sup {
 /* inline-block: così i segni non vengono sottolineati insieme al titolo */
 .hc { display: none; letter-spacing: 0; color: var(--hidden); }
 .hc-on .hc { display: inline-block; }
+/* guide come in InDesign: margini e colonne, sottili, nello stesso grigio dei caratteri nascosti.
+   Si accendono e spengono insieme ai caratteri nascosti. --guide-bottom è la riga sopra il footer (la calcola main.js). */
+@media (min-width: 701px) {
+  .hc-on::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    --g: linear-gradient(var(--hidden), var(--hidden));
+    background:
+      var(--g) var(--pad) 0 / 1px 100% no-repeat,
+      var(--g) calc(50% - var(--pad)) 0 / 1px 100% no-repeat,
+      var(--g) calc(50% + var(--pad)) 0 / 1px 100% no-repeat,
+      var(--g) calc(100% - var(--pad)) 0 / 1px 100% no-repeat,
+      var(--g) 0 var(--pad) / 100% 1px no-repeat,
+      var(--g) 0 var(--guide-bottom, calc(100% - var(--pad) * 2.6)) / 100% 1px no-repeat;
+  }
+}
 /* il punto dello spazio: un tondo pieno, spesso come le aste delle lettere */
 .hc-on .sp::after {
   content: "";
