@@ -104,11 +104,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* sezioni del C.V.: un titoletto e una tabella senza righe */
 .cv-head {
   font-weight: 500;  /* Helvetica Neue Medium */
-  font-size: var(--label-size);
+  font-size: var(--intro-size);  /* come la frase introduttiva: due sole misure */
   line-height: 1.1;
   letter-spacing: .02em;
   text-transform: uppercase;
-  margin: 4.1em 0 .7em;
+  margin: 2.45em 0 .45em;
 }
 .cv-head:first-child { margin-top: 0; }
 .facts.cv { grid-template-columns: 15.5em 1fr; }
