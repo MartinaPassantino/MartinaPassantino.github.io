@@ -123,6 +123,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
    il testo sta in fondo alla colonna di sinistra */
 body.is-contact { --bg: #000; --fg: #fff; --hidden: #505050; background: #000; color: #fff; }
 body.is-contact :is(.crumbs .home, .item:not(.open) > .row) { color: rgb(255 255 255 / .18); }
+body.is-contact :is(.crumbs, .item:not(.open) > .row) { --hidden: #2e2e2e; }  /* anche i ¶ in trasparenza */
 .about.has-contact { display: flex; flex-direction: column; }
 .about.has-contact > #view { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-end; }
 .contact-text {
