@@ -281,12 +281,14 @@ function setOpen(fid, pid, scroll) {
     const el = shown === "cv" ? document.querySelector(".about") : document.querySelector(shown === "contatti" ? ".contact-text" : "#view > *");
     if (el && !el.classList.contains("out")) {
       leaving = [fid, pid, scroll];
+      // il menu risponde subito al clic, mentre la colonna sfuma
+      document.querySelectorAll(".desk > .item").forEach((li) => li.classList.toggle("open", li.dataset.folder === fid));
       el.classList.add("out");
       // appena la dissolvenza finisce (o comunque dopo poco) si apre il resto
       let done = false;
       const next = () => { if (done) return; done = true; const a = leaving; leaving = null; setOpen(...a); el.classList.remove("out"); };
       el.addEventListener("animationend", function end(e) { if (e.target === el && e.animationName === "sink") { el.removeEventListener("animationend", end); next(); } });
-      setTimeout(next, 320);  // sicurezza, se la fine della dissolvenza non arriva
+      setTimeout(next, 160);  // sicurezza, se la fine della dissolvenza non arriva
       return;
     }
   }

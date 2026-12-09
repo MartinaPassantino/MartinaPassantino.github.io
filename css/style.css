@@ -16,7 +16,8 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
   --dur: .22s;  /* entrata e uscita: stessa durata */
   --ease-in-view: cubic-bezier(.3, .6, .7, 1);   /* entrata: parte decisa e si posa morbida */
-  --ease-out-view: cubic-bezier(.3, 0, .7, .4);  /* uscita: la stessa curva allo specchio, così i due movimenti si passano il testimone senza pause */
+  --dur-out: .1s;  /* uscita: breve, sparisce appena si clicca */
+  --ease-out-view: cubic-bezier(.2, .6, .4, 1);  /* uscita: cala subito, senza attesa */
 }
 
 /* modalità scura: si invertono i due colori */
@@ -383,7 +384,7 @@ footer {
 @keyframes rise { from { opacity: 0; transform: translateY(.15em); } to { opacity: 1; transform: none; } }
 @keyframes sink { from { opacity: 1; } to { opacity: 0; } }
 /* uscendo da una sezione il contenuto sparisce come appare, al contrario */
-.about.out, #view .out { animation: sink var(--dur) var(--ease-out-view) both; }
+.about.out, #view .out { animation: sink var(--dur-out) var(--ease-out-view) both; }
 /* nella colonna si anima solo il blocco intero: niente dissolvenze una dentro l'altra che si sommano */
 #view > * :is(.group, .item, .intro, .cv-view) { animation: none; }
 @media (prefers-reduced-motion: reduce) {
