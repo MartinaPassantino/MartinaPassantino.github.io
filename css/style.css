@@ -326,7 +326,7 @@ sup {
 .facts.cv dt { font-variant-numeric: tabular-nums; padding-right: 1em; }
 .facts.cv { margin-bottom: 0; }
 /* nel C.V., le info tecniche (bando, codici, ISBN) sotto quello che ho fatto, in tono più leggero */
-.facts.cv .tech { display: block; margin-top: .35em; opacity: .6; }
+.facts.cv .tech { display: block; opacity: .6; }
 /* a capo naturali più ordinati: niente parola sola sull'ultima riga */
 .facts dd { text-wrap: balance; }
 .intro, #detail .lead { text-wrap: pretty; }
