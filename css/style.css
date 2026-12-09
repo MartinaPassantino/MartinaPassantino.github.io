@@ -119,18 +119,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* tipo (sotto la data) e info tecniche (sotto la voce): in tono più leggero */
 .facts.cv .tech { display: block; opacity: .6; }
 
-/* Contatti: in alto il nome, in fondo alla colonna un blocco nero con il testo */
+/* Contatti: tutto lo schermo diventa nero; nome e menu restano in trasparenza,
+   il testo sta in fondo alla colonna di sinistra */
+body.is-contact { --bg: #000; --fg: #fff; --hidden: #505050; background: #000; color: #fff; }
+body.is-contact :is(.crumbs .home, .item:not(.open) > .row) { color: rgb(255 255 255 / .3); }
 .about.has-contact { display: flex; flex-direction: column; }
 .about.has-contact > #view { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-end; }
 .contact-text {
   font-size: var(--intro-size); line-height: 1.1; letter-spacing: 0; text-wrap: pretty;
-  background: var(--fg); color: var(--bg); padding: calc(var(--pad) * 1.2); --hidden: var(--bg);
+  --hidden: #fff;
 }
 .contact-text p + p { margin-top: 1.1em; }
-.contact-text ::selection { background: var(--bg); color: var(--fg); }
+.contact-text ::selection { background: var(--fg); color: var(--bg); }
 /* link in grigio; passandoci sopra diventano bianchi e sottolineati */
 .contact-link { color: color-mix(in srgb, currentColor 55%, transparent); text-decoration-thickness: .06em; text-underline-offset: .12em; }
-.contact-link:hover { color: var(--bg); text-decoration-line: underline; }
+.contact-link:hover { color: var(--fg); text-decoration-line: underline; }
 
 /* ============ Colonna di destra: la scheda del progetto ============ */
 /* con un progetto aperto la colonna diventa nera e il menu sparisce */
