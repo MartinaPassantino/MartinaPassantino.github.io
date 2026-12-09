@@ -379,6 +379,8 @@ footer {
 .item:nth-child(n+8) { animation-delay: .28s; }
 @keyframes rise { from { opacity: 0; transform: translateY(.25em); } to { opacity: 1; transform: none; } }
 @keyframes sink { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(.25em); } }
+/* uscendo da una sezione il contenuto sparisce come appare, al contrario */
+.about.out, #view .out { animation: sink .35s var(--ease) both; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -431,7 +433,6 @@ footer {
 .about.has-contact { display: flex; flex-direction: column; }
 .about.has-contact > div:last-child { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-end; }
 .contact-text { background: var(--fg); color: var(--bg); padding: calc(var(--pad) * 1.2); --hidden: var(--bg); }
-.contact-text.out { animation: sink .35s var(--ease) both; }  /* sparisce come appare, al contrario */
 .contact-text ::selection { background: var(--bg); color: var(--fg); }
 
 /* computer: testi del C.V. un po' più grandi del footer */

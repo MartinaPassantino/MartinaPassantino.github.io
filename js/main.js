@@ -271,17 +271,20 @@ function render() {
 
 /* ---------- Apri / chiudi (una cartella alla volta, un progetto alla volta) ---------- */
 let openFolder = null, openProject = null;
-// uscendo dai Contatti il blocco nero sparisce piano, come quando appare; poi si apre il resto
-let leavingContact = null;
+// uscendo da una sezione (C.V., Progetti, Contatti) il suo contenuto sparisce piano, come quando appare; poi si apre il resto
+let leaving = null;
 function setOpen(fid, pid, scroll) {
   if (!folders.some((f) => f.id === fid)) fid = null;
-  if (leavingContact) { leavingContact = [fid, pid, scroll]; return; }
-  const box = shown === "contatti" && fid !== "contatti" && document.querySelector(".contact-text:not(.out)");
-  if (box && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    leavingContact = [fid, pid, scroll];
-    box.classList.add("out");
-    setTimeout(() => { const a = leavingContact; leavingContact = null; setOpen(...a); }, 350);
-    return;
+  if (leaving) { leaving = [fid, pid, scroll]; return; }
+  if (shown !== undefined && fid !== shown && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // nel C.V. sparisce tutta la colonna nera, nei Contatti il blocco nero, altrove il contenuto della colonna
+    const el = shown === "cv" ? document.querySelector(".about") : document.querySelector(shown === "contatti" ? ".contact-text" : "#view > *");
+    if (el && !el.classList.contains("out")) {
+      leaving = [fid, pid, scroll];
+      el.classList.add("out");
+      setTimeout(() => { const a = leaving; leaving = null; setOpen(...a); el.classList.remove("out"); }, 350);
+      return;
+    }
   }
   const view = document.getElementById("view");
   if (fid !== shown) { view.innerHTML = viewHTML(fid); shown = fid; }
