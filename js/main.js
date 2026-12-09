@@ -71,7 +71,7 @@ const groups = [
   { name: { it: STR.it.other, en: STR.en.other }, items: byYear(PROJECTS.filter((p) => !types(p).some((x) => known.has(x)))) },
 ].filter((g) => g.items.length);
 const folders = [
-  { id: "cv", name: "C.V.", cv: true },
+  { id: "cv", name: "Curriculum", cv: true },
   { id: "progetti", name: { it: STR.it.projects, en: STR.en.projects }, groups },
   { id: "contatti", name: { it: "Contatti", en: "Contact" }, contact: true },
 ];
