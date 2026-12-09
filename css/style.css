@@ -426,6 +426,8 @@ footer {
 .contact-text .sp { white-space: pre-wrap; }
 .contact-text .contact-link { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
 .contact-text .contact-link:hover { opacity: .6; }
+/* il blocco nero dei Contatti è alto solo quanto il testo, non tutta la colonna */
+.desk-grid > .about.has-contact { align-self: start; }
 
 /* computer: testi del C.V. un po' più grandi del footer */
 @media (min-width: 701px) {
