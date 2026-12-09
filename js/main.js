@@ -271,8 +271,18 @@ function render() {
 
 /* ---------- Apri / chiudi (una cartella alla volta, un progetto alla volta) ---------- */
 let openFolder = null, openProject = null;
+// uscendo dai Contatti il blocco nero sparisce piano, come quando appare; poi si apre il resto
+let leavingContact = null;
 function setOpen(fid, pid, scroll) {
   if (!folders.some((f) => f.id === fid)) fid = null;
+  if (leavingContact) { leavingContact = [fid, pid, scroll]; return; }
+  const box = shown === "contatti" && fid !== "contatti" && document.querySelector(".contact-text:not(.out)");
+  if (box && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    leavingContact = [fid, pid, scroll];
+    box.classList.add("out");
+    setTimeout(() => { const a = leavingContact; leavingContact = null; setOpen(...a); }, 350);
+    return;
+  }
   const view = document.getElementById("view");
   if (fid !== shown) { view.innerHTML = viewHTML(fid); shown = fid; }
   const pel = fid === "progetti" && pid ? document.getElementById(pid) : null;
@@ -290,7 +300,7 @@ function setOpen(fid, pid, scroll) {
   // con un progetto aperto, a destra resta solo la sua scheda (C.V. e Progetti spariscono)
   document.querySelector(".side").classList.toggle("has-detail", !!p);
   // con il C.V. aperto, la colonna di sinistra diventa nera con il testo bianco
-  document.querySelector(".about").classList.toggle("has-cv", fid === "cv" || fid === "contatti");
+  document.querySelector(".about").classList.toggle("has-cv", fid === "cv");
   document.querySelector(".about").classList.toggle("has-contact", fid === "contatti");
   history.replaceState(null, "", fid ? `#${fid}${pid ? "/" + pid : ""}` : location.pathname + location.search);
   const target = pid ? detail : view;

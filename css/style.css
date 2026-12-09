@@ -187,8 +187,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .folder.opening { --hidden: var(--bg); }
 /* su tutte le parti nere (C.V., scheda, titolo selezionato) i caratteri nascosti
    sono bianchi, in trasparenza */
-:is(.about.has-cv, .side.has-detail, .item.open > .row, .folder.opening) .hc,
-:is(.about.has-cv, .side.has-detail, .item.open > .row, .folder.opening) .sp::after { opacity: var(--hidden-opacity-dark); }
+:is(.about.has-cv, .contact-text, .side.has-detail, .item.open > .row, .folder.opening) .hc,
+:is(.about.has-cv, .contact-text, .side.has-detail, .item.open > .row, .folder.opening) .sp::after { opacity: var(--hidden-opacity-dark); }
 sup {
   font-size: .22em;
   letter-spacing: 0;
@@ -378,6 +378,7 @@ footer {
 .item:nth-child(7) { animation-delay: .24s; }
 .item:nth-child(n+8) { animation-delay: .28s; }
 @keyframes rise { from { opacity: 0; transform: translateY(.25em); } to { opacity: 1; transform: none; } }
+@keyframes sink { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(.25em); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -426,8 +427,12 @@ footer {
 .contact-text .sp { white-space: pre-wrap; }
 .contact-text .contact-link { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
 .contact-text .contact-link:hover { opacity: .6; }
-/* il blocco nero dei Contatti è alto solo quanto il testo, non tutta la colonna */
-.desk-grid > .about.has-contact { align-self: start; }
+/* Contatti: in alto resta il nome, il testo sta in un blocco nero in fondo alla colonna */
+.about.has-contact { display: flex; flex-direction: column; }
+.about.has-contact > div:last-child { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-end; }
+.contact-text { background: var(--fg); color: var(--bg); padding: calc(var(--pad) * 1.2); --hidden: var(--bg); }
+.contact-text.out { animation: sink .35s var(--ease) both; }  /* sparisce come appare, al contrario */
+.contact-text ::selection { background: var(--bg); color: var(--fg); }
 
 /* computer: testi del C.V. un po' più grandi del footer */
 @media (min-width: 701px) {
