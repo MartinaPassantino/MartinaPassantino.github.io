@@ -282,7 +282,11 @@ function setOpen(fid, pid, scroll) {
     if (el && !el.classList.contains("out")) {
       leaving = [fid, pid, scroll];
       el.classList.add("out");
-      setTimeout(() => { const a = leaving; leaving = null; setOpen(...a); el.classList.remove("out"); }, 300);  // come --dur nel CSS
+      // appena la dissolvenza finisce (o comunque dopo poco) si apre il resto
+      let done = false;
+      const next = () => { if (done) return; done = true; const a = leaving; leaving = null; setOpen(...a); el.classList.remove("out"); };
+      el.addEventListener("animationend", function end(e) { if (e.target === el && e.animationName === "sink") { el.removeEventListener("animationend", end); next(); } });
+      setTimeout(next, 250);
       return;
     }
   }

@@ -14,8 +14,8 @@
   --small: 14px;
   --pad: clamp(12px, 1.4vw, 20px);
   --ease: cubic-bezier(.2, .7, .2, 1);
-  --ease-out: cubic-bezier(.8, 0, .8, .3);  /* la stessa curva al contrario: l'uscita è lo specchio dell'entrata */
-  --dur: .3s;  /* entrata e uscita durano uguale */
+  --dur: .3s;  /* entrata */
+  --dur-out: .15s;  /* uscita: una dissolvenza breve e continua */
 }
 
 /* modalità scura: si invertono i due colori */
@@ -380,9 +380,9 @@ footer {
 .item:nth-child(7) { animation-delay: .09s; }
 .item:nth-child(n+8) { animation-delay: .1s; }
 @keyframes rise { from { opacity: 0; transform: translateY(.25em); } to { opacity: 1; transform: none; } }
-@keyframes sink { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(.25em); } }
+@keyframes sink { from { opacity: 1; } to { opacity: 0; } }
 /* uscendo da una sezione il contenuto sparisce come appare, al contrario */
-.about.out, #view .out { animation: sink var(--dur) var(--ease-out) both; }
+.about.out, #view .out { animation: sink var(--dur-out) linear both; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
