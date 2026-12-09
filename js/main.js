@@ -91,18 +91,20 @@ const cvBody = () => `
     </div>
   </div>`;
 
-// Contatti: solo il nome di ogni contatto, grande come i titoli dei progetti; al passaggio del mouse si sottolinea
+// Contatti: un breve testo grande come la bio, con l'email per intero e i social come link nella frase
 const contactBody = () => {
-  const rows = [
-    ["Email", null, SITE.email && `mailto:${SITE.email}`],
-    ["Instagram", null, SITE.instagram],
-    ["Behance", null, SITE.behance],
-    ["LinkedIn", null, SITE.linkedin],
-  ].filter(([, , u]) => u);
+  const a = (u, label) => `<a class="contact-link" href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${h(label)}</a>`;
+  const socials = [["Instagram", SITE.instagram], ["Behance", SITE.behance], ["LinkedIn", SITE.linkedin]].filter(([, u]) => u).map(([k, u]) => a(u, k));
+  const and = lang === "en" ? " and " : " e ";
+  const list = socials.length > 1 ? socials.slice(0, -1).join(", ") + h(and) + socials[socials.length - 1] : socials.join("");
+  const T = lang === "en"
+    ? ["For collaborations, new projects or just to say hello, write to me at ", "You can also find me on "]
+    : ["Per collaborazioni, nuovi progetti o anche solo per un saluto, scrivimi a ", "Mi trovi anche su "];
   return `
   <div class="text">
-    <div>
-      <dl class="facts cv contact-facts">${rows.map(([k, v, u], i) => `<dd><a class="contact-link" href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${v ? `<span class="k">${h(k)}${TAB}</span><br><span class="v">${h(v)}</span>` : h(k)}</a>${i === rows.length - 1 ? EOS : PIL}</dd>`).join("")}</dl>
+    <div class="contact-text">
+      ${SITE.email ? `<p>${h(T[0])}${a(`mailto:${SITE.email}`, SITE.email)}${socials.length ? PIL : EOS}</p>` : ""}
+      ${socials.length ? `<p>${h(T[1])}${list}.${EOS}</p>` : ""}
     </div>
   </div>`;
 };

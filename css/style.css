@@ -419,12 +419,13 @@ footer {
   #toggle-lang { grid-column: 1; }
 }
 
-/* Contatti: un nome per riga, grandi come i titoli della lista dei progetti */
-.facts.contact-facts { grid-template-columns: minmax(0, 1fr); }
-.facts.contact-facts dt,
-.facts.contact-facts dd { font-size: var(--project-size); line-height: 1.18; font-weight: 400; letter-spacing: -0.01em; }
-.about.has-cv .facts.contact-facts dt { padding: 0; }
-.about.has-cv .facts.contact-facts dd { padding: 0 0 .55em; white-space: nowrap; }
+/* Contatti: un breve testo grande come la bio; i link sono sottolineati */
+.contact-text { font-size: var(--intro-size); line-height: 1.1; letter-spacing: 0; text-wrap: pretty; }  /* come la bio */
+.contact-text p { margin: 0; }
+.contact-text p + p { margin-top: 1.1em; }
+.contact-text .sp { white-space: pre-wrap; }
+.contact-text .contact-link { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+.contact-text .contact-link:hover { opacity: .6; }
 
 /* computer: testi del C.V. un po' più grandi del footer */
 @media (min-width: 701px) {
