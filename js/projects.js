@@ -54,16 +54,23 @@ const SITE = {
       [{ it: "settembre 2022 – marzo 2023", en: "September 2022 – March 2023" }, "Liceo artistico “Vincenzo Ragusa e Otama Kiyohara – Filippo Parlatore”", { it: "Tirocinio curriculare, 100 h", en: "Curricular internship, 100 h" }],
     ] },
     { section: "cvWorkshop", items: [
-      // [data, il workshop e cosa ho fatto, info tecniche (chi lo ha curato, dove)]
+      // [data, titolo e cosa ho fatto, info tecniche (chi lo ha curato, dove), tipo (sotto la data, in grigio)]
       [{ it: "6 giugno 2025", en: "6 June 2025" },
-        { it: ["Talk a “Una Marina di Libri”", "Presentazione del catalogo “In memoria di Ko”"],
-          en: ["Talk at “Una Marina di Libri”", "Presentation of the catalogue “In memoria di Ko”"] },
-        { it: "Palermo", en: "Palermo" }],
+        { it: ["“Una Marina di Libri”", "Presentazione del catalogo “In memoria di Ko”"],
+          en: ["“Una Marina di Libri”", "Presentation of the catalogue “In memoria di Ko”"] },
+        "Palermo",
+        "Talk"],
       [{ it: "30 maggio 2025", en: "30 May 2025" },
-        { it: ["“A Sensitive Portrait of Palermo”", "Presentazione del progetto di tesi triennale “Lettere urbane”"],
-          en: ["“A Sensitive Portrait of Palermo”", "Presentation of the bachelor’s thesis project “Lettere urbane”"] },
+        { it: ["“A Sensitive Portrait of Palermo”", "Presentazione del progetto di tesi triennale “Lettere urbane”"],
+          en: ["“A Sensitive Portrait of Palermo”", "Presentation of the bachelor’s thesis project “Lettere urbane”"] },
         { it: ["a cura di Maxime Leleux e Lorraine Hellwig", "Bottega 1 – Kulturensemble Palermo"],
-          en: ["led by Maxime Leleux and Lorraine Hellwig", "Bottega 1 – Kulturensemble Palermo"] }],
+          en: ["led by Maxime Leleux and Lorraine Hellwig", "Bottega 1 – Kulturensemble Palermo"] },
+        "Workshop"],
+      [{ it: "23 marzo – 29 settembre 2024", en: "23 March – 29 September 2024" },
+        { it: ["“Il Carro, la Festa, la Santa” – ROSALIA400", "Progettazione grafica e allestimento degli spazi della mostra"],
+          en: ["“Il Carro, la Festa, la Santa” – ROSALIA400", "Graphic design and exhibition layout"] },
+        { it: "Palazzo Branciforte, Palermo", en: "Palazzo Branciforte, Palermo" },
+        { it: "Mostra", en: "Exhibition" }],
     ] },
     { section: "cvCollab", items: [
       // [titolo, cosa ho fatto, info tecniche (in tono più leggero, sotto)]

@@ -87,7 +87,7 @@ const cvBody = () => `
     <div>
       ${SITE.cv.map((sec) => `
         <h3 class="cv-head"><span class="t">${h(S(sec.section))}</span>${PIL}</h3>
-        <dl class="facts cv">${sec.items.map(([y, x, tech]) => `<dt>${h(t(y))}${TAB}</dt><dd>${cvLines(t(x))}${PIL}${tech ? `<span class="tech">${cvLines(t(tech))}${PIL}</span>` : ""}</dd>`).join("")}</dl>`).join("")}
+        <dl class="facts cv">${sec.items.map(([y, x, tech, kind]) => `<dt>${h(t(y))}${TAB}${kind ? `<span class="tech">${h(t(kind))}${PIL}</span>` : ""}</dt><dd>${cvLines(t(x))}${PIL}${tech ? `<span class="tech">${cvLines(t(tech))}${PIL}</span>` : ""}</dd>`).join("")}</dl>`).join("")}
     </div>
   </div>`;
 
