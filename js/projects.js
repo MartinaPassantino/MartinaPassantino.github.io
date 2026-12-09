@@ -132,10 +132,10 @@ const FOLDERS = [
 const PROJECTS = [
   // 2026
   { slug: "parallels", title: "Parallels", year: 2026, type: "Visual communication",
-    client: { it: "Biennio di Cinema, Accademia di Belle Arti di Catania", en: "Film MA programme, Accademia di Belle Arti di Catania" },
+    client: { it: "Biennio di Cinema dell’Accademia di Belle Arti di Catania", en: "Film MA programme, Accademia di Belle Arti di Catania" },
     collaborators: "Alessio Palermo",
-    description: { it: "Poster per la presentazione di “Parallels”, il cortometraggio realizzato dagli studenti del secondo anno del Biennio di Cinema dell’Accademia di Belle Arti di Catania e proiettato al Catania Film Fest l’11 novembre 2026.\n\nVissuta da sempre all’ombra del celebre padre, una giovane pittrice in crisi trova il diario di una donna dell’Ottocento.",
-      en: "Poster for the presentation of “Parallels”, the short film made by second-year students of the Film MA programme at the Accademia di Belle Arti di Catania and screened at the Catania Film Fest on 11 November 2026.\n\nHaving always lived in the shadow of her famous father, a young painter in crisis finds the diary of a nineteenth-century woman." },
+    description: { it: "Title card, locandina promozionale e post social per “Parallels”, il cortometraggio realizzato dagli studenti del secondo anno del Biennio di Cinema dell’Accademia di Belle Arti di Catania e proiettato al Catania Film Fest l’11 novembre 2026.\n\nVissuta da sempre all’ombra del celebre padre, una giovane pittrice in crisi trova il diario di una donna dell’Ottocento.",
+      en: "Title card, promotional poster and social media posts for “Parallels”, the short film made by second-year students of the Film MA programme at the Accademia di Belle Arti di Catania and screened at the Catania Film Fest on 11 November 2026.\n\nHaving always lived in the shadow of her famous father, a young painter in crisis finds the diary of a nineteenth-century woman." },
     images: [] },
   { slug: "ladri-di-antichita", title: "Ladri di antichità", year: 2026, type: "Visual communication",
     client: "ICOM Sicilia",
