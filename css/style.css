@@ -158,7 +158,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* dentro "Progetti": il nome della categoria, in piccolo */
 .group {
-  font-size: var(--small);
+  font-size: clamp(15px, 1.25vw, 20px);  /* come i titoli delle sezioni del C.V. */
   font-weight: 700;  /* Progettazione editoriale / Identità visiva in grassetto */
   margin: calc(var(--pad) * 2.5) 0 .5em;
   animation: rise .6s var(--ease) both;
@@ -303,7 +303,7 @@ sup {
 .facts { border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
 .specs .facts + .facts { margin-top: 2.4em; }
 /* categorie nella lista dei progetti: maiuscolo, lettere un po' più aperte */
-.group { text-transform: uppercase; letter-spacing: .06em; }
+.group { text-transform: uppercase; letter-spacing: .02em; }
 /* voci della tabella nella scheda (Anno, Collaboratori…): tondo, in bold */
 .facts dt { font-weight: 700; }
 .facts dt .hc { font-weight: 400; }  /* i caratteri nascosti restano in tondo normale */
