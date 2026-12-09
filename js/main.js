@@ -98,13 +98,13 @@ const contactBody = () => {
   const and = lang === "en" ? " and " : " e ";
   const list = socials.length > 1 ? socials.slice(0, -1).join(", ") + h(and) + socials[socials.length - 1] : socials.join("");
   const T = lang === "en"
-    ? ["For collaborations, new projects or just to say hello, write to me at ", "You can also find me on "]
-    : ["Per collaborazioni, nuovi progetti o anche solo per un saluto, scrivimi a ", "Mi trovi anche su "];
+    ? ["For collaborations, new projects or just to say hello, write to me at ", "You can also find me on"]
+    : ["Per collaborazioni, nuovi progetti o anche solo per un saluto, scrivimi a ", "Mi trovi anche su"];
   return `
   <div class="text">
     <div class="contact-text">
       ${SITE.email ? `<p>${h(T[0])}${a(`mailto:${SITE.email}`, SITE.email)}${socials.length ? PIL : EOS}</p>` : ""}
-      ${socials.length ? `<p>${h(T[1])}${list}.${EOS}</p>` : ""}
+      ${socials.length ? `<p>${h(T[1])}${BRK}${list}.${EOS}</p>` : ""}
     </div>
   </div>`;
 };
