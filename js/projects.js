@@ -100,6 +100,7 @@ const SITE = {
 const FOLDERS = [
   { type: "Editorial design", id: "editorial-design", name: { it: "Progettazione editoriale", en: "Editorial design" } },
   { type: "Visual identity", id: "visual-identity", name: { it: "Identità visiva", en: "Visual identity" } },
+  { type: "Visual communication", id: "visual-communication", name: { it: "Comunicazione visiva", en: "Visual communication" } },
 ];
 
 /*
@@ -130,6 +131,18 @@ const FOLDERS = [
 */
 const PROJECTS = [
   // 2026
+  { slug: "parallels", title: "Parallels", year: 2026, type: "Visual communication",
+    client: { it: "Biennio di Cinema, Accademia di Belle Arti di Catania", en: "Film MA programme, Accademia di Belle Arti di Catania" },
+    role: { it: "Poster del cortometraggio", en: "Short film poster" },
+    description: { it: "Poster per la presentazione di “Parallels”, il cortometraggio realizzato dagli studenti del secondo anno del Biennio di Cinema dell’Accademia di Belle Arti di Catania e proiettato al Catania Film Fest l’11 novembre 2026.\n\nVissuta da sempre all’ombra del celebre padre, una giovane pittrice in crisi trova il diario di una donna dell’Ottocento.",
+      en: "Poster for the presentation of “Parallels”, the short film made by second-year students of the Film MA programme at the Accademia di Belle Arti di Catania and screened at the Catania Film Fest on 11 November 2026.\n\nHaving always lived in the shadow of her famous father, a young painter in crisis finds the diary of a nineteenth-century woman." },
+    images: [] },
+  { slug: "ladri-di-antichita", title: "Ladri di antichità", year: 2026, type: "Visual communication",
+    client: "ICOM Sicilia",
+    role: { it: ["Locandina dell’evento", "Grafiche social per il profilo dell’Accademia"], en: ["Event poster", "Social media graphics for the Accademia’s profile"] },
+    description: { it: "Locandina e grafiche social per “Ladri di antichità. Crimini contro l’arte e sicurezza nei musei”, l’incontro promosso dal Coordinamento regionale ICOM Sicilia all’Accademia di Belle Arti di Catania il 12 novembre 2026, in occasione della Giornata internazionale UNESCO contro il traffico illecito di beni culturali.",
+      en: "Poster and social media graphics for “Ladri di antichità. Crimini contro l’arte e sicurezza nei musei” (Antiquities thieves. Crimes against art and security in museums), the talk promoted by the ICOM Sicily regional committee at the Accademia di Belle Arti di Catania on 12 November 2026, on the UNESCO International Day against Illicit Trafficking in Cultural Property." },
+    images: [] },
   { slug: "pov-points-of-view", title: "PoV – Points of View", editorialTitle: "Catalogo PoV – Points of View", year: 2026, type: ["Visual identity", "Editorial design"], collaborators: "Alessio Palermo",
     artDirection: "Ludovica Privitera", visualCuration: "Ludovica Privitera", images: [] },
   { slug: "archivio-fotografico-lettere-urbane", title: "Archivio fotografico lettere urbane", year: 2026, type: "Editorial design", course: { it: "Packaging per l’editoria", en: "Packaging for publishing" }, teacher: "Ludovica Privitera", images: [] },

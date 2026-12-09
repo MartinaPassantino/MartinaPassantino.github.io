@@ -128,11 +128,14 @@ const phFrame = (ratio, n, tot) => `
 // non mostra le specifiche del libro (composizione, formato, pagine…)
 const projectBody = (p, group = "") => {
   const identity = group === "Visual identity";
+  // poster e grafiche: niente specifiche da libro (pagine, rilegatura…)
+  const flat = identity || group === "Visual communication";
   const images = p.images || [];
   // specifiche dal generale al particolare, in due tabelle separate:
   // prima il contesto (anno, corso, docente, collaboratori), poi i dettagli del volume
   const context = [
     [S("year"), p.year],
+    [S("client"), t(p.client)],
     // per la tesi niente "Materia": solo la scritta, nella colonna dei valori
     p.thesis ? [null, S("thesisCourse")] : [S("course"), t(p.course)],
     [S(p.thesis ? "supervisor" : "teacher"), t(p.teacher)],
@@ -149,7 +152,7 @@ const projectBody = (p, group = "") => {
   // altrimenti la scheda mostra i segnaposto
   const real = ["typesetting", "cover", "interior", "format", "pages", "binding", "printed"].some((k) => p[k]);
   const ph = (k) => (real ? null : S(k));
-  const volume = identity && !real ? [] : [
+  const volume = flat && !real ? [] : [
     [S("typesetting"), t(p.typesetting) || ph("phTypesetting")],
     [S("cover"), t(p.cover)],
     [S("interior"), t(p.interior) || ph("phInterior")],
@@ -168,7 +171,7 @@ const projectBody = (p, group = "") => {
   return `
   <div class="text">
     <div class="specs">${table(context)}${volume.length ? table(volume) : ""}</div>
-    <div class="desc">${(t(p.description) || S(identity ? "phDescId" : "phDesc"))
+    <div class="desc">${(t(p.description) || S(flat ? "phDescId" : "phDesc"))
       .split(/\n\s*\n/).map((par) => `<p class="lead">${h(par.trim())}${PIL}</p>`).join("")}</div>
   </div>
   ${images.length ? `<div class="strip">
