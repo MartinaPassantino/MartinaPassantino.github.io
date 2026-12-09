@@ -432,8 +432,9 @@ footer {
   .desk-grid > .about::-webkit-scrollbar { display: none; }
   .side { position: static; max-height: none; }
   .side.has-detail { min-height: 0; }
-  /* testo centrato otticamente (altezza delle maiuscole) tra la guida e il margine in basso */
-  footer { padding-top: calc(var(--pad) * .2); padding-bottom: calc(var(--pad) * .2); }
+  /* il footer arriva fino al bordo della finestra (si mangia il margine in basso):
+     il testo sta al centro tra la guida e il bordo */
+  footer { padding-top: calc(var(--pad) * .7); padding-bottom: calc(var(--pad) * .7); margin-bottom: calc(var(--pad) * -1); }
 }
 
 /* ============ Telefono ============ */
