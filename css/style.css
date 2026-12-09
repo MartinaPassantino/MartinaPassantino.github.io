@@ -1,25 +1,26 @@
-/* ============ Impostazioni (cambia qui font e grandezze) ============ */
+/* ============ Impostazioni (cambia qui colori, font e grandezze) ============ */
 /* Solo bianco e nero: le gerarchie si fanno con la grandezza del testo. */
 :root {
   --bg: #fff;
   --fg: #000;
-  --hidden: #CBD0CC;  /* colore dei caratteri nascosti: grigio RAL 7035 (grigio luce), pieno */
-  --hidden-opacity: .25;  /* trasparenza del ¶ nel footer quando i caratteri nascosti sono spenti */
-  --hidden-opacity-selected: .5;  /* trasparenza delle cornici segnaposto delle immagini */
-  --hidden-opacity-dark: .5;  /* caratteri nascosti sulle parti nere: bianchi, con questa trasparenza */
+  --hidden: #CBD0CC;               /* caratteri nascosti e guide: grigio RAL 7035 (grigio luce) */
+  --hidden-opacity: .25;           /* il ¶ del footer quando i caratteri nascosti sono spenti */
+  --hidden-opacity-selected: .5;   /* cornici segnaposto delle immagini */
+  --hidden-opacity-dark: .5;       /* caratteri nascosti sulle parti nere: bianchi, in trasparenza */
   --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --size: clamp(32px, 5.8vw, 92px);  /* grandezza della lista */
-  --intro-size: clamp(20px, 2.1vw, 34px);  /* grandezza della descrizione */
-  --project-size: clamp(25px, 2.85vw, 46px);  /* titoli dei progetti dentro "Progetti" */
+  --size: clamp(32px, 5.8vw, 92px);              /* testo grande (telefono) */
+  --head-size: calc((50vw - var(--pad) * 2) / 8.85);  /* nome e menu su computer: il nome riempie la colonna */
+  --intro-size: clamp(20px, 2.1vw, 34px);        /* bio e contatti */
+  --project-size: clamp(25px, 2.85vw, 46px);     /* titoli dei progetti */
+  --label-size: clamp(15px, 1.25vw, 20px);       /* categorie e titoli delle sezioni del C.V. */
   --small: 14px;
   --pad: clamp(12px, 1.4vw, 20px);
-  --ease: cubic-bezier(.2, .7, .2, 1);
-  --dur: .22s;  /* entrata e uscita: stessa durata */
-  --ease-in-view: cubic-bezier(.3, .6, .7, 1);   /* entrata: parte decisa e si posa morbida */
-  --dur-out: .1s;  /* uscita: breve, sparisce appena si clicca */
-  --ease-out-view: cubic-bezier(.2, .6, .4, 1);  /* uscita: cala subito, senza attesa */
+  --dur: .22s;                                   /* entrata */
+  --ease-in-view: cubic-bezier(.3, .6, .7, 1);   /* parte decisa e si posa morbida */
+  --dur-out: .1s;                                /* uscita: breve, sparisce appena si clicca */
+  --ease-out-view: cubic-bezier(.2, .6, .4, 1);  /* cala subito, senza attesa */
+  --rule: color-mix(in srgb, currentColor 35%, transparent);  /* righe sottili delle tabelle */
 }
-
 /* modalità scura: si invertono i due colori */
 :root[data-theme="dark"] { --bg: #000; --fg: #fff; --hidden: #505050; color-scheme: dark; }
 
@@ -31,217 +32,175 @@ body {
   font-family: var(--font);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  font-kerning: normal;  /* usa sempre le coppie di crenatura dell'Helvetica */
+  font-kerning: normal;
   padding: var(--pad);
 }
 /* nessuna barra di scorrimento visibile (si scorre lo stesso) */
-html { scrollbar-width: none; }
-html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+html, .side, .strip { scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar, .side::-webkit-scrollbar,
+.about::-webkit-scrollbar, .strip::-webkit-scrollbar { display: none; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
 ::selection { background: var(--fg); color: var(--bg); }
+.nobr { white-space: nowrap; }
 
-/* il footer resta in fondo alla pagina */
+/* ============ Pagina: nome e contenuto a sinistra, menu e scheda a destra ============ */
 #page { min-height: calc(100vh - var(--pad) * 2); display: flex; flex-direction: column; }
+.desk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--pad) * 2); align-items: start; }
+.side { padding-bottom: .15em; }
 
-/* ============ Testo grande: intestazione e liste ============ */
-.crumbs, .item {
-  font-size: var(--size);
-  line-height: .98;
-  letter-spacing: -0.015em;  /* appena stretta: l'Helvetica grande respira meglio */
-}
-/* padding-top: metà della differenza d'interlinea col menu (1.12 − .98) / 2, così nome e C.V. stanno sulla stessa linea di base */
+/* testo grande: il nome e il menu */
+.crumbs, .item { font-size: var(--size); line-height: .98; letter-spacing: -0.015em; }
+.desk-grid .crumbs, .desk > .item { font-size: var(--head-size); }
+/* padding-top: metà della differenza d'interlinea col menu (1.12 − .98) / 2,
+   così nome e C.V. stanno sulla stessa linea di base */
 .crumbs { padding-top: .07em; margin-bottom: calc(var(--pad) * 1.5); animation: rise var(--dur) var(--ease-in-view) both; }
 .crumbs .home:hover { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .1em; }
-
-/* la breve descrizione sotto il nome (a tutta larghezza) */
-.nobr { white-space: nowrap; }
-.intro {
-  font-size: var(--intro-size);
-  line-height: 1.1;
-  letter-spacing: 0;  /* paragrafi: spaziatura normale, non stretta come i titoli */
-  margin-bottom: calc(var(--pad) * 3);
-  animation: rise var(--dur) var(--ease-in-view) both;
-  animation-delay: .04s;
-}
-
-/* home a due colonne: a sinistra nome e descrizione, a destra le cartelle */
-.desk-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: calc(var(--pad) * 2);
-  align-items: start;
-}
-.desk-grid .intro { margin-bottom: 0; }
-/* nome, C.V. e Progetti: il nome (con il suo ¶) riempie tutta la larghezza
-   della colonna di sinistra, su una riga sola, come una testata */
-.desk-grid .crumbs, .desk > .item { font-size: calc((50vw - var(--pad) * 2) / 8.85); }
 .desk > .item { line-height: 1.12; }
 .desk > .item > .row { white-space: nowrap; }
-/* Contatti: stessa grandezza di C.V. e Progetti, a sinistra nella colonna nera */
-.contact-list .item { font-size: calc((50vw - var(--pad) * 2) / 8.85); line-height: 1.12; white-space: nowrap; }
-.contact-link:hover { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .1em; }
-.side { padding-bottom: .15em; }
-/* la colonna di destra (C.V., Progetti e la scheda del progetto) resta sempre
-   visibile mentre a sinistra si scorre; se la scheda è lunga, scorre da sola */
-.side {
-  position: sticky; top: var(--pad);
-  max-height: calc(100vh - var(--pad) * 2);
-  overflow-y: auto;
-  scrollbar-width: none;
-}
-.side::-webkit-scrollbar { display: none; }
 
-/* la descrizione: ogni paragrafo va a capo */
-.intro p + p { margin-top: 1.1em; }  /* una riga vuota tra i paragrafi della bio */
-/* con il C.V. aperto la colonna di sinistra diventa nera, testo bianco (come la scheda del progetto) */
-.about.has-cv {
-  background: var(--fg);
-  color: var(--bg);
-  padding: calc(var(--pad) * 1.2);
-}
-.about.has-cv { --hidden: var(--bg); }
-/* nel C.V. il nome non si ripete */
-.about.has-cv .crumbs { display: none; }
-.about.has-cv ::selection { background: var(--bg); color: var(--fg); }
-
-/* la scheda del progetto aperto, a destra sotto C.V. e Progetti */
-#detail { font-size: var(--small); line-height: 1.4; }
-.detail-inner { animation: rise var(--dur) var(--ease-in-view) both; }
-.side.has-detail .desk { display: none; }
-/* con un progetto aperto la colonna di destra diventa nera, testo bianco */
-.side.has-detail {
-  background: var(--fg);
-  color: var(--bg);
-  padding: calc(var(--pad) * 1.2);
-  min-height: calc(100vh - var(--pad) * 2);
-}
-/* nella scheda nera i caratteri nascosti sono bianchi in trasparenza */
-.side.has-detail { --hidden: var(--bg); }
-/* righe della tabella sul nero: bianche ma attenuate e un po' più distanti tra loro,
-   così le linee sottili ravvicinate non "sfarfallano" sul fondo nero */
-.side.has-detail .facts,
-.side.has-detail .facts dt,
-.side.has-detail .facts dd { border-color: color-mix(in srgb, currentColor 28%, transparent); }
-.side.has-detail .facts dt,
-.side.has-detail .facts dd { padding: .5em 0 .45em; }
-/* nel C.V. niente righe: solo le voci, un po' distanziate */
-.about.has-cv .facts,
-.about.has-cv .facts dt,
-.about.has-cv .facts dd { border: 0; padding: .25em 0 .45em; }
-.side.has-detail ::selection { background: var(--bg); color: var(--fg); }
-.detail-title {
-  font-weight: inherit;
-  font-size: var(--project-size);
-  line-height: 1.02;
-  letter-spacing: -0.01em;
-  margin-bottom: calc(var(--pad) * 1.2);
-}
-#detail .text { grid-template-columns: minmax(0, 1fr); gap: calc(var(--pad) * 1.2); margin-bottom: calc(var(--pad) * 1.5); }
-/* descrizione del progetto: un po' più piccola della bio */
-#detail .lead { font-size: clamp(16px, 1.45vw, 23px); line-height: 1.18; letter-spacing: -0.012em; word-spacing: -0.02em; }
-/* a ogni nuovo paragrafo un piccolo spazio sotto */
-#detail .lead + .lead { margin-top: .6em; }
-#detail .strip img { height: min(46vh, 480px); }
-#view > * { animation: rise var(--dur) var(--ease-in-view) both; }
-
-/* dentro la colonna: C.V. e progetti si aprono sotto la loro cartella */
-.projects .item {
-  font-size: var(--project-size);
-  /* interlinea abbastanza ampia: il rettangolo nero del progetto selezionato
-     non copre le discendenti (g, p, f…) del titolo sopra */
-  line-height: 1.18;
-  letter-spacing: -0.01em;
-  white-space: normal;
-  animation: none;
-}
-.projects .panel-inner { padding: var(--pad) 0 calc(var(--pad) * 2); }
-.about .text { grid-template-columns: minmax(0, 1fr); gap: var(--pad); }
-.about .strip img { height: min(46vh, 480px); }
-/* nel C.V. la bio è grande come la descrizione */
-.cv-view .lead { font-size: var(--intro-size); line-height: 1.1; letter-spacing: 0; }
-
-/* dentro "Progetti": il nome della categoria, in piccolo */
-.group {
-  font-size: clamp(15px, 1.25vw, 20px);  /* come i titoli delle sezioni del C.V. */
-  font-weight: 500;  /* Helvetica Neue Medium */
-  margin: calc(var(--pad) * 2.5) 0 .5em;
-  animation: rise var(--dur) var(--ease-in-view) both;
-}
-.group:first-of-type { margin-top: 0; }
-
+/* liste: il menu e i progetti */
 .list { list-style: none; }
 .item { animation: rise var(--dur) var(--ease-in-view) both; }
+.item:nth-child(2) { animation-delay: .015s; }
+.item:nth-child(3) { animation-delay: .03s; }
 .row { cursor: pointer; }
-/* passando sopra: sottolineato */
-.row:hover {
-  text-decoration: underline;
-  text-decoration-thickness: .06em;
-  text-underline-offset: .1em;
-}
-/* progetto aperto: selezionato, testo bianco su rettangolo nero, finché resta aperto */
+.row:hover { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .1em; }
+/* voce aperta: testo bianco su rettangolo nero; il nero parte un po' più in basso,
+   così non tocca la sottolineatura della riga sopra */
 .item.open > .row {
-  /* il nero parte un po' più in basso, così non tocca la sottolineatura della riga sopra */
   background: linear-gradient(var(--fg), var(--fg)) left bottom / 100% calc(100% - .07em) no-repeat;
   color: var(--bg);
   text-decoration: none;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-}
-/* sulla selezione nera: bianchi in trasparenza */
-.item.open > .row,
-.folder.opening { --hidden: var(--bg); }
-/* su tutte le parti nere (C.V., scheda, titolo selezionato) i caratteri nascosti
-   sono bianchi, in trasparenza */
-:is(.about.has-cv, .contact-text, .side.has-detail, .item.open > .row, .folder.opening) .hc,
-:is(.about.has-cv, .contact-text, .side.has-detail, .item.open > .row, .folder.opening) .sp::after { opacity: var(--hidden-opacity-dark); }
-sup {
-  font-size: .22em;
-  letter-spacing: 0;
-  vertical-align: top;
-  position: relative; top: .55em;
-  margin-left: .35em;
-  font-variant-numeric: tabular-nums;
-  display: inline-block;   /* niente sottolineatura sul numero */
+  --hidden: var(--bg);
 }
 
-/* cartella cliccata: si "seleziona" in nero, poi si apre */
-.folder.opening { background: var(--fg); color: var(--bg); text-decoration: none; }
-#page.leaving .folder:not(.opening) { opacity: .15; transition: opacity .25s; }
+/* "Progetti": categorie in piccolo e titoli dei progetti */
+.group {
+  font-size: var(--label-size);
+  font-weight: 500;  /* Helvetica Neue Medium */
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  margin: calc(var(--pad) * 2.5) 0 .5em;
+}
+.group:first-of-type { margin-top: 0; }
+/* interlinea ampia: il rettangolo nero del progetto aperto non copre le discendenti del titolo sopra */
+.projects .item { font-size: var(--project-size); line-height: 1.18; letter-spacing: -0.01em; }
+
+/* ============ Colonna di sinistra: C.V. e Contatti ============ */
+.text { display: grid; }
+.about .text { grid-template-columns: minmax(0, 1fr); gap: var(--pad); }
+.cv-view { font-size: var(--small); line-height: 1.4; }
+
+/* C.V.: la colonna diventa nera con il testo bianco, il nome non si ripete */
+.about.has-cv { background: var(--fg); color: var(--bg); padding: calc(var(--pad) * 1.2); --hidden: var(--bg); }
+.about.has-cv .crumbs { display: none; }
+.about.has-cv ::selection { background: var(--bg); color: var(--fg); }
+/* la bio, in apertura del C.V. */
+.intro { font-size: var(--intro-size); line-height: 1.1; letter-spacing: 0; margin-bottom: calc(var(--pad) * 2.5); }
+.intro p + p { margin-top: 1.1em; }
+/* sezioni del C.V.: un titoletto e una tabella senza righe */
+.cv-head {
+  font-weight: 500;  /* Helvetica Neue Medium */
+  font-size: var(--label-size);
+  line-height: 1.1;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  margin: 2.4em 0 .7em;
+}
+.cv-head:first-child { margin-top: 0; }
+.facts.cv { grid-template-columns: 15.5em 1fr; }
+.facts.cv dt { font-variant-numeric: tabular-nums; }
+.about.has-cv .facts, .about.has-cv .facts dt, .about.has-cv .facts dd { border: 0; padding: .25em 0 .45em; }
+/* tipo (sotto la data) e info tecniche (sotto la voce): in tono più leggero */
+.facts.cv .tech { display: block; opacity: .6; }
+
+/* Contatti: in alto il nome, in fondo alla colonna un blocco nero con il testo */
+.about.has-contact { display: flex; flex-direction: column; }
+.about.has-contact > #view { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-end; }
+.contact-text {
+  font-size: var(--intro-size); line-height: 1.1; letter-spacing: 0; text-wrap: pretty;
+  background: var(--fg); color: var(--bg); padding: calc(var(--pad) * 1.2); --hidden: var(--bg);
+}
+.contact-text p + p { margin-top: 1.1em; }
+.contact-text ::selection { background: var(--bg); color: var(--fg); }
+/* link sottolineati solo passandoci sopra */
+.contact-link { text-decoration-thickness: .06em; text-underline-offset: .12em; }
+.contact-link:hover { text-decoration-line: underline; }
+
+/* ============ Colonna di destra: la scheda del progetto ============ */
+/* con un progetto aperto la colonna diventa nera e il menu sparisce */
+.side.has-detail { background: var(--fg); color: var(--bg); padding: calc(var(--pad) * 1.2); --hidden: var(--bg); }
+.side.has-detail .desk { display: none; }
+.side.has-detail ::selection { background: var(--bg); color: var(--fg); }
+#detail { font-size: var(--small); line-height: 1.4; }
+.detail-inner { animation: rise var(--dur) var(--ease-in-view) both; }
+#detail .text { grid-template-columns: minmax(0, 1fr); gap: calc(var(--pad) * 1.2); margin-bottom: calc(var(--pad) * 1.5); }
+#detail .specs { margin-bottom: 1.4em; }
+/* descrizione: un po' più piccola della bio */
+#detail .lead { font-size: clamp(16px, 1.45vw, 23px); line-height: 1.18; letter-spacing: -0.012em; word-spacing: -0.02em; }
+#detail .lead + .lead { margin-top: .6em; }
+
+/* specifiche a tabella: una riga sottile sopra ogni voce e una in fondo;
+   tra il contesto (anno, docente…) e i dettagli del volume uno spazio vuoto */
+.facts { display: grid; grid-template-columns: 14.5em 1fr; align-content: start; border-bottom: 1px solid var(--rule); }
+.facts dt, .facts dd { padding: .3em 0; border-top: 1px solid var(--rule); }
+.facts dd { text-wrap: balance; }  /* niente parola sola sull'ultima riga */
+.specs .facts + .facts { margin-top: 2.4em; }
+/* sul nero: righe attenuate e un po' più distanti, così non "sfarfallano" */
+.side.has-detail .facts, .side.has-detail .facts dt, .side.has-detail .facts dd { border-color: color-mix(in srgb, currentColor 28%, transparent); }
+.side.has-detail .facts dt, .side.has-detail .facts dd { padding: .5em 0 .45em; }
+
+/* immagini segnaposto: cornici vuote con la X, come in InDesign
+   (una grande, due affiancate verticali, poi di nuovo grandi) */
+.ph-grid { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--pad) * .8); margin-top: calc(var(--pad) * 1.5); }
+.ph-frame { position: relative; grid-column: 1 / -1; margin-bottom: 1.6em; }
+.ph-frame:nth-child(2), .ph-frame:nth-child(3) { grid-column: auto; }
+.ph-frame svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ph-frame rect, .ph-frame line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  opacity: var(--hidden-opacity-selected);
+}
+.ph-frame figcaption { position: absolute; left: 0; top: 100%; margin-top: .3em; font-variant-numeric: tabular-nums; }
+.ph-end { margin-top: -.6em; }
+
+/* immagini vere: in fila, scorrono in orizzontale (anche trascinando) */
+.strip {
+  display: flex;
+  gap: calc(var(--pad) * .8);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  cursor: grab;
+  margin-bottom: calc(var(--pad) * 1.5);
+}
+.strip.dragging { cursor: grabbing; scroll-snap-type: none; }
+.strip figure { flex: none; scroll-snap-align: start; }
+.strip img { display: block; height: min(46vh, 480px); width: auto; user-select: none; }
+.strip figcaption { margin-top: .4em; font-variant-numeric: tabular-nums; }
+
+/* anteprima che segue il mouse sui titoli (quando ci sono le immagini) */
+.preview {
+  position: fixed; top: 0; left: 0; z-index: 10;
+  width: clamp(160px, 17vw, 260px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .15s;
+}
+.preview.visible { opacity: 1; }
 
 /* ============ Caratteri nascosti (stile InDesign) ============ */
-/* stessa grandezza del testo, in grigio RAL 7035 */
 .sp { position: relative; }
-/* come in InDesign, anche lo spazio dove la riga va a capo mostra il suo punto
-   (solo nei testi che vanno a capo, non nei titoli su una riga) */
-:is(.facts dd, .intro, #detail .lead) .sp { white-space: pre-wrap; }
+/* anche lo spazio dove la riga va a capo mostra il suo punto (solo nei testi che vanno a capo) */
+:is(.facts dd, .intro, #detail .lead, .contact-text) .sp { white-space: pre-wrap; }
+.intro, #detail .lead { text-wrap: pretty; }
 /* inline-block: così i segni non vengono sottolineati insieme al titolo */
 .hc { display: none; letter-spacing: 0; color: var(--hidden); }
 .hc-on .hc { display: inline-block; }
-/* guide come in InDesign: margini e colonne, sottili, nello stesso grigio dei caratteri nascosti.
-   Si accendono e spengono insieme ai caratteri nascosti, con un'animazione di costruzione:
-   le verticali scendono dall'alto, le orizzontali corrono da sinistra, una dopo l'altra;
-   allo spegnimento si ritirano nello stesso verso. --guide-bottom è la riga sopra il footer (la calcola main.js). */
-.guides { display: none; }
-@media (min-width: 701px) {
-  .guides { display: block; position: fixed; inset: 0; z-index: 50; pointer-events: none; }
-  .guides i {
-    position: absolute; background: var(--hidden);
-    --guide-dur: .3s;
-    transition: transform var(--guide-dur) cubic-bezier(.3, .6, .3, 1) calc(var(--n) * .03s), background .3s;
-  }
-  .guides .v { top: 0; bottom: 0; width: 1px; transform: scaleY(0.0001); transform-origin: 50% 100%; }
-  .guides .h { left: 0; right: 0; height: 1px; transform: scaleX(0.0001); transform-origin: 100% 50%; }
-  .hc-on .guides .v { transform: scaleY(1); transform-origin: 50% 0; }
-  .hc-on .guides .h { transform: scaleX(1); transform-origin: 0 50%; }
-  .guides i:nth-child(1) { --n: 0; left: var(--pad); }
-  .guides i:nth-child(2) { --n: 1; left: calc(50% - var(--pad)); }
-  .guides i:nth-child(3) { --n: 2; left: calc(50% + var(--pad)); }
-  .guides i:nth-child(4) { --n: 3; left: calc(100% - var(--pad) - 1px); }
-  .guides i:nth-child(5) { --n: 4; top: var(--pad); }
-  .guides i:nth-child(6) { --n: 5; top: var(--guide-bottom, calc(100% - var(--pad) * 2.6)); }
-}
-@media (prefers-reduced-motion: reduce) { .guides i { transition: none; } }
 /* il punto dello spazio: un tondo pieno, spesso come le aste delle lettere */
 .hc-on .sp::after {
   content: "";
@@ -252,132 +211,25 @@ sup {
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
+/* sulle parti nere i caratteri nascosti sono bianchi, in trasparenza */
+:is(.about.has-cv, .contact-text, .side.has-detail, .item.open > .row) .hc,
+:is(.about.has-cv, .contact-text, .side.has-detail, .item.open > .row) .sp::after { opacity: var(--hidden-opacity-dark); }
 /* » più grande, alto come le minuscole */
-.hc.tab { transform: scale(1.3); transform-origin: 50% 70%; }
-.hc.tab { margin: 0 .3em 0 .1em; }
-.hc.pil, .hc.eos { margin-left: .04em; }
-/* in Helvetica il ¶ scende sotto la riga di base ed è più alto delle maiuscole:
-   ridotto all'80% e rialzato, va dalla linea di base all'altezza delle maiuscole come # */
+.hc.tab { transform: scale(1.3); transform-origin: 50% 70%; margin: 0 .3em 0 .1em; }
+.hc.pil, .hc.eos, .hc.brk { margin-left: .04em; }
+/* il ¶ dell'Helvetica scende sotto la riga di base: ridotto e rialzato, va dalla base all'altezza delle maiuscole */
 .hc.pil { font-size: .8em; vertical-align: .144em; }
-/* il # di fine testo è alto come le maiuscole e accanto alle minuscole sembra più grande:
-   ridotto all'altezza delle minuscole (x-height), come in InDesign */
+/* il # di fine testo, ridotto all'altezza delle minuscole */
 .hc.eos { font-size: .72em; }
-.hc.brk { margin-left: .04em; }  /* ¬ a capo forzato */
 
-/* ============ Pannello che si apre sotto il titolo ============ */
-.panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows .55s var(--ease);
-  font-size: var(--small);
-  line-height: 1.4;
-  letter-spacing: 0;
-}
-.panel > div { overflow: hidden; min-height: 0; }
-.item.open > .panel { grid-template-rows: 1fr; }
-.panel-inner { padding: calc(var(--pad) * 1.2) 0 calc(var(--pad) * 3); }
-
-/* Immagini segnaposto nella scheda: cornici vuote con la X, come in InDesign.
-   Una grande, due affiancate (verticali), poi di nuovo grandi. */
-.ph-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: calc(var(--pad) * .8);
-  margin-top: calc(var(--pad) * 1.5);
-}
-.ph-frame { grid-column: 1 / -1; }
-.ph-frame:nth-child(2), .ph-frame:nth-child(3) { grid-column: auto; }
-.ph-frame { position: relative; }
-.ph-frame svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.ph-frame rect, .ph-frame line {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1px;
-  vector-effect: non-scaling-stroke;
-  opacity: var(--hidden-opacity-selected);
-}
-.ph-frame figcaption {
-  position: absolute; left: 0; top: 100%;
-  margin-top: .3em;
-  font-variant-numeric: tabular-nums;
-}
-.ph-frame { margin-bottom: 1.6em; }
-.ph-end { margin-top: -.6em; }
-
-/* Immagini in fila, scorrono in orizzontale (anche trascinando) */
-.strip {
-  display: flex;
-  gap: calc(var(--pad) * .8);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  cursor: grab;
-  margin-bottom: calc(var(--pad) * 1.5);
-}
-.strip::-webkit-scrollbar { display: none; }
-.strip.dragging { cursor: grabbing; scroll-snap-type: none; }
-.strip figure { flex: none; scroll-snap-align: start; }
-.strip img { display: block; height: min(64vh, 680px); width: auto; user-select: none; }
-.strip figcaption { margin-top: .4em; font-variant-numeric: tabular-nums; }
-
-.text {
-  display: grid;
-  grid-template-columns: minmax(0, 36em) minmax(0, 24em);
-  gap: calc(var(--pad) * 4);
-}
-.lead { font-size: 17px; line-height: 1.35; letter-spacing: 0; }
-.facts { display: grid; grid-template-columns: 14.5em 1fr; align-content: start; }
-/* specifiche a tabella: una riga sottile sopra ogni voce e una in fondo;
-   tra il contesto (anno, corso, docente) e i dettagli del volume uno spazio vuoto */
-.facts dt, .facts dd { padding: .3em 0; border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
-.facts { border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
-.specs .facts + .facts { margin-top: 2.4em; }
-/* categorie nella lista dei progetti: maiuscolo, lettere un po' più aperte */
-.group { text-transform: uppercase; letter-spacing: .02em; }
-/* voci della tabella nella scheda (Anno, Collaboratori…): tondo, in bold */
-.facts dt { font-weight: 400; }  /* niente grassetto: la gerarchia la fanno grandezza, maiuscolo e grigio */
-.facts dt .hc { font-weight: 400; }  /* i caratteri nascosti restano in tondo normale */
-/* una riga vuota tra la tabella delle specifiche e la descrizione */
-#detail .specs { margin-bottom: 1.4em; }
-
-.cv-view { font-size: var(--small); line-height: 1.4; animation: rise var(--dur) var(--ease-in-view) both; }
-/* C.V. a sezioni (Formazione, Esperienze, Collaborazioni): un titoletto e una tabella come nella scheda */
-/* gerarchia: titolo di sezione grande, maiuscolo e sottolineato; poi anni in bold e voci */
-.cv-head {
-  font-weight: 500;  /* Helvetica Neue Medium */
-  font-size: clamp(15px, 1.25vw, 20px);  /* maiuscolo e grassetto pesano di più: più piccolo della bio */
-  line-height: 1.1;
-  letter-spacing: .02em;
-  text-transform: uppercase;
-  margin: 2.4em 0 .7em;
-}
-.cv-head:first-child { margin-top: 0; }
-.facts.cv { grid-template-columns: 15.5em 1fr; }
-.facts.cv dt { font-variant-numeric: tabular-nums; padding-right: 1em; }
-.facts.cv { margin-bottom: 0; }
-/* nel C.V., le info tecniche (bando, codici, ISBN) sotto quello che ho fatto, in tono più leggero */
-.facts.cv .tech { display: block; opacity: .6; }
-/* a capo naturali più ordinati: niente parola sola sull'ultima riga */
-.facts dd { text-wrap: balance; }
-.intro, #detail .lead { text-wrap: pretty; }
-
-.links { display: flex; gap: 1.4em; flex-wrap: wrap; }
-
-/* link ai profili: sottolineati solo passandoci sopra */
-.links a, .back a { text-decoration: none; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.links a:hover, .back a:hover { text-decoration-line: underline; }
-/* nel footer niente sottolineato */
-footer a, footer button { text-decoration: none; }
-#toggle-lang { grid-column: 3; }
-footer .controls { display: flex; justify-content: space-between; align-items: baseline; gap: .8em; }
-#toggle-hc.off { opacity: var(--hidden-opacity); }
-footer button:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-
-.back { font-size: var(--small); margin-top: calc(var(--pad) * 3); }
+/* guide come in InDesign: margini e colonne, nello stesso grigio dei caratteri nascosti.
+   Si accendono e spengono con i caratteri nascosti: le verticali scendono dall'alto,
+   le orizzontali corrono da sinistra, una dopo l'altra, e si ritirano nello stesso verso.
+   --guide-bottom è la riga sopra il footer (la calcola main.js). */
+.guides { display: none; }
 
 /* ============ Footer ============ */
-/* footer sulla griglia della pagina: data a sinistra; lingua e modalità
-   nella colonna di C.V. e Progetti; ¶ da solo all'estrema destra.
+/* data a sinistra; lingua e modalità nella colonna del menu; ¶ all'estrema destra.
    Le colonne sono fisse: cambiando lingua le scritte non si spostano. */
 footer {
   display: grid;
@@ -388,91 +240,59 @@ footer {
   padding-top: calc(var(--pad) * 5);
   font-size: var(--small);
 }
-
-/* ============ Anteprima che segue il mouse ============ */
-.preview {
-  position: fixed; top: 0; left: 0; z-index: 10;
-  width: clamp(160px, 17vw, 260px);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity .15s;
-}
-.preview.visible { opacity: 1; }
+#toggle-lang { grid-column: 3; }
+footer .controls { display: flex; justify-content: space-between; align-items: baseline; gap: .8em; }
+footer button:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+#toggle-hc.off { opacity: var(--hidden-opacity); }
 
 /* ============ Animazioni ============ */
-.item:nth-child(2) { animation-delay: .015s; }
-.item:nth-child(3) { animation-delay: .03s; }
-.item:nth-child(4) { animation-delay: .045s; }
-.item:nth-child(5) { animation-delay: .06s; }
-.item:nth-child(6) { animation-delay: .075s; }
-.item:nth-child(7) { animation-delay: .09s; }
-.item:nth-child(n+8) { animation-delay: .1s; }
 @keyframes rise { from { opacity: 0; transform: translateY(.15em); } to { opacity: 1; transform: none; } }
 @keyframes sink { from { opacity: 1; } to { opacity: 0; } }
-/* uscendo da una sezione il contenuto sparisce come appare, al contrario */
+#view > * { animation: rise var(--dur) var(--ease-in-view) both; }
+/* nella colonna si anima solo il blocco intero: niente dissolvenze una dentro l'altra */
+#view > * :is(.item, .cv-bio) { animation: none; }
+/* uscendo da una sezione il contenuto sparisce */
 .about.out, #view .out { animation: sink var(--dur-out) var(--ease-out-view) both; }
-/* nella colonna si anima solo il blocco intero: niente dissolvenze una dentro l'altra che si sommano */
-#view > * :is(.group, .item, .intro, .cv-view) { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
 /* ============ Computer: tutto in una schermata ============ */
-/* La pagina è alta come la finestra: il footer resta sempre visibile in basso,
-   anche con la scheda di un progetto aperta. Se una colonna è più lunga,
-   scorre da sola, senza barra di scorrimento. */
+/* La pagina è alta come la finestra e il footer resta sempre visibile in basso.
+   Se una colonna è più lunga, scorre da sola. */
 @media (min-width: 701px) {
   #page { height: calc(100vh - var(--pad) * 2); min-height: 0; }
   .desk-grid { flex: 1 1 auto; min-height: 0; align-items: stretch; }
-  .desk-grid > .about, .side {
-    min-height: 0;
-    overflow-y: auto;
-    scrollbar-width: none;
-  }
-  .desk-grid > .about::-webkit-scrollbar { display: none; }
-  .side { position: static; max-height: none; }
-  .side.has-detail { min-height: 0; }
-  /* il footer arriva fino al bordo della finestra (si mangia il margine in basso):
-     il testo sta al centro tra la guida e il bordo */
+  .desk-grid > .about, .side { min-height: 0; overflow-y: auto; scrollbar-width: none; }
+  .about.has-cv .facts.cv { font-size: 16px; }
+  /* il footer arriva fino al bordo della finestra: il testo sta al centro tra la guida e il bordo */
   footer { padding-top: calc(var(--pad) * .7); padding-bottom: calc(var(--pad) * .7); margin-bottom: calc(var(--pad) * -1); }
+
+  .guides { display: block; position: fixed; inset: 0; z-index: 50; pointer-events: none; }
+  .guides i { position: absolute; background: var(--hidden); transition: transform .3s cubic-bezier(.3, .6, .3, 1) calc(var(--n) * .03s), background .3s; }
+  .guides .v { top: 0; bottom: 0; width: 1px; transform: scaleY(.0001); transform-origin: 50% 100%; }
+  .guides .h { left: 0; right: 0; height: 1px; transform: scaleX(.0001); transform-origin: 100% 50%; }
+  .hc-on .guides .v { transform: scaleY(1); transform-origin: 50% 0; }
+  .hc-on .guides .h { transform: scaleX(1); transform-origin: 0 50%; }
+  .guides i:nth-child(1) { --n: 0; left: var(--pad); }
+  .guides i:nth-child(2) { --n: 1; left: calc(50% - var(--pad)); }
+  .guides i:nth-child(3) { --n: 2; left: calc(50% + var(--pad)); }
+  .guides i:nth-child(4) { --n: 3; left: calc(100% - var(--pad) - 1px); }
+  .guides i:nth-child(5) { --n: 4; top: var(--pad); }
+  .guides i:nth-child(6) { --n: 5; top: var(--guide-bottom, calc(100% - var(--pad) * 2.6)); }
 }
 
 /* ============ Telefono ============ */
 @media (max-width: 700px) {
-  /* su telefono le tabelle stringono la colonna delle voci; nel C.V. anni e voci vanno uno sotto l'altro */
+  .desk-grid { grid-template-columns: 1fr; gap: calc(var(--pad) * 3); }
+  .desk-grid .crumbs, .desk > .item { font-size: var(--size); }
+  /* tabelle più strette; nel C.V. anni e voci vanno uno sotto l'altro */
   .facts { grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr); }
   .facts.cv { grid-template-columns: minmax(0, 1fr); }
   .about.has-cv .facts.cv dt { padding-bottom: .1em; }
   .about.has-cv .facts.cv dd { padding-top: 0; padding-bottom: .8em; }
-  .desk-grid { grid-template-columns: 1fr; gap: calc(var(--pad) * 3); }
-  .side { position: static; max-height: none; overflow: visible; }
-  .side.has-detail { min-height: 0; }
-  .desk-grid .crumbs, .desk > .item, .contact-list .item { font-size: var(--size); }
-  .text { grid-template-columns: 1fr; gap: calc(var(--pad) * 1.5); }
-  .strip img { height: 50vh; }
   .preview { display: none; }
   footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   footer > span:first-child { grid-column: 1 / -1; }
   #toggle-lang { grid-column: 1; }
 }
-
-/* Contatti: un breve testo grande come la bio; i link sono sottolineati */
-.contact-text { font-size: var(--intro-size); line-height: 1.1; letter-spacing: 0; text-wrap: pretty; }  /* come la bio */
-.contact-text p { margin: 0; }
-.contact-text p + p { margin-top: 1.1em; }
-.contact-text .sp { white-space: pre-wrap; }
-.contact-text .contact-link { text-decoration: none; text-decoration-thickness: .06em; text-underline-offset: .12em; }
-.contact-text .contact-link:hover { text-decoration: underline; }
-/* Contatti: in alto resta il nome, il testo sta in un blocco nero in fondo alla colonna */
-.about.has-contact { display: flex; flex-direction: column; }
-.about.has-contact > div:last-child { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-end; }
-.contact-text { background: var(--fg); color: var(--bg); padding: calc(var(--pad) * 1.2); --hidden: var(--bg); }
-.contact-text ::selection { background: var(--bg); color: var(--fg); }
-
-/* computer: testi del C.V. un po' più grandi del footer */
-@media (min-width: 701px) {
-  .about.has-cv .facts.cv { font-size: 16px; }
-}
-
-/* bio dentro il C.V., prima della tabella */
-.cv-view .intro.cv-bio { margin-bottom: calc(var(--pad) * 2.5); animation: none; }

@@ -1,15 +1,15 @@
-/* Martina Passantino — il sito si apre con un elenco di cartelle.
-   - Pagina iniziale: le cartelle scritte come in un elenco di file (C.V./, Riviste/, …)
-     una per tipologia, vedi FOLDERS in projects.js
-   - Clic su una cartella: si apre e mostra i suoi progetti in lista
-   - Clic su un progetto: immagini e testo si aprono sotto il titolo
-   I "caratteri nascosti" (· spazio, ¶ fine paragrafo, » tabulazione, # fine storia)
-   sono disegnati come in InDesign e si accendono/spengono dal footer.
-   Dal footer si cambiano anche la lingua (italiano / inglese) e la modalità chiara / scura. */
+/* Martina Passantino — una sola pagina a due colonne.
+   - A sinistra il nome; sotto, il contenuto della voce scelta nel menu (C.V., Progetti, Contatti).
+   - A destra il menu; aprendo un progetto, al suo posto compare la scheda.
+   - I "caratteri nascosti" (· spazio, ¶ fine paragrafo, » tabulazione, ¬ a capo forzato,
+     # fine storia) e le guide sono disegnati come in InDesign e si accendono dal footer.
+   - Dal footer si cambiano anche la lingua (italiano / inglese) e la modalità chiara / scura.
+   I testi e i progetti stanno in projects.js. */
 
 const page = document.getElementById("page");
 const pad2 = (n) => String(n).padStart(2, "0");
-const slugify = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const stored = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 
 /* ---------- Caratteri nascosti ---------- */
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -18,20 +18,22 @@ const PIL = '<span class="hc pil" aria-hidden="true">¶</span>';
 const TAB = '<span class="hc tab" aria-hidden="true">»</span>';
 const EOS = '<span class="hc eos" aria-hidden="true">#</span>';
 // a capo forzato dentro un paragrafo (InDesign: ¬)
-const BRK = '<span class="hc brk" aria-hidden="true">¬</span><br>';
+const NOT = '<span class="hc brk" aria-hidden="true">¬</span>';
+const BRK = NOT + "<br>";
 // più righe con a capo forzato: l'ultima parola di ogni riga resta attaccata al suo ¬
 const linesBRK = (arr) => arr.map((l, i) => {
   const s = String(l);
   if (i === arr.length - 1) return h(s);
   const k = s.lastIndexOf(" ");
-  return k < 0 ? `<span class="nobr">${h(s)}${BRK.replace("<br>", "")}</span><br>`
-               : `${h(s.slice(0, k))} <span class="nobr">${h(s.slice(k + 1))}${BRK.replace("<br>", "")}</span><br>`;
+  return `${k < 0 ? "" : h(s.slice(0, k)) + " "}<span class="nobr">${h(s.slice(k + 1))}${NOT}</span><br>`;
 }).join("");
+// un valore può essere un testo o un elenco di righe
+const asLines = (v) => linesBRK(Array.isArray(v) ? v : [v]);
 
 /* ---------- Lingua (italiano / inglese) ---------- */
 const STR = {
-  it: { updated: "Ultimo aggiornamento:", hcHide: "Nascondi caratteri nascosti", hcShow: "Mostra caratteri nascosti",
-        back: "Tutte le cartelle", soon: "In arrivo", client: "Committente", category: "Categoria", year: "Anno", role: "Ruolo", format: "Formato",
+  it: { hcHide: "Nascondi caratteri nascosti", hcShow: "Mostra caratteri nascosti",
+        client: "Committente", year: "Anno", role: "Ruolo", format: "Formato",
         course: "Materia", teacher: "Docente", supervisor: "Relatore", cosupervisor: "Correlatore", collaborators: "Collaboratori", collaborator: "Collaboratore", collaboratorF: "Collaboratrice", coordinator: "Coordinatore di corso", editor: "Coordinatore editoriale", artDirection: "Art direction", visualCuration: "Curatela visiva", cover: "Copertina", isbn: "ISBN",
         cvEdu: "Formazione", cvWork: "Esperienze lavorative", cvWorkshop: "Mostre, talk e workshop", cvCollab: "Collaborazioni",
         typesetting: "Composizione tipografica", interior: "Allestimento interno", pages: "Pagine", binding: "Rilegatura", printed: "Terminato di stampare",
@@ -41,8 +43,8 @@ const STR = {
         phDescId: "Testo di presentazione del progetto. In poche righe racconta il tema e il committente, poi le scelte che danno forma all’identità: il marchio, i caratteri, i colori e le applicazioni. Segue la sequenza delle immagini.",
         phImg: "Immagine",
         projects: "Progetti", other: "Altro", lang: "English", dark: "Modalità scura", light: "Modalità chiara" },
-  en: { updated: "Last updated:", hcHide: "Hide hidden characters", hcShow: "Show hidden characters",
-        back: "All folders", soon: "Coming soon", client: "Client", category: "Category", year: "Year", role: "Role", format: "Format",
+  en: { hcHide: "Hide hidden characters", hcShow: "Show hidden characters",
+        client: "Client", year: "Year", role: "Role", format: "Format",
         course: "Course", teacher: "Lecturer", supervisor: "Supervisor", cosupervisor: "Co-supervisor", collaborators: "Collaborators", collaborator: "Collaborator", collaboratorF: "Collaborator", coordinator: "Course coordinator", editor: "Editorial coordinator", artDirection: "Art direction", visualCuration: "Visual curation", cover: "Cover", isbn: "ISBN",
         cvEdu: "Education", cvWork: "Work experience", cvWorkshop: "Exhibitions, Talks & Workshops", cvCollab: "Collaborations",
         typesetting: "Typesetting", interior: "Interior", pages: "Pages", binding: "Binding", printed: "Printed",
@@ -53,18 +55,16 @@ const STR = {
         phImg: "Image",
         projects: "Projects", other: "Other", lang: "Italiano", dark: "Dark mode", light: "Light mode" },
 };
-let lang = "it";
-try { if (localStorage.getItem("lang") === "en") lang = "en"; } catch (e) {}
+let lang = stored("lang") === "en" ? "en" : "it";
 // un testo { it, en } diventa quello della lingua scelta; un testo semplice resta com'è
 const t = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v[lang] ?? v.it : v);
 const S = (k) => STR[lang][k];
 
-/* ---------- Le cartelle ---------- */
+/* ---------- Il menu: C.V., Progetti, Contatti ---------- */
 // tipologie del progetto (una o più) e ordine per anno, dal più recente; senza anno va in fondo
 const types = (p) => [].concat(p.type || []);
 const byYear = (list) => [...list].sort((a, b) => (b.year || 0) - (a.year || 0));
-// In home ci sono solo due cartelle: "C.V." e "Progetti".
-// Dentro "Progetti" i lavori sono divisi per categoria (vedi FOLDERS in projects.js).
+// dentro "Progetti" i lavori sono divisi per categoria (vedi FOLDERS in projects.js)
 const known = new Set(FOLDERS.map((f) => f.type));
 const groups = [
   ...FOLDERS.map((f) => ({ name: f.name, type: f.type, items: byYear(PROJECTS.filter((p) => types(p).includes(f.type))) })),
@@ -75,19 +75,20 @@ const folders = [
   { id: "progetti", name: { it: STR.it.projects, en: STR.en.projects }, groups },
   { id: "contatti", name: { it: "Contatti", en: "Contact" }, contact: true },
 ];
-// vecchi indirizzi delle cartelle per categoria: portano a "Progetti"
+// l'indirizzo (#cartella/progetto); i vecchi indirizzi delle categorie portano a "Progetti"
 const OLD = ["editorial-design", "visual-identity", "altro"];
-
+const parseHash = () => {
+  const [fid, pid] = location.hash.slice(1).split("/");
+  return [OLD.includes(fid) ? "progetti" : fid, pid];
+};
 
 /* ---------- Contenuti ---------- */
-// una voce del C.V. può avere più righe: un elenco diventa righe con a capo forzato
-const cvLines = (x) => linesBRK((Array.isArray(x) ? x : [x]).map((l) => t(l)));
 const cvBody = () => `
   <div class="text">
     <div>
       ${SITE.cv.map((sec) => `
         <h3 class="cv-head"><span class="t">${h(S(sec.section))}</span>${PIL}</h3>
-        <dl class="facts cv">${sec.items.map(([y, x, tech, kind]) => `<dt>${h(t(y))}${TAB}${kind ? `<span class="tech">${h(t(kind))}${PIL}</span>` : ""}</dt><dd>${cvLines(t(x))}${PIL}${tech ? `<span class="tech">${cvLines(t(tech))}${PIL}</span>` : ""}</dd>`).join("")}</dl>`).join("")}
+        <dl class="facts cv">${sec.items.map(([y, x, tech, kind]) => `<dt>${h(t(y))}${TAB}${kind ? `<span class="tech">${h(t(kind))}${PIL}</span>` : ""}</dt><dd>${asLines(t(x))}${PIL}${tech ? `<span class="tech">${asLines(t(tech))}${PIL}</span>` : ""}</dd>`).join("")}</dl>`).join("")}
     </div>
   </div>`;
 
@@ -109,12 +110,10 @@ const contactBody = () => {
   </div>`;
 };
 
-// I campi vuoti non vengono mostrati; se non c'è ancora niente, appare "In arrivo"
-// Scheda del progetto, mostrata nella colonna di destra.
-// I campi vuoti non vengono mostrati; senza descrizione appare "In arrivo".
+// Scheda del progetto, nella colonna di destra. I campi vuoti non vengono mostrati.
 // Finché un progetto non ha testi e immagini, la scheda mostra dei segnaposto
-// (committente, ruolo, formato, descrizione e cornici vuote come in InDesign).
-// Appena in projects.js si scrivono i dati veri, i segnaposto spariscono.
+// (specifiche del libro, descrizione e cornici vuote come in InDesign):
+// appena in projects.js si scrivono i dati veri, i segnaposto spariscono.
 const PH_RATIOS = ["3/2", "2/3", "2/3", "4/3", "3/2"];
 const phFrame = (ratio, n, tot) => `
   <figure class="ph-frame" style="aspect-ratio:${ratio}">
@@ -124,11 +123,10 @@ const phFrame = (ratio, n, tot) => `
     <figcaption>${h(S("phImg"))} ${pad2(n)}/${pad2(tot)}</figcaption>
   </figure>`;
 
-// group = la categoria da cui si apre il progetto: aperto da "Identità visiva"
-// non mostra le specifiche del libro (composizione, formato, pagine…)
+// group = la categoria da cui si apre il progetto: da "Identità visiva" e "Comunicazione visiva"
+// la scheda non mostra le specifiche del libro (composizione, formato, pagine…)
 const projectBody = (p, group = "") => {
   const identity = group === "Visual identity";
-  // poster e grafiche: niente specifiche da libro (pagine, rilegatura…)
   const flat = identity || group === "Visual communication";
   const images = p.images || [];
   // specifiche dal generale al particolare, in due tabelle separate:
@@ -162,11 +160,9 @@ const projectBody = (p, group = "") => {
     [S("printed"), t(p.printed)],
     [S("isbn"), t(p.isbn)],
   ].filter(([, v]) => v);
-  // un valore può avere più righe (es. due carte): un elenco diventa righe con a capo forzato
-  const val = (v) => linesBRK(Array.isArray(v) ? v : [v]);
-  const table = (rows) => `<dl class="facts">${rows.map(([k, v]) => k === null
-    ? `<dt></dt><dd>${val(v)}${PIL}</dd>`
-    : `<dt>${h(k)}${TAB}</dt><dd>${val(v)}${PIL}</dd>`).join("")}</dl>`;
+  // un valore può avere più righe (es. due carte): ognuna va a capo con ¬
+  const table = (rows) => `<dl class="facts">${rows.map(([k, v]) =>
+    `<dt>${k === null ? "" : h(k) + TAB}</dt><dd>${asLines(v)}${PIL}</dd>`).join("")}</dl>`;
   const tot = PH_RATIOS.length;
   return `
   <div class="text">
@@ -183,7 +179,7 @@ const projectBody = (p, group = "") => {
   </div>` : `<div class="ph-grid">${PH_RATIOS.map((r, i) => phFrame(r, i + 1, tot)).join("")}</div><p class="ph-end">${EOS}</p>`}`;
 };
 
-const row = (f, p, last, uid = p.slug, type = "") => `
+const row = (f, p, last, uid, type) => `
   <li class="item" id="${uid}" data-slug="${p.slug}" data-type="${esc(type || "")}">
     <a href="#${f.id}/${uid}" class="row">${h(type === "Editorial design" && p.editorialTitle || p.title)}${last ? EOS : PIL}</a>
   </li>`;
@@ -199,32 +195,24 @@ const footer = () => `
   </footer>
   <img class="preview" id="preview" alt="">`;
 
-/* ---------- La pagina (una sola) ----------
-   A sinistra il nome e, sotto, la descrizione; a destra "C.V." e "Progetti".
-   Cliccando una cartella il suo contenuto compare a sinistra, al posto della
-   descrizione (non si cambia pagina). Ricliccandola, o cliccando il nome,
-   torna la descrizione. Cliccando un progetto, la sua scheda (anno, categoria,
-   descrizione, immagini) compare nella colonna di destra, sotto C.V. e Progetti. */
-// la descrizione: ogni "\n\n" nel testo è un nuovo paragrafo (che finisce con ¶);
+/* ---------- La pagina ----------
+   Cliccando una voce del menu il suo contenuto compare a sinistra, sotto il nome
+   (non si cambia pagina); ricliccandola, o cliccando il nome, si richiude.
+   Cliccando un progetto, la sua scheda prende il posto del menu, a destra. */
+// la bio, in apertura del C.V.: solo l'ultimo paragrafo della descrizione in projects.js;
 // l'ultima parola resta attaccata al ¶ finale, così non va a capo da sola
-// la bio sta dentro il C.V., prima della tabella (solo il secondo paragrafo); la home mostra solo il nome
-const BIO_IN_CV = true;
-const introHTML = (inCv = false) => {
-  if (BIO_IN_CV && !inCv) return "";
-  let txt = t(SITE.intro);
+const bioHTML = () => {
+  const txt = t(SITE.intro);
   if (!txt) return "";
-  if (inCv) txt = txt.split(/\n\s*\n/).pop();
-  return `<div class="intro${inCv ? " cv-bio" : ""}">${txt.split(/\n\s*\n/).map((para) => {
-    const words = para.trim().split(" ");
-    const last = words.pop();
-    return `<p>${h(words.join(" "))} <span class="nobr">${h(last)}${PIL}</span></p>`;
-  }).join("")}</div>`;
+  const words = txt.split(/\n\s*\n/).pop().trim().split(" ");
+  const last = words.pop();
+  return `<div class="intro cv-bio"><p>${h(words.join(" "))} <span class="nobr">${h(last)}${PIL}</span></p></div>`;
 };
 const viewHTML = (fid) => {
   const f = folders.find((x) => x.id === fid);
-  if (!f) return introHTML();
+  if (!f) return "";
   if (f.contact) return `<div class="cv-view">${contactBody()}</div>`;
-  return f.cv ? `<div class="cv-view">${BIO_IN_CV ? introHTML(true) : ""}${cvBody()}</div>` : `<div class="projects">${projectList(f)}</div>`;
+  return f.cv ? `<div class="cv-view">${bioHTML()}${cvBody()}</div>` : `<div class="projects">${projectList(f)}</div>`;
 };
 
 let shown;   // la cartella mostrata ora a sinistra
@@ -263,8 +251,7 @@ function projectList(f) {
 }
 
 function render() {
-  let [fid, pid] = location.hash.slice(1).split("/");
-  if (OLD.includes(fid)) fid = "progetti";
+  const [fid, pid] = parseHash();
   document.documentElement.lang = lang;
   renderDesk();
   setHC(hcOn);
@@ -338,11 +325,9 @@ page.addEventListener("click", (e) => {
   if (e.target.closest("#toggle-theme")) setTheme(theme === "dark" ? "light" : "dark", true);
   if (e.target.closest("#toggle-lang")) {
     lang = lang === "it" ? "en" : "it";
-    try { localStorage.setItem("lang", lang); } catch (e) {}
+    store("lang", lang);
     const y = window.scrollY;
-    const [f0, p0] = [openFolder, openProject];
     render();
-    setOpen(f0, p0, false);
     window.scrollTo(0, y);
   }
 });
@@ -380,8 +365,7 @@ page.addEventListener("pointerdown", (e) => {
 });
 
 /* ---------- Caratteri nascosti on/off (la scelta resta salvata) ---------- */
-let hcOn = true;
-try { hcOn = localStorage.getItem("hc") !== "0"; } catch (e) {}
+let hcOn = stored("hc") !== "0";
 function setHC(on) {
   hcOn = on;
   document.body.classList.toggle("hc-on", on);
@@ -394,7 +378,7 @@ function setHC(on) {
     btn.setAttribute("aria-label", S(on ? "hcHide" : "hcShow"));
     btn.title = S(on ? "hcHide" : "hcShow");
   }
-  try { localStorage.setItem("hc", on ? "1" : "0"); } catch (e) {}
+  store("hc", on ? "1" : "0");
 }
 
 /* ---------- Modalità chiara / scura (la scelta resta salvata) ---------- */
@@ -405,19 +389,16 @@ function setTheme(next, save) {
   document.documentElement.dataset.theme = next;
   const btn = document.getElementById("toggle-theme");
   if (btn) btn.innerHTML = h(S(next === "dark" ? "light" : "dark"));
-  if (save) try { localStorage.setItem("theme", next); } catch (e) {}
+  if (save) store("theme", next);
 }
 
-window.addEventListener("hashchange", () => {
-  let [fid, pid] = location.hash.slice(1).split("/");
-  if (OLD.includes(fid)) fid = "progetti";
-  setOpen(fid, pid, true);
-});
+window.addEventListener("hashchange", () => setOpen(...parseHash(), true));
 render();
 
-// guide di InDesign: quattro verticali (margini e canale tra le colonne) e due orizzontali
+/* ---------- Guide di InDesign ----------
+   quattro verticali (margini e canale tra le colonne) e due orizzontali (margine in alto
+   e riga sopra il footer) */
 document.body.insertAdjacentHTML("beforeend", `<div class="guides" aria-hidden="true">${'<i class="v"></i>'.repeat(4)}${'<i class="h"></i>'.repeat(2)}</div>`);
-// guide di InDesign: la riga orizzontale in basso sta sopra il footer
 const placeGuides = () => {
   const f = document.querySelector("footer");
   if (f) document.body.style.setProperty("--guide-bottom", `${Math.round(f.getBoundingClientRect().top)}px`);

@@ -5,11 +5,10 @@
   Per ogni progetto basta il titolo: gli altri campi si possono
   aggiungere quando sono pronti (quelli vuoti non vengono mostrati).
   - slug:        nome breve senza spazi (usato nell'indirizzo della pagina)
-  - type:        tipologia (Libro, Rivista…): serve per le cartelle, vedi FOLDERS
-  - year, client, role, format, description: testi del progetto
+  - type:        categoria (vedi FOLDERS più sotto)
   - images:      percorsi delle immagini dentro /images/progetti/
                  (la prima è usata anche come anteprima)
-  L'ordine nella lista è l'ordine sul sito.
+  Gli altri campi della scheda sono elencati sopra PROJECTS.
   ============================================================
 */
 
@@ -20,8 +19,7 @@
 */
 const SITE = {
   name: "Martina Passantino",
-  owner: "Martina Passantino",
-  // La breve descrizione sotto il nome, nella pagina iniziale (\n\n = nuovo paragrafo)
+  // Descrizione (\n\n = nuovo paragrafo): nel C.V. si vede l'ultimo paragrafo, come bio
   intro: {
     it: "Graphic ed editorial designer con sede a Palermo, vive e svolge attualmente la propria attività a Catania (CT). Laureata con Lode in Graphic Design presso l’Accademia di Belle Arti di Palermo, continua i suoi studi frequentando il biennio specialistico in Design per l’Editoria.\n\nCon un forte interesse verso l’editoria, la tipografia e la rilegatoria, orienta la propria ricerca progettuale sull’esplorazione della progettazione editoriale come un’esperienza sensoriale e visiva.",
     en: "Graphic and editorial designer based in Palermo, currently living and working in Catania (CT). After graduating with honours in Graphic Design from the Accademia di Belle Arti di Palermo, she is continuing her studies with a master’s degree in Design for Publishing.\n\nWith a strong interest in publishing, typography and bookbinding, her design research explores editorial design as a sensory and visual experience.",
@@ -31,12 +29,7 @@ const SITE = {
   behance: "https://www.behance.net/MartinaPassantino",
   linkedin: "https://www.linkedin.com/in/martina-passantino-15b86b233/",
   copyright: "© 2026 Martina Passantino",   // nel footer, prima colonna
-  // Testo della cartella "C.V." (DA SCRIVERE: per ora è un esempio)
-  // Il curriculum (cv) è diviso in sezioni: ogni voce è [anni, righe]
-  bio: {
-    it: "Martina Passantino è una graphic designer specializzata in progettazione editoriale.",
-    en: "Martina Passantino is a graphic designer specialising in editorial design.",
-  },
+  // Il curriculum è diviso in sezioni: ogni voce è [anni, voce, righe in grigio sotto, tipo sotto gli anni]
   cv: [
     { section: "cvEdu", items: [
       [{ it: "2025 – oggi", en: "2025 – present" }, "Accademia di Belle Arti di Catania",
@@ -92,10 +85,10 @@ const SITE = {
 };
 
 /*
-  LE CARTELLE della pagina iniziale (la prima è sempre "C.V.").
-  Ogni progetto finisce nella cartella della sua "type".
-  Un progetto può stare in più cartelle: type: ["Editorial design", "Visual identity"]
-  Dentro ogni cartella i progetti sono in ordine di anno, dal più recente.
+  LE CATEGORIE dentro "Progetti", in quest'ordine.
+  Ogni progetto finisce nella categoria della sua "type".
+  Un progetto può stare in più categorie: type: ["Editorial design", "Visual identity"]
+  Dentro ogni categoria i progetti sono in ordine di anno, dal più recente.
 */
 const FOLDERS = [
   { type: "Editorial design", id: "editorial-design", name: { it: "Progettazione editoriale", en: "Editorial design" } },
@@ -106,14 +99,15 @@ const FOLDERS = [
 /*
   SPECIFICHE DELLA SCHEDA (dal generale al particolare; quelle vuote non si vedono):
   - year            Anno
-  - course          Materia (solo progetti universitari)          DA CAMBIARE
-  - teacher         Docente (per la tesi: Relatore)               DA CAMBIARE
+  - client          Committente
+  - course          Materia (solo progetti universitari)
+  - teacher         Docente (per la tesi: Relatore)
   - cosupervisor    Correlatore (solo tesi)
   - role            Ruolo nel progetto (più voci: ["…", "…"], una per riga)
   - coordinator     Coordinatore di corso
   - editor          Coordinatore editoriale
   - artDirection    Art direction (solo aperto da Identità visiva)
-  - visualCuration  Curatela visiva (solo aperto da Progettazione editoriale)
+  - visualCuration  Curatela visiva (aperto dalle altre categorie)
   - thesis: true    progetto di tesi triennale (al posto della materia)
   - collaborators   Collaboratori (con un solo nome diventa "Collaboratore";
                     aggiungi collaboratorFemale: true per "Collaboratrice")
@@ -127,7 +121,8 @@ const FOLDERS = [
   - printed         Terminato di stampare (es. "febbraio 2025")
   - isbn            ISBN
   Finché typesetting, interior, format, pages e binding non sono scritti,
-  la scheda mostra dei segnaposto.
+  la scheda di Progettazione editoriale mostra dei segnaposto.
+  editorialTitle    titolo diverso, solo nella lista di Progettazione editoriale
 */
 const PROJECTS = [
   // 2026
