@@ -180,7 +180,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 /* progetto aperto: selezionato, testo bianco su rettangolo nero, finché resta aperto */
 .item.open > .row {
-  background: var(--fg);
+  /* il nero parte un po' più in basso, così non tocca la sottolineatura della riga sopra */
+  background: linear-gradient(var(--fg), var(--fg)) left bottom / 100% calc(100% - .07em) no-repeat;
   color: var(--bg);
   text-decoration: none;
   -webkit-box-decoration-break: clone;
