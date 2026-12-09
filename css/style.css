@@ -432,7 +432,7 @@ footer {
   .desk-grid > .about::-webkit-scrollbar { display: none; }
   .side { position: static; max-height: none; }
   .side.has-detail { min-height: 0; }
-  footer { padding-top: calc(var(--pad) * .8); }
+  footer { padding-top: calc(var(--pad) * .4); }
 }
 
 /* ============ Telefono ============ */
