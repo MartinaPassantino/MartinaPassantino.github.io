@@ -105,7 +105,7 @@ const contactBody = () => {
   <div class="text">
     <div class="contact-text">
       ${SITE.email ? `<p>${h(T[0])}${a(`mailto:${SITE.email}`, SITE.email)}${socials.length ? PIL : EOS}</p>` : ""}
-      ${socials.length ? `<p>${h(T[1])}${BRK}${list}.${EOS}</p>` : ""}
+      ${socials.length ? `<p>${h(T[1])}${BRK}${list}${EOS}</p>` : ""}
     </div>
   </div>`;
 };
