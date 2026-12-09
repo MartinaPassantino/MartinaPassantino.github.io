@@ -33,7 +33,7 @@ const STR = {
   it: { updated: "Ultimo aggiornamento:", hcHide: "Nascondi caratteri nascosti", hcShow: "Mostra caratteri nascosti",
         back: "Tutte le cartelle", soon: "In arrivo", client: "Committente", category: "Categoria", year: "Anno", role: "Ruolo", format: "Formato",
         course: "Materia", teacher: "Docente", supervisor: "Relatore", cosupervisor: "Correlatore", collaborators: "Collaboratori", collaborator: "Collaboratore", collaboratorF: "Collaboratrice", coordinator: "Coordinatore di corso", editor: "Coordinatore editoriale", artDirection: "Art direction", visualCuration: "Curatela visiva", cover: "Copertina", isbn: "ISBN",
-        cvEdu: "Formazione", cvWork: "Esperienze lavorative", cvWorkshop: "Exhibitions, Talks & Workshops", cvCollab: "Collaborazioni",
+        cvEdu: "Formazione", cvWork: "Esperienze lavorative", cvWorkshop: "Mostre, talk e workshop", cvCollab: "Collaborazioni",
         typesetting: "Composizione tipografica", interior: "Allestimento interno", pages: "Pagine", binding: "Rilegatura", printed: "Terminato di stampare",
         thesisCourse: "Tesi di laurea triennale",
         phTypesetting: "Carattere, corpo e interlinea", phInterior: "Carta, grammatura e stampa", phFormat: "17x24 cm", phPages: "160", phBinding: "Brossura cucita",
