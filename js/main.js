@@ -415,6 +415,8 @@ window.addEventListener("hashchange", () => {
 });
 render();
 
+// guide di InDesign: quattro verticali (margini e canale tra le colonne) e due orizzontali
+document.body.insertAdjacentHTML("beforeend", `<div class="guides" aria-hidden="true">${'<i class="v"></i>'.repeat(4)}${'<i class="h"></i>'.repeat(2)}</div>`);
 // guide di InDesign: la riga orizzontale in basso sta sopra il footer
 const placeGuides = () => {
   const f = document.querySelector("footer");

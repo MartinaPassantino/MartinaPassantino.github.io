@@ -218,24 +218,29 @@ sup {
 .hc { display: none; letter-spacing: 0; color: var(--hidden); }
 .hc-on .hc { display: inline-block; }
 /* guide come in InDesign: margini e colonne, sottili, nello stesso grigio dei caratteri nascosti.
-   Si accendono e spengono insieme ai caratteri nascosti. --guide-bottom è la riga sopra il footer (la calcola main.js). */
+   Si accendono e spengono insieme ai caratteri nascosti, con un'animazione di costruzione:
+   le verticali scendono dall'alto, le orizzontali corrono da sinistra, una dopo l'altra;
+   allo spegnimento si ritirano nello stesso verso. --guide-bottom è la riga sopra il footer (la calcola main.js). */
+.guides { display: none; }
 @media (min-width: 701px) {
-  .hc-on::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    pointer-events: none;
-    --g: linear-gradient(var(--hidden), var(--hidden));
-    background:
-      var(--g) var(--pad) 0 / 1px 100% no-repeat,
-      var(--g) calc(50% - var(--pad)) 0 / 1px 100% no-repeat,
-      var(--g) calc(50% + var(--pad)) 0 / 1px 100% no-repeat,
-      var(--g) calc(100% - var(--pad)) 0 / 1px 100% no-repeat,
-      var(--g) 0 var(--pad) / 100% 1px no-repeat,
-      var(--g) 0 var(--guide-bottom, calc(100% - var(--pad) * 2.6)) / 100% 1px no-repeat;
+  .guides { display: block; position: fixed; inset: 0; z-index: 50; pointer-events: none; }
+  .guides i {
+    position: absolute; background: var(--hidden);
+    --guide-dur: .45s;
+    transition: transform var(--guide-dur) cubic-bezier(.6, 0, .2, 1) calc(var(--n) * .05s), background .3s;
   }
+  .guides .v { top: 0; bottom: 0; width: 1px; transform: scaleY(0.0001); transform-origin: 50% 100%; }
+  .guides .h { left: 0; right: 0; height: 1px; transform: scaleX(0.0001); transform-origin: 100% 50%; }
+  .hc-on .guides .v { transform: scaleY(1); transform-origin: 50% 0; }
+  .hc-on .guides .h { transform: scaleX(1); transform-origin: 0 50%; }
+  .guides i:nth-child(1) { --n: 0; left: var(--pad); }
+  .guides i:nth-child(2) { --n: 1; left: calc(50% - var(--pad)); }
+  .guides i:nth-child(3) { --n: 2; left: calc(50% + var(--pad)); }
+  .guides i:nth-child(4) { --n: 3; left: calc(100% - var(--pad) - 1px); }
+  .guides i:nth-child(5) { --n: 4; top: var(--pad); }
+  .guides i:nth-child(6) { --n: 5; top: var(--guide-bottom, calc(100% - var(--pad) * 2.6)); }
 }
+@media (prefers-reduced-motion: reduce) { .guides i { transition: none; } }
 /* il punto dello spazio: un tondo pieno, spesso come le aste delle lettere */
 .hc-on .sp::after {
   content: "";
