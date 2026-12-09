@@ -7,7 +7,7 @@
   --hidden-opacity: .25;  /* trasparenza del ¶ nel footer quando i caratteri nascosti sono spenti */
   --hidden-opacity-selected: .5;  /* trasparenza delle cornici segnaposto delle immagini */
   --hidden-opacity-dark: .5;  /* caratteri nascosti sulle parti nere: bianchi, con questa trasparenza */
-  --font: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --size: clamp(32px, 5.8vw, 92px);  /* grandezza della lista */
   --intro-size: clamp(20px, 2.1vw, 34px);  /* grandezza della descrizione */
   --project-size: clamp(25px, 2.85vw, 46px);  /* titoli dei progetti dentro "Progetti" */
@@ -159,6 +159,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* dentro "Progetti": il nome della categoria, in piccolo */
 .group {
   font-size: clamp(15px, 1.25vw, 20px);  /* come i titoli delle sezioni del C.V. */
+  font-weight: 500;  /* Helvetica Neue Medium */
   margin: calc(var(--pad) * 2.5) 0 .5em;
   animation: rise .6s var(--ease) both;
 }
@@ -313,7 +314,7 @@ sup {
 /* C.V. a sezioni (Formazione, Esperienze, Collaborazioni): un titoletto e una tabella come nella scheda */
 /* gerarchia: titolo di sezione grande, maiuscolo e sottolineato; poi anni in bold e voci */
 .cv-head {
-  font-weight: 400;
+  font-weight: 500;  /* Helvetica Neue Medium */
   font-size: clamp(15px, 1.25vw, 20px);  /* maiuscolo e grassetto pesano di più: più piccolo della bio */
   line-height: 1.1;
   letter-spacing: .02em;
