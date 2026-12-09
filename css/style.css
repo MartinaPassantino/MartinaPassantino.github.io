@@ -159,7 +159,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* dentro "Progetti": il nome della categoria, in piccolo */
 .group {
   font-size: clamp(15px, 1.25vw, 20px);  /* come i titoli delle sezioni del C.V. */
-  font-weight: 700;  /* Progettazione editoriale / Identità visiva in grassetto */
   margin: calc(var(--pad) * 2.5) 0 .5em;
   animation: rise .6s var(--ease) both;
 }
@@ -305,7 +304,7 @@ sup {
 /* categorie nella lista dei progetti: maiuscolo, lettere un po' più aperte */
 .group { text-transform: uppercase; letter-spacing: .02em; }
 /* voci della tabella nella scheda (Anno, Collaboratori…): tondo, in bold */
-.facts dt { font-weight: 700; }
+.facts dt { font-weight: 400; }  /* niente grassetto: la gerarchia la fanno grandezza, maiuscolo e grigio */
 .facts dt .hc { font-weight: 400; }  /* i caratteri nascosti restano in tondo normale */
 /* una riga vuota tra la tabella delle specifiche e la descrizione */
 #detail .specs { margin-bottom: 1.4em; }
@@ -314,7 +313,7 @@ sup {
 /* C.V. a sezioni (Formazione, Esperienze, Collaborazioni): un titoletto e una tabella come nella scheda */
 /* gerarchia: titolo di sezione grande, maiuscolo e sottolineato; poi anni in bold e voci */
 .cv-head {
-  font-weight: 700;  /* titoli delle sezioni del C.V. in grassetto */
+  font-weight: 400;
   font-size: clamp(15px, 1.25vw, 20px);  /* maiuscolo e grassetto pesano di più: più piccolo della bio */
   line-height: 1.1;
   letter-spacing: .02em;
