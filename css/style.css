@@ -159,6 +159,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* dentro "Progetti": il nome della categoria, in piccolo */
 .group {
   font-size: var(--small);
+  font-weight: 700;  /* Progettazione editoriale / Identità visiva in grassetto */
   margin: calc(var(--pad) * 2.5) 0 .5em;
   animation: rise .6s var(--ease) both;
 }
@@ -313,7 +314,7 @@ sup {
 /* C.V. a sezioni (Formazione, Esperienze, Collaborazioni): un titoletto e una tabella come nella scheda */
 /* gerarchia: titolo di sezione grande, maiuscolo e sottolineato; poi anni in bold e voci */
 .cv-head {
-  font-weight: 400;
+  font-weight: 700;  /* titoli delle sezioni del C.V. in grassetto */
   font-size: clamp(18px, 1.6vw, 26px);
   line-height: 1.1;
   letter-spacing: .02em;
