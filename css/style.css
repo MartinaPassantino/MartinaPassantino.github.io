@@ -321,8 +321,6 @@ sup {
   text-transform: uppercase;
   margin: 2.4em 0 .7em;
 }
-/* sottolineato solo sul testo (non sul ¶) */
-.cv-head .t { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .14em; }
 .cv-head:first-child { margin-top: 0; }
 .facts.cv { grid-template-columns: 15.5em 1fr; }
 .facts.cv dt { font-variant-numeric: tabular-nums; padding-right: 1em; }
