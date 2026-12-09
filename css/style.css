@@ -50,7 +50,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   line-height: .98;
   letter-spacing: -0.015em;  /* appena stretta: l'Helvetica grande respira meglio */
 }
-.crumbs { margin-bottom: calc(var(--pad) * 1.5); animation: rise var(--dur) var(--ease-in-view) both; }
+/* padding-top: metà della differenza d'interlinea col menu (1.12 − .98) / 2, così nome e C.V. stanno sulla stessa linea di base */
+.crumbs { padding-top: .07em; margin-bottom: calc(var(--pad) * 1.5); animation: rise var(--dur) var(--ease-in-view) both; }
 .crumbs .home:hover { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .1em; }
 
 /* la breve descrizione sotto il nome (a tutta larghezza) */
