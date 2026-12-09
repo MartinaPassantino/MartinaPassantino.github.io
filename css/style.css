@@ -315,7 +315,7 @@ sup {
 /* gerarchia: titolo di sezione grande, maiuscolo e sottolineato; poi anni in bold e voci */
 .cv-head {
   font-weight: 700;  /* titoli delle sezioni del C.V. in grassetto */
-  font-size: clamp(18px, 1.6vw, 26px);
+  font-size: clamp(15px, 1.25vw, 20px);  /* maiuscolo e grassetto pesano di più: più piccolo della bio */
   line-height: 1.1;
   letter-spacing: .02em;
   text-transform: uppercase;
