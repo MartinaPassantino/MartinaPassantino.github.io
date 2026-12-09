@@ -38,7 +38,7 @@ const STR = {
         cvEdu: "Formazione", cvWork: "Esperienze lavorative", cvWorkshop: "Mostre, talk e workshop", cvCollab: "Collaborazioni",
         typesetting: "Composizione tipografica", interior: "Allestimento interno", pages: "Pagine", binding: "Rilegatura", printed: "Terminato di stampare",
         thesisCourse: "Tesi di laurea triennale",
-        phTypesetting: "Carattere, corpo e interlinea", phInterior: "Carta, grammatura e stampa", phFormat: "17x24 cm", phPages: "160", phBinding: "Brossura cucita",
+        phTypesetting: "Carattere, corpo e interlinea", phInterior: "Carta, grammatura e stampa", phFormat: "17x24 cm", phPages: "160", phBinding: "Brossura cucita", phCover: "Carta e finitura", phPrinted: "Mese e anno",
         phDesc: "Testo di presentazione del progetto. In poche righe racconta il tema e il committente, poi le scelte che danno forma al libro: il formato, la carta, i caratteri, la gabbia e la rilegatura. Segue la sequenza delle immagini.",
         phDescId: "Testo di presentazione del progetto. In poche righe racconta il tema e il committente, poi le scelte che danno forma all’identità: il marchio, i caratteri, i colori e le applicazioni. Segue la sequenza delle immagini.",
         phImg: "Immagine",
@@ -49,7 +49,7 @@ const STR = {
         cvEdu: "Education", cvWork: "Work experience", cvWorkshop: "Exhibitions, Talks & Workshops", cvCollab: "Collaborations",
         typesetting: "Typesetting", interior: "Interior", pages: "Pages", binding: "Binding", printed: "Printed",
         thesisCourse: "Bachelor’s thesis",
-        phTypesetting: "Typeface, size and leading", phInterior: "Paper, weight and printing", phFormat: "17x24 cm", phPages: "160", phBinding: "Sewn paperback",
+        phTypesetting: "Typeface, size and leading", phInterior: "Paper, weight and printing", phFormat: "17x24 cm", phPages: "160", phBinding: "Sewn paperback", phCover: "Paper and finish", phPrinted: "Month and year",
         phDesc: "Project introduction. In a few lines it describes the subject and the client, then the choices that shape the book: format, paper, typefaces, grid and binding. The sequence of images follows.",
         phDescId: "Project introduction. In a few lines it describes the subject and the client, then the choices that shape the identity: the logo, typefaces, colours and applications. The sequence of images follows.",
         phImg: "Image",
@@ -152,12 +152,12 @@ const projectBody = (p, group = "") => {
   const ph = (k) => (real ? null : S(k));
   const volume = flat && !real ? [] : [
     [S("typesetting"), t(p.typesetting) || ph("phTypesetting")],
-    [S("cover"), t(p.cover)],
+    [S("cover"), t(p.cover) || ph("phCover")],
     [S("interior"), t(p.interior) || ph("phInterior")],
     [S("format"), t(p.format) || ph("phFormat")],
     [S("pages"), t(p.pages) || ph("phPages")],
     [S("binding"), t(p.binding) || ph("phBinding")],
-    [S("printed"), t(p.printed)],
+    [S("printed"), t(p.printed) || ph("phPrinted")],
     [S("isbn"), t(p.isbn)],
   ].filter(([, v]) => v);
   // un valore può avere più righe (es. due carte): ognuna va a capo con ¬

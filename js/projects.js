@@ -120,7 +120,7 @@ const FOLDERS = [
   - binding         Rilegatura
   - printed         Terminato di stampare (es. "febbraio 2025")
   - isbn            ISBN
-  Finché typesetting, interior, format, pages e binding non sono scritti,
+  Finché typesetting, cover, interior, format, pages, binding e printed non sono scritti,
   la scheda di Progettazione editoriale mostra dei segnaposto.
   editorialTitle    titolo diverso, solo nella lista di Progettazione editoriale
 */
