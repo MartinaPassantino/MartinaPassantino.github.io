@@ -119,9 +119,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* tipo (sotto la data) e info tecniche (sotto la voce): in tono più leggero */
 .facts.cv .tech { display: block; opacity: .6; }
 
-/* Contatti: in cima alla colonna un blocco nero con il testo, sotto il nome */
+/* Contatti: in cima alla colonna un blocco nero con il testo, al posto del nome */
 .about.has-contact { display: flex; flex-direction: column; }
-.about.has-contact > #view { order: -1; flex: 0 0 auto; display: flex; flex-direction: column; margin-bottom: calc(var(--pad) * 1.5); }
+.about.has-contact .crumbs { display: none; }  /* il blocco prende il posto del nome; chiudendo i Contatti il nome torna */
+.about.has-contact > #view { flex: 0 0 auto; display: flex; flex-direction: column; }
 .contact-text {
   font-size: var(--intro-size); line-height: 1.1; letter-spacing: 0; text-wrap: pretty;
   background: var(--fg); color: var(--bg); padding: calc(var(--pad) * 1.2); --hidden: var(--bg);
