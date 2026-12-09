@@ -380,7 +380,7 @@ footer {
 @keyframes rise { from { opacity: 0; transform: translateY(.25em); } to { opacity: 1; transform: none; } }
 @keyframes sink { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(.25em); } }
 /* uscendo da una sezione il contenuto sparisce come appare, al contrario */
-.about.out, #view .out { animation: sink .35s var(--ease) both; }
+.about.out, #view .out { animation: sink .18s ease-in both; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

@@ -282,7 +282,7 @@ function setOpen(fid, pid, scroll) {
     if (el && !el.classList.contains("out")) {
       leaving = [fid, pid, scroll];
       el.classList.add("out");
-      setTimeout(() => { const a = leaving; leaving = null; setOpen(...a); el.classList.remove("out"); }, 350);
+      setTimeout(() => { const a = leaving; leaving = null; setOpen(...a); el.classList.remove("out"); }, 180);
       return;
     }
   }
