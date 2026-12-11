@@ -228,9 +228,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .guides { display: none; }
 
 /* ============ Testatina ============ */
-/* in alto, in piccolo come il footer: a sinistra "Portfolio 2026", sopra il menu la data dell'ultimo aggiornamento */
+/* in alto, in piccolo come il footer e sulle sue stesse colonne: "Portfolio 2026", "Ultimo aggiornamento", la data */
 .runhead { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4em calc(var(--pad) * 2); font-size: var(--small); padding-bottom: var(--pad); }
 .runhead-section { grid-column: 3; }
+.runhead-date { grid-column: 4; }
 
 /* ============ Footer ============ */
 /* data a sinistra; lingua e modalità nella colonna del menu; ¶ all'estrema destra.
@@ -275,7 +276,7 @@ footer button:hover { text-decoration: underline; text-decoration-thickness: 1px
   .side > .desk { padding-top: calc(var(--pad) * .6); }
   :is(.about.has-cv, .about.has-contact, .side.has-detail) { padding-top: calc(var(--pad) * .6); }
   /* il footer arriva fino al bordo della finestra: il testo sta al centro tra la guida e il bordo */
-  footer { padding-top: calc(var(--pad) * .7); padding-bottom: calc(var(--pad) * .7); margin-bottom: calc(var(--pad) * -1); }
+  footer { padding-top: calc(var(--pad) * .45); padding-bottom: calc(var(--pad) * .45); margin-bottom: calc(var(--pad) * -1); }
   /* la testatina, come il footer: dal bordo della finestra alla guida, il testo al centro */
   .runhead { margin-top: calc(var(--pad) * -1); padding: calc(var(--pad) * .45) 0; }
 
@@ -305,7 +306,8 @@ footer button:hover { text-decoration: underline; text-decoration-thickness: 1px
   .preview { display: none; }
   footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .runhead { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .runhead-section { grid-column: 2; }
+  .runhead-section { display: none; }
+  .runhead-date { grid-column: 2; }  /* su telefono solo "Portfolio 2026" e la data */
   footer > span:first-child { grid-column: 1 / -1; }
   #toggle-lang { grid-column: 1; }
 }
