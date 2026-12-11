@@ -270,6 +270,8 @@ footer button:hover { text-decoration: underline; text-decoration-thickness: 1px
   .desk-grid .crumbs { padding-top: calc(.07em + var(--pad) * .6); }
   .side > .desk { padding-top: calc(var(--pad) * .6); }
   :is(.about.has-cv, .about.has-contact, .side.has-detail) { padding-top: calc(var(--pad) * .6); }
+  /* in alto le colonne partono quasi dal bordo: stessa aria che c'è sotto il testo del footer */
+  body { padding-top: calc(var(--pad) * .45); }
   /* il footer arriva fino al bordo della finestra: il testo sta al centro tra la guida e il bordo */
   footer { padding-top: calc(var(--pad) * .45); padding-bottom: calc(var(--pad) * .45); margin-bottom: calc(var(--pad) * -1); }
 
