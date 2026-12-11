@@ -42,7 +42,7 @@ const STR = {
         phDesc: "Testo di presentazione del progetto. In poche righe racconta il tema e il committente, poi le scelte che danno forma al libro: il formato, la carta, i caratteri, la gabbia e la rilegatura. Segue la sequenza delle immagini.",
         phDescId: "Testo di presentazione del progetto. In poche righe racconta il tema e il committente, poi le scelte che danno forma all’identità: il marchio, i caratteri, i colori e le applicazioni. Segue la sequenza delle immagini.",
         phImg: "Immagine",
-        projects: "Progetti", other: "Altro", portfolio: "Portfolio 2026", updated: "Ultimo aggiornamento", updatedOn: "Dicembre 2026", lang: "English", dark: "Modalità scura", light: "Modalità chiara" },
+        projects: "Progetti", other: "Altro", from: "Nata e cresciuta a Palermo", now: "attualmente a Catania", updated: "Ultimo aggiornamento dicembre 2026", lang: "English", dark: "Modalità scura", light: "Modalità chiara" },
   en: { hcHide: "Hide hidden characters", hcShow: "Show hidden characters",
         client: "Client", year: "Year", role: "Role", format: "Format",
         course: "Course", teacher: "Lecturer", supervisor: "Supervisor", cosupervisor: "Co-supervisor", collaborators: "Collaborators", collaborator: "Collaborator", collaboratorF: "Collaborator", coordinator: "Course coordinator", editor: "Editorial coordinator", artDirection: "Art direction", visualCuration: "Visual curation", cover: "Cover", isbn: "ISBN",
@@ -53,7 +53,7 @@ const STR = {
         phDesc: "Project introduction. In a few lines it describes the subject and the client, then the choices that shape the book: format, paper, typefaces, grid and binding. The sequence of images follows.",
         phDescId: "Project introduction. In a few lines it describes the subject and the client, then the choices that shape the identity: the logo, typefaces, colours and applications. The sequence of images follows.",
         phImg: "Image",
-        portfolio: "Portfolio 2026", updated: "Last updated", updatedOn: "December 2026", projects: "Projects", other: "Other", lang: "Italiano", dark: "Dark mode", light: "Light mode" },
+        from: "Born and raised in Palermo", now: "currently based in Catania", updated: "Last updated December 2026", projects: "Projects", other: "Other", lang: "Italiano", dark: "Dark mode", light: "Light mode" },
 };
 let lang = stored("lang") === "en" ? "en" : "it";
 // un testo { it, en } diventa quello della lingua scelta; un testo semplice resta com'è
@@ -177,7 +177,7 @@ const row = (f, p, last, uid, type) => `
 
 const footer = () => `
   <footer>
-    <span>${h(SITE.copyright)}</span>
+    <span>${h(S("updated"))}</span>
     <button id="toggle-lang" type="button" lang="${lang === "it" ? "en" : "it"}">${h(S("lang"))}</button>
     <span class="controls">
       <button id="toggle-theme" type="button"></button>
@@ -211,7 +211,7 @@ function renderDesk() {
   page.className = "desk-view";
   shown = undefined;
   page.innerHTML = `
-    <header class="runhead"><span>${h(S("portfolio"))}</span><span class="runhead-section">${h(S("updated"))}</span><span class="runhead-date">${h(S("updatedOn"))}</span></header>
+    <header class="runhead"><span>${h(S("from"))}</span><span class="runhead-section">${h(S("now"))}</span></header>
     <div class="desk-grid">
       <div class="about">
         <header class="crumbs"><a href="#" class="home">${h(SITE.name)}</a>${PIL}</header>
