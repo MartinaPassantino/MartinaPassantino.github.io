@@ -119,19 +119,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* tipo (sotto la data) e info tecniche (sotto la voce): in tono più leggero */
 .facts.cv .tech { display: block; opacity: .6; }
 
-/* Contatti: in cima alla colonna un blocco nero con il testo, al posto del nome */
-.about.has-contact { display: flex; flex-direction: column; }
-.about.has-contact .crumbs { display: none; }  /* il blocco prende il posto del nome; chiudendo i Contatti il nome torna */
-.about.has-contact > #view { flex: 0 0 auto; display: flex; flex-direction: column; }
-.contact-text {
-  font-size: var(--intro-size); line-height: 1.1; letter-spacing: 0; text-wrap: pretty;
-  background: var(--fg); color: var(--bg); padding: calc(var(--pad) * 1.2); --hidden: var(--bg);
-}
-.contact-text p + p { margin-top: 1.1em; }
-.contact-text ::selection { background: var(--bg); color: var(--fg); }
-/* link in grigio; passandoci sopra diventano bianchi e sottolineati */
-.contact-link { color: color-mix(in srgb, currentColor 55%, transparent); text-decoration-thickness: .06em; text-underline-offset: .12em; }
-.contact-link:hover { color: var(--bg); text-decoration-line: underline; }
+/* Contatti: come il Curriculum la colonna diventa nera; dentro solo i nomi, grandi come il menu */
+.about.has-contact { background: var(--fg); color: var(--bg); padding: calc(var(--pad) * 1.2); --hidden: var(--bg); }
+.about.has-contact .crumbs { display: none; }
+.about.has-contact ::selection { background: var(--bg); color: var(--fg); }
+.contact-list { list-style: none; }
+.contact-list li { font-size: var(--head-size); line-height: 1.12; letter-spacing: -0.015em; white-space: nowrap; }
+/* passandoci sopra i nomi si sottolineano */
+.contact-link { text-decoration-thickness: .06em; text-underline-offset: .1em; }
+.contact-link:hover { text-decoration-line: underline; }
 
 /* ============ Colonna di destra: la scheda del progetto ============ */
 /* con un progetto aperto la colonna diventa nera e il menu sparisce */
@@ -288,7 +284,7 @@ footer button:hover { text-decoration: underline; text-decoration-thickness: 1px
 /* ============ Telefono ============ */
 @media (max-width: 700px) {
   .desk-grid { grid-template-columns: 1fr; gap: calc(var(--pad) * 3); }
-  .desk-grid .crumbs, .desk > .item { font-size: var(--size); }
+  .desk-grid .crumbs, .desk > .item, .contact-list li { font-size: var(--size); }
   /* tabelle più strette; nel C.V. anni e voci vanno uno sotto l'altro */
   .facts { grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr); }
   .facts.cv { grid-template-columns: minmax(0, 1fr); }

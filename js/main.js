@@ -92,22 +92,13 @@ const cvBody = () => `
     </div>
   </div>`;
 
-// Contatti: un breve testo grande come la bio, con l'email per intero e i social come link nella frase
+// Contatti: solo i nomi, grandi come il menu; ognuno è il link
 const contactBody = () => {
-  const a = (u, label) => `<a class="contact-link" href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${h(label)}</a>`;
-  const socials = [["Instagram", SITE.instagram], ["Behance", SITE.behance], ["LinkedIn", SITE.linkedin]].filter(([, u]) => u).map(([k, u]) => a(u, k));
-  const and = lang === "en" ? " and " : " e ";
-  const list = socials.length > 1 ? socials.slice(0, -1).join(", ") + h(and) + socials[socials.length - 1] : socials.join("");
-  const T = lang === "en"
-    ? ["For editorial projects and collaborations: ", "You can also find me on"]
-    : ["Per progetti editoriali e collaborazioni: ", "Mi trovi anche su"];
+  const rows = [["Email", SITE.email && `mailto:${SITE.email}`], ["Instagram", SITE.instagram], ["Behance", SITE.behance], ["LinkedIn", SITE.linkedin]].filter(([, u]) => u);
   return `
-  <div class="text">
-    <div class="contact-text">
-      ${SITE.email ? `<p>${h(T[0])}${a(`mailto:${SITE.email}`, SITE.email)}${socials.length ? PIL : EOS}</p>` : ""}
-      ${socials.length ? `<p>${h(T[1])}${BRK}${list}${EOS}</p>` : ""}
-    </div>
-  </div>`;
+  <ul class="contact-text contact-list">${rows.map(([k, u], i) => `
+    <li><a class="contact-link" href="${esc(u)}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${h(k)}</a>${i === rows.length - 1 ? EOS : PIL}</li>`).join("")}
+  </ul>`;
 };
 
 // Scheda del progetto, nella colonna di destra. I campi vuoti non vengono mostrati.
@@ -267,8 +258,8 @@ function setOpen(fid, pid, scroll) {
   if (!folders.some((f) => f.id === fid)) fid = null;
   if (leaving) { leaving = [fid, pid, scroll]; return; }
   if (shown !== undefined && fid !== shown && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    // nel C.V. sparisce tutta la colonna nera, nei Contatti il blocco nero, altrove il contenuto della colonna
-    const el = shown === "cv" ? document.querySelector(".about") : document.querySelector(shown === "contatti" ? ".contact-text" : "#view > *");
+    // nel Curriculum e nei Contatti sparisce tutta la colonna nera, altrove il contenuto della colonna
+    const el = shown === "cv" || shown === "contatti" ? document.querySelector(".about") : document.querySelector("#view > *");
     if (el && !el.classList.contains("out")) {
       leaving = [fid, pid, scroll];
       // il menu risponde subito al clic, mentre la colonna sfuma
