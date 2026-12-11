@@ -28,7 +28,7 @@ const SITE = {
   instagram: "https://www.instagram.com/mp.folder/",
   behance: "https://www.behance.net/MartinaPassantino",
   linkedin: "https://www.linkedin.com/in/martina-passantino-15b86b233/",
-  copyright: "© 2026 Martina Passantino",   // nel footer, prima colonna
+  copyright: "© 2026",   // nel footer, prima colonna
   // Il curriculum è diviso in sezioni: ogni voce è [anni, voce, righe in grigio sotto, tipo sotto gli anni]
   cv: [
     { section: "cvEdu", items: [
