@@ -122,8 +122,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* Contatti: come il Curriculum la colonna diventa nera; dentro solo i nomi, grandi come il menu */
 .about.has-contact { background: var(--fg); color: var(--bg); padding: calc(var(--pad) * 1.2); --hidden: var(--bg); }
 .about.has-contact .crumbs { display: none; }
-/* le voci stanno alla stessa altezza del menu a destra (Email con Curriculum, Instagram con Progetti…) */
-.about.has-contact { padding-top: 0; }
 .about.has-contact ::selection { background: var(--bg); color: var(--fg); }
 .contact-list { list-style: none; }
 .contact-list li { font-size: var(--head-size); line-height: 1.12; letter-spacing: -0.015em; white-space: nowrap; }
@@ -266,6 +264,10 @@ footer button:hover { text-decoration: underline; text-decoration-thickness: 1px
   .desk-grid { flex: 1 1 auto; min-height: 0; align-items: stretch; }
   .desk-grid > .about, .side { min-height: 0; overflow-y: auto; scrollbar-width: none; }
   .about.has-cv .facts.cv { font-size: 16px; }
+  /* nome e menu scendono quanto il margine interno delle colonne nere:
+     così stanno alla stessa altezza dei Contatti (Email con Curriculum…) e della bio */
+  .desk-grid .crumbs { padding-top: calc(.07em + var(--pad) * 1.2); }
+  .side > .desk { padding-top: calc(var(--pad) * 1.2); }
   /* il footer arriva fino al bordo della finestra: il testo sta al centro tra la guida e il bordo */
   footer { padding-top: calc(var(--pad) * .7); padding-bottom: calc(var(--pad) * .7); margin-bottom: calc(var(--pad) * -1); }
 
@@ -287,7 +289,6 @@ footer button:hover { text-decoration: underline; text-decoration-thickness: 1px
 @media (max-width: 700px) {
   .desk-grid { grid-template-columns: 1fr; gap: calc(var(--pad) * 3); }
   .desk-grid .crumbs, .desk > .item, .contact-list li { font-size: var(--size); }
-  .about.has-contact { padding-top: calc(var(--pad) * 1.2); }  /* su telefono le colonne sono una sotto l’altra: margine normale */
   /* tabelle più strette; nel C.V. anni e voci vanno uno sotto l'altro */
   .facts { grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr); }
   .facts.cv { grid-template-columns: minmax(0, 1fr); }
