@@ -228,7 +228,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .guides { display: none; }
 
 /* ============ Testatina ============ */
-/* in alto, in piccolo come il footer: a sinistra "Portfolio di progettazione editoriale", sopra il menu la sezione aperta in minuscolo */
+/* in alto, in piccolo come il footer: a sinistra "Portfolio 2026", sopra il menu la data dell'ultimo aggiornamento */
 .runhead { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4em calc(var(--pad) * 2); font-size: var(--small); padding-bottom: var(--pad); }
 .runhead-section { grid-column: 3; }
 
