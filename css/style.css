@@ -14,7 +14,7 @@
   --project-size: clamp(25px, 2.85vw, 46px);     /* titoli dei progetti */
   --label-size: clamp(15px, 1.25vw, 20px);       /* categorie e titoli delle sezioni del C.V. */
   --small: 14px;
-  --tiny: 11px;   /* testatina e footer */
+  --tiny: 12.5px;   /* testatina e footer */
   --pad: clamp(12px, 1.4vw, 20px);
   --dur: .22s;                                   /* entrata */
   --ease-in-view: cubic-bezier(.3, .6, .7, 1);   /* parte decisa e si posa morbida */
