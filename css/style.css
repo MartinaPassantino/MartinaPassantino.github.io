@@ -269,14 +269,15 @@ footer button:hover { text-decoration: underline; text-decoration-thickness: 1px
   .desk-grid { flex: 1 1 auto; min-height: 0; align-items: stretch; }
   .desk-grid > .about, .side { min-height: 0; overflow-y: auto; scrollbar-width: none; }
   .about.has-cv .facts.cv { font-size: 16px; }
-  /* nome e menu scendono quanto il margine interno delle colonne nere:
-     così stanno alla stessa altezza dei Contatti (Email con Curriculum…) e della bio */
-  .desk-grid .crumbs { padding-top: calc(.07em + var(--pad) * 1.2); }
-  .side > .desk { padding-top: calc(var(--pad) * 1.2); }
+  /* nome, menu e testi delle colonne nere partono tutti alla stessa distanza dalla guida in alto
+     (Email con Curriculum, la bio con il menu…) */
+  .desk-grid .crumbs { padding-top: calc(.07em + var(--pad) * .6); }
+  .side > .desk { padding-top: calc(var(--pad) * .6); }
+  :is(.about.has-cv, .about.has-contact, .side.has-detail) { padding-top: calc(var(--pad) * .6); }
   /* il footer arriva fino al bordo della finestra: il testo sta al centro tra la guida e il bordo */
   footer { padding-top: calc(var(--pad) * .7); padding-bottom: calc(var(--pad) * .7); margin-bottom: calc(var(--pad) * -1); }
   /* la testatina, come il footer: dal bordo della finestra alla guida, il testo al centro */
-  .runhead { margin-top: calc(var(--pad) * -1); padding: calc(var(--pad) * .45) 0 calc(var(--pad) * .15); }  /* sotto, poca aria: colonne e testi salgono */
+  .runhead { margin-top: calc(var(--pad) * -1); padding: calc(var(--pad) * .45) 0; }
 
   .guides { display: block; position: fixed; inset: 0; z-index: 50; pointer-events: none; }
   .guides i { position: absolute; background: var(--hidden); transition: transform .42s cubic-bezier(.3, .6, .3, 1) calc(var(--n) * .045s), background .3s; }
