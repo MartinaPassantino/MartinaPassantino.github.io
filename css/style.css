@@ -276,7 +276,7 @@ footer button:hover { text-decoration: underline; text-decoration-thickness: 1px
   /* il footer arriva fino al bordo della finestra: il testo sta al centro tra la guida e il bordo */
   footer { padding-top: calc(var(--pad) * .7); padding-bottom: calc(var(--pad) * .7); margin-bottom: calc(var(--pad) * -1); }
   /* la testatina, come il footer: dal bordo della finestra alla guida, il testo al centro */
-  .runhead { margin-top: calc(var(--pad) * -1); padding: calc(var(--pad) * .45) 0; }
+  .runhead { margin-top: calc(var(--pad) * -1); padding: calc(var(--pad) * .45) 0 calc(var(--pad) * .15); }  /* sotto, poca aria: colonne e testi salgono */
 
   .guides { display: block; position: fixed; inset: 0; z-index: 50; pointer-events: none; }
   .guides i { position: absolute; background: var(--hidden); transition: transform .42s cubic-bezier(.3, .6, .3, 1) calc(var(--n) * .045s), background .3s; }
