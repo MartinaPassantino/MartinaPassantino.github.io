@@ -14,7 +14,6 @@
   --project-size: clamp(25px, 2.85vw, 46px);     /* titoli dei progetti */
   --label-size: clamp(15px, 1.25vw, 20px);       /* categorie e titoli delle sezioni del C.V. */
   --small: 14px;
-  --tiny: 12.5px;   /* testatina e footer */
   --pad: clamp(12px, 1.4vw, 20px);
   --dur: .22s;                                   /* entrata */
   --ease-in-view: cubic-bezier(.3, .6, .7, 1);   /* parte decisa e si posa morbida */
@@ -238,7 +237,7 @@ footer {
   gap: .4em calc(var(--pad) * 2);
   margin-top: auto;
   padding-top: calc(var(--pad) * 5);
-  font-size: var(--tiny);
+  font-size: var(--small);
 }
 #toggle-lang { grid-column: 3; }
 footer .controls { display: flex; justify-content: space-between; align-items: baseline; gap: .8em; }
@@ -261,7 +260,7 @@ footer button:hover { text-decoration: underline; text-decoration-thickness: 1px
 /* La pagina è alta come la finestra e il footer resta sempre visibile in basso.
    Se una colonna è più lunga, scorre da sola. */
 @media (min-width: 701px) {
-  #page { height: calc(100vh - var(--top) - var(--pad)); min-height: 0; }
+  #page { height: calc(100vh - var(--pad) * 2); min-height: 0; }
   .desk-grid { flex: 1 1 auto; min-height: 0; align-items: stretch; }
   .desk-grid > .about, .side { min-height: 0; overflow-y: auto; scrollbar-width: none; }
   .about.has-cv .facts.cv { font-size: 16px; }
@@ -270,12 +269,8 @@ footer button:hover { text-decoration: underline; text-decoration-thickness: 1px
   .desk-grid .crumbs { padding-top: calc(.07em + var(--pad) * .6); }
   .side > .desk { padding-top: calc(var(--pad) * .6); }
   :is(.about.has-cv, .about.has-contact, .side.has-detail) { padding-top: calc(var(--pad) * .6); }
-  /* la fascia in alto è alta quanto il footer: aria + una riga di testo piccolo + aria */
-  body { --top: var(--pad); padding-top: var(--top); }  /* margine in alto = margine ai lati = altezza del footer */
   /* il footer arriva fino al bordo della finestra: il testo sta al centro tra la guida e il bordo */
-  /* il footer è alto esattamente quanto la fascia in alto (--top), con il testo al centro, in qualsiasi browser */
-  footer { box-sizing: border-box; height: var(--top); padding-top: 0; padding-bottom: 0; align-items: center; margin-bottom: calc(var(--pad) * -1); line-height: 1.2; }
-  footer > *, footer button { line-height: 1.2; }
+  footer { padding-top: calc(var(--pad) * .7); padding-bottom: calc(var(--pad) * .7); margin-bottom: calc(var(--pad) * -1); }
 
   .guides { display: block; position: fixed; inset: 0; z-index: 50; pointer-events: none; }
   .guides i { position: absolute; background: var(--hidden); transition: transform .42s cubic-bezier(.3, .6, .3, 1) calc(var(--n) * .045s), background .3s; }
